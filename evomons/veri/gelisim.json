@@ -1,0 +1,5 @@
+{
+ "deger": {"enCok": 10, "artis": 0.02, "seviyeAdim": 5, "para": 14, "paraAdim": 9, "toz": 2, "tozAdim": 1.4},
+ "yetenek": {"enCok": 5, "artis": 0.04, "bekleme": 0.03, "seviyeAdim": 12, "para": 40, "paraAdim": 45, "toz": 5, "tozAdim": 6},
+ "agac": {"seviyeAdim": 8, "enCok": 6, "para": 50, "toz": 6, "sifirla": 60}
+}

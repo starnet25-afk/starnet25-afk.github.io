@@ -1,0 +1,23 @@
+// Rakipler ve savaş ödülleri: para, XP, eşya, mühür, yakalama kaydı, lig.
+(EM=>{const Y=EM.yaratik,O=()=>EM.veri.kurallar.odul;
+const NORMAL=()=>EM.veri.karakterler.map((t,i)=>i).filter(i=>!EM.veri.karakterler[i].boss),BOSS=()=>EM.veri.karakterler.map((t,i)=>i).filter(i=>EM.veri.karakterler[i].boss);
+// n. rakip: baş yaratığı n numaralı karakter; seviye ve takım büyüklüğü ligle artar
+function rakip(n,lig=1){const N=NORMAL(),t=EM.veri.karakterler[n];if(t.boss){const L=EM.veri.kurallar.boss.seviyeler,sv=L[Math.min(L.length-1,lig-1)];return{id:'r'+(n+1),no:n,boss:1,sv,zorluk:'boss',takim:[Y.yeni(n,sv,{id:'r'+(n+1),uid:'r'+(n+1)})]}}
+const sv=Math.min(98,4+n*2+(lig-1)*22),adet=Math.min(6,1+Math.floor(n/4)+(lig-1)),L=[];for(let i=0;i<adet;i++)L.push(Y.yeni(N[(n+i*5)%N.length],Math.max(2,sv-(i?1:0)),{id:`r${n+1}-${i}`,uid:`r${n+1}-${i}`}));L[0].id=L[0].uid='r'+(n+1);
+return{id:'r'+(n+1),no:n,sv,zorluk:lig>1||n>=8?'zor':n>=4?'orta':'kolay',takim:L.reverse()}}
+const rakipler=lig=>[...NORMAL(),...BOSS()].map(n=>rakip(n,lig));
+const yabani=(sv,zar=Math.random)=>{const L=NORMAL(),w=L.map(n=>({Sıradan:5,Nadir:4,Özel:2.5,Efsanevi:1})[EM.veri.karakterler[n].nadir]||1);let r=zar()*w.reduce((a,b)=>a+b),i=0;while((r-=w[i])>0)i++;const x=Math.max(2,Math.min(95,sv-3+Math.floor(zar()*6)));return Y.yeni(L[i],x)};
+// yakalanan yaratık kayda girer: tarih, yer ve nasıl yakalandığıyla birlikte
+function yakaladi(S,b,nasil,yer){const y={...b,id:'y'+Y.uid(),uid:Y.uid(),xp:0,z:0,tarih:Date.now(),nasil,...(yer?{yer}:{})};S.Y.push(y);if(S.takim.length<EM.veri.kurallar.takim)S.takim.push(y.id);if(!S.gorulen.includes(y.no))S.gorulen.push(y.no);return y}
+const birakToz=y=>5+Math.floor(y.sv/5)+(y.agac||[]).length*3;
+// biten savaşın ödülünü kayda işler, gösterilecek satırları döndürür
+function isle(S,s,o={}){const k=s.bitti==='a',D=s.t.b.L,top=D.reduce((a,f)=>a+Y.xpOdul(f.sv,f.boss),0),en=Math.max(...D.map(f=>f.sv)),bossMu=D.some(f=>f.boss),L=[],sat=[];
+const ilk=o.rakip&&k&&!S.won.includes(o.rakip);let para=Math.round((O().paraTaban+O().paraSeviye*en)*(bossMu?O().boss:1)*(k?1:O().kayip)*(ilk?O().ilk:1));S.para+=para;const toz=k?2+Math.floor(en/12)+(bossMu?10:0)+(ilk?2:0):1;S.esya.toz=(S.esya.toz||0)+toz;sat.push(`${para} para ve ${toz} gelişim tozu kazandın`);
+const xp=Math.round(top*(k?1:O().kayip));for(const f of s.t.a.L){const y=S.Y.find(y=>y.id===f.id&&!y.fr);if(!y)continue;const n=Math.round(xp*(f.girdi?1:O().yedek)),a=Y.xpEkle(y,n);if(k&&f.girdi)y.z++;L.push({y,xp:n,atladi:a,evrilir:Y.evrilir(y)})}
+S.oyuncu.xp+=xp;while(S.oyuncu.xp>=S.oyuncu.sv*100){S.oyuncu.xp-=S.oyuncu.sv*100;S.oyuncu.sv++;S.esya.tas++;sat.push(`Oyuncu seviyen ${S.oyuncu.sv} oldu, 1 yakalama mührü`)}
+for(const f of D)if(!S.gorulen.includes(f.no))S.gorulen.push(f.no);if(!S.arena.includes(s.ar))S.arena.push(s.ar);
+if(s.neden==='yakala'){const f=D[s.yakalanan],y=yakaladi(S,f.y,'Savaşta',o.yer);sat.push(`${f.ad} artık senin`)}
+if(k&&o.rakip){if(ilk)S.won.push(o.rakip);if(bossMu){S.esya.evrimtasi++;sat.push('1 evrim taşı');S.boss[o.rakip]=(S.boss[o.rakip]||0)+1;if(S.esya.muhur<1&&!S.Y.some(y=>y.no===D[0].no&&!y.fr)){S.esya.muhur++;sat.push('Boss mührü: bir dahaki savaşta canı %25 altındayken yakalayabilirsin')}}else if(ilk&&S.won.length%4===0){S.esya.evrimtasi++;sat.push('1 evrim taşı')}
+if(rakipler(1).every(r=>S.won.includes(r.id))){S.lig++;S.won=[];sat.push(`${S.lig}. lige çıktın, rakipler güçlendi`)}}
+return{kazandi:k,satirlar:sat,yaratiklar:L,para}}
+EM.odul={rakip,rakipler,yabani,isle,yakaladi,birakToz}})(globalThis.EM=globalThis.EM||{});

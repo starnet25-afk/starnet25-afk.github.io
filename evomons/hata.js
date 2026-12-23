@@ -1,0 +1,6 @@
+// Beklenmeyen hatayı ekranda gösterir ki oyuncu görüntüsünü gönderebilsin. Eski WebView eksiklerini de tamamlar.
+(globalThis.EM=globalThis.EM||{}).uygulama=location.hostname==='appassets.androidplatform.net'; // Android uygulamasında mı
+{let n=0;const goster=t=>{if(n++)return;const d=document.createElement('div');d.setAttribute('role','alert');d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#fff;color:#21123b;border:3px solid #f0384a;border-radius:12px;padding:10px 12px;font:600 14px/1.4 sans-serif;user-select:text';d.textContent='Bir hata oldu. Ekran görüntüsünü gönderirsen düzeltilir: '+String(t).slice(0,300);d.onclick=()=>{d.remove();n=0};document.body.append(d)};
+addEventListener('error',e=>{if(e.message)goster(e.message+' ('+String(e.filename).split('/').pop()+':'+e.lineno+')')});
+addEventListener('unhandledrejection',e=>{const r=e.reason;if(r?.name==='NotAllowedError'||r?.name==='AbortError')return;goster(r?.stack||r)});
+const P=CanvasRenderingContext2D.prototype;if(!P.roundRect)P.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()}}

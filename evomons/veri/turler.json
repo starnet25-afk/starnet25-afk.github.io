@@ -1,0 +1,18 @@
+{
+"Ateş": {"guclu": ["Bitki", "Buz"], "direncli": ["Ateş", "Su", "Kaya", "Ejderha"], "renk": "#ff6a1f"},
+"Su": {"guclu": ["Ateş", "Toprak", "Kaya"], "direncli": ["Su", "Bitki", "Ejderha"], "renk": "#2f9bff"},
+"Bitki": {"guclu": ["Su", "Toprak", "Kaya"], "direncli": ["Ateş", "Bitki", "Uçan", "Buz"], "renk": "#4fb63a"},
+"Elektrik": {"guclu": ["Su", "Uçan"], "direncli": ["Bitki", "Elektrik", "Toprak", "Kaya"], "renk": "#f5b800"},
+"Buz": {"guclu": ["Bitki", "Uçan", "Toprak", "Ejderha", "Elektrik"], "direncli": ["Su", "Buz"], "renk": "#58c8ee"},
+"Toprak": {"guclu": ["Ateş", "Elektrik", "Kaya"], "direncli": ["Bitki", "Buz"], "renk": "#b07a45"},
+"Kaya": {"guclu": ["Ateş", "Buz", "Uçan", "Rüzgâr", "Elektrik"], "direncli": ["Dövüş", "Kaya", "Bitki"], "renk": "#8d8478"},
+"Uçan": {"guclu": ["Bitki", "Dövüş"], "direncli": ["Elektrik", "Kaya", "Uçan"], "renk": "#7fa8d8"},
+"Psişik": {"guclu": ["Dövüş", "Ejderha"], "direncli": ["Psişik", "Karanlık"], "renk": "#ee5fb8"},
+"Peri": {"guclu": ["Dövüş", "Ejderha", "Karanlık"], "direncli": ["Ateş", "Peri"], "renk": "#f58ac8"},
+"Karanlık": {"guclu": ["Psişik", "Hayalet", "Işık"], "direncli": ["Karanlık", "Dövüş"], "renk": "#6b3fc4"},
+"Hayalet": {"guclu": ["Psişik", "Hayalet", "Peri"], "direncli": ["Karanlık", "Işık"], "renk": "#5a63c9"},
+"Rüzgâr": {"guclu": ["Bitki", "Uçan", "Toprak"], "direncli": ["Kaya", "Rüzgâr", "Buz"], "renk": "#4fc3a5"},
+"Işık": {"guclu": ["Karanlık", "Hayalet"], "direncli": ["Işık", "Bitki", "Ateş"], "renk": "#e8b820"},
+"Ejderha": {"guclu": ["Ejderha"], "direncli": ["Peri", "Buz"], "renk": "#3a7fd0"},
+"Dövüş": {"guclu": ["Buz", "Kaya", "Karanlık"], "direncli": ["Uçan", "Psişik", "Peri", "Hayalet"], "renk": "#c7473a"}
+}

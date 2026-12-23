@@ -1,0 +1,10 @@
+{
+"yanma": {"ad": "Yanma", "kisa": "Yanıyor", "sure": 3, "can": 0.05, "temizle": ["arinma", "ilac"]},
+"zehir": {"ad": "Zehir", "kisa": "Zehirli", "sure": 4, "can": 0.03, "artis": 0.01, "temizle": ["arinma", "ilac"]},
+"donma": {"ad": "Donma", "kisa": "Donmuş", "sure": 1, "hareketsiz": 1, "cozen": "Ateş", "temizle": ["sure"]},
+"sersem": {"ad": "Sersemleme", "kisa": "Sersem", "sure": 1, "hareketsiz": 1, "temizle": ["sure"]},
+"yavaslama": {"ad": "Yavaşlama", "kisa": "Yavaş", "sure": 3, "hiz": 0.5, "temizle": ["arinma", "degisim", "ilac"]},
+"korku": {"ad": "Korku", "kisa": "Korkmuş", "sure": 2, "hasar": 0.75, "temizle": ["arinma", "degisim", "ilac"]},
+"enerjisiz": {"ad": "Enerji kaybı", "kisa": "Enerjisiz", "sure": 2, "enerjiYok": 1, "temizle": ["sure"]},
+"kirilma": {"ad": "Savunma kırılması", "kisa": "Savunması kırık", "sure": 2, "savunma": 0.7, "temizle": ["arinma", "degisim", "ilac"]}
+}

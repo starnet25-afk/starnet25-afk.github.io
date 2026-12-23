@@ -1,0 +1,8 @@
+{
+"iksir": {"ad": "İksir", "an": "Canının %40 kadarını yeniler.", "fiyat": 40, "iyiles": 0.4},
+"ilac": {"ad": "İlaç", "an": "Yanma, zehir ve diğer kötü etkileri siler.", "fiyat": 30, "temizle": 1},
+"tas": {"ad": "Yakalama mührü", "an": "Yabani yaratığı yakalamayı dener.", "fiyat": 30, "yakala": 1},
+"parlaktas": {"ad": "Parlak mühür", "an": "Yakalama ihtimali 1,7 kat.", "fiyat": 90, "yakala": 1.7},
+"muhur": {"ad": "Boss mührü", "an": "Boss yakalamak için gereken mühür. Boss yenilince bırakır.", "bossYakala": 1},
+"evrimtasi": {"ad": "Evrim taşı", "an": "Seviyesi yeten yaratığı evrimleştirir.", "fiyat": 150}
+}

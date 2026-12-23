@@ -1,0 +1,114 @@
+{
+ "hasar": {
+  "k": 0.31,
+  "us": 0.7,
+  "avantaj": 2,
+  "dezavantaj": 0.5,
+  "enAz": 0.4,
+  "enCok": 2.5,
+  "kritik": 0.1,
+  "kritikCarpan": 1.5,
+  "rastgele": [
+   0.95,
+   1.05
+  ],
+  "savun": 0.4
+ },
+ "enerji": {
+  "bas": 2,
+  "enCok": 5,
+  "tur": 1,
+  "vur": 1,
+  "savun": 1
+ },
+ "vurus": {
+  "guc": 38,
+  "isabet": 100
+ },
+ "final": {
+  "guc": 135,
+  "acik": 1
+ },
+ "ofke": {
+  "verilen": 60,
+  "alinan": 80,
+  "dolu": 100
+ },
+ "zaman": {
+  "acik": 1,
+  "saldiri": {
+   "kusursuz": 1.2,
+   "iyi": 1.1
+  },
+  "savunma": {
+   "kusursuz": 0.6,
+   "iyi": 0.8
+  },
+  "pencere": {
+   "kusursuz": 75,
+   "iyi": 170
+  }
+ },
+ "kontrolBagisik": 3,
+ "iyilesmeAzalma": 0.7,
+ "uzunSavas": 45,
+ "seviye": {
+  "enCok": 100,
+  "buyume": 0.03,
+  "evrim": [
+   16,
+   36
+  ],
+  "evrimCarpan": [
+   0.86,
+   0.93,
+   1
+  ],
+  "denge": {
+   "ortalama": 545,
+   "us": 0.6,
+   "can": 95,
+   "canUs": 0.75
+  }
+ },
+ "yakala": {
+  "nadir": {
+   "Sıradan": 0.65,
+   "Nadir": 0.55,
+   "Özel": 0.4,
+   "Efsanevi": 0.25,
+   "Boss": 0.2
+  },
+  "durum": 1.3,
+  "enAz": 0.03,
+  "enCok": 0.95
+ },
+ "takim": 6,
+ "boss": {
+  "fazlar": [
+   0.7,
+   0.4,
+   0.15
+  ],
+  "dongu": 3,
+  "canAlt": 0.7,
+  "seviyeler": [
+   20,
+   40,
+   65,
+   100
+  ],
+  "hasar": 1.02,
+  "alinan": 1.6
+ },
+ "odul": {
+  "xpTaban": 20,
+  "xpSeviye": 6,
+  "paraTaban": 20,
+  "paraSeviye": 2,
+  "ilk": 1.5,
+  "kayip": 0.3,
+  "yedek": 0.5,
+  "boss": 3
+ }
+}

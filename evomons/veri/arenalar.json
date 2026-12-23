@@ -1,0 +1,12 @@
+[
+{"id": "baslangic", "ad": "Başlangıç Arenası", "guc": {}, "an": "Özel etkisi yok."},
+{"id": "volkan", "ad": "Volkan Arenası", "guc": {"Ateş": 1.1}, "sicaklik": {"her": 4, "can": 0.04, "haric": ["Ateş", "Toprak"]}, "an": "Ateş %10 güçlü."},
+{"id": "buzul", "ad": "Buzul Arenası", "guc": {"Buz": 1.1}, "kaygan": {"hiz": 0.9, "haric": ["Buz", "Uçan"]}, "an": "Buz %10 güçlü. Kaygan zemin diğerlerini biraz yavaşlatır."},
+{"id": "sualti", "ad": "Su Altı Arenası", "guc": {"Su": 1.1, "Elektrik": 1.05, "Ateş": 0.95}, "an": "Su %10, elektrik %5 güçlü, ateş biraz zayıf."},
+{"id": "orman", "ad": "Orman Arenası", "guc": {"Bitki": 1.1}, "iyilesme": 1.15, "an": "Bitki %10 güçlü, iyileştirme artar."},
+{"id": "col", "ad": "Çöl Arenası", "guc": {"Toprak": 1.08, "Kaya": 1.08}, "isabet": {"oran": 0.95, "haric": ["Toprak", "Kaya", "Rüzgâr"]}, "an": "Toprak ve kaya %8 güçlü."},
+{"id": "firtina", "ad": "Fırtına Tepesi", "guc": {"Elektrik": 1.1, "Rüzgâr": 1.05, "Uçan": 1.05}, "an": "Elektrik %10, rüzgâr ve uçan %5 güçlü."},
+{"id": "golge", "ad": "Gölge Arenası", "guc": {"Karanlık": 1.1, "Hayalet": 1.1}, "an": "Karanlık ve hayalet %10 güçlü."},
+{"id": "tapinak", "ad": "Efsanevi Tapınak", "guc": {}, "enerji": 1, "an": "Özel etkisi yok."},
+{"id": "boss", "ad": "Boss Arenası", "guc": {}, "boss": 1, "an": "Boss savaşları burada geçer."}
+]
