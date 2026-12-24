@@ -14,7 +14,7 @@ kok.innerHTML=`<canvas class="cd-t"></canvas><canvas class="cd-e"></canvas>
 ${iki?'':`<div class="cd-es"></div>`}
 ${iki?'<div class="cd-cub a" data-c="a"><i></i></div><div class="cd-cub b" data-c="b"><i></i></div>':'<div class="cd-cub a" data-c="a"><i></i></div>'}
 ${dugme('a',ben)}${iki?dugme('b'):''}<div class="cd-cevir"><b>Telefonu yan çevir</b><span>Savaş yatay ekranda oynanır.</span></div>`;kok.classList.toggle('iki',!!iki);
-const $=q=>kok.querySelector(q),cv=$('.cd-t'),C=await Q.cizim(cv,s),E=EM.efekt.kur($('.cd-e'),n=>C.sars(n*.3));
+const $=q=>kok.querySelector(q),cv=$('.cd-t'),C=await(EM.gorsel?.kur||Q.cizim)(cv,s),E=EM.efekt.kur($('.cd-e'),n=>C.sars(n*.3));
 const Pk=(x,z,b_)=>({...C.e2p(x,z),b:(b_||130)*C.olc()}),fp=f=>Pk(f.x,Q.orta(f),f.boy);let durdu=0,oldu=0;
 // --- girdi: her oyuncu için ayrı ---
 const pad=(k,y=k)=>({k,g:Q.bos(),cub:null,cu:$('.cd-cub.'+y),vurT:0,vurId:null,kutu:$('.cd-sag.'+y)}),PD={[ben]:pad(ben,'a')};if(iki)PD.b=pad('b');
@@ -77,8 +77,8 @@ const zam=(p)=>{const g={...p.g,basili:p.vurId!=null?(performance.now()-p.vurT)/
 const tekSef=g=>{g.vur=g.zip=g.kac=g.fin=0;g.yet=g.deg=-1;g.esya=null},basla_=()=>{if(!git&&s.bas<=0){git=1;duyur('Dövüş!','#ffd21f');EM.ses.kar(s.f.b.y)}};
 let bekT=0;const bekle=x=>{if(!x){if(bekT){bekT=0;$('.cd-bek')?.remove()}return}const n=performance.now();if(!bekT)bekT=n;if(n-bekT>700&&!$('.cd-bek')){const e=document.createElement('div');e.className='cd-bek';e.textContent='Arkadaşın bekleniyor';kok.append(e)}};
 function adimla(dt){birik=Math.min(.1,birik+dt*(s.agir>0?.32:1));while(birik>=Q.ADIM){if(ag&&!s.bitti){const f=ag.kare(()=>{const p=PD[ben],g=zam(p);tekSef(p.g);return g});if(!f){birik=Math.min(birik,Q.ADIM);bekle(1);break}bekle(0);birik-=Q.ADIM;Q.adim(s,f);ag.bitti(s);basla_();if(s.bitti)break;continue}birik-=Q.ADIM;const f=ag?{a:Q.bos(),b:Q.bos()}:{a:zam(PD.a),b:iki?zam(PD.b):boss?Q.bos():o.kukla?Q.bos():Q.yz(s,'b')};Q.adim(s,f);for(const k in PD)tekSef(PD[k].g);basla_()}}
-function kare(n){if(oldu)return;raf=requestAnimationFrame(kare);const gec=(n-once)/1000,dt=Math.max(0,Math.min(.05,gec));once=n;if(durdu)return;const t0=performance.now();if(s.f[ben].st==='dolum'&&s.f[ben].dolu>.9)ip.yap('uz');const oz=s.dur>0?0:dt*(s.agir>0?.32:1);adimla(dt);olaylar();C.kare(dt,oz);pano(dt);olcum.kare++;olcum.sure+=gec;const is=performance.now()-t0;olcum.is+=is;olcum.cok=Math.max(olcum.cok,is);
+function kare(n){if(oldu)return;raf=requestAnimationFrame(kare);if(EM.gorsel?.otuz&&n-once<29)return;const gec=(n-once)/1000,dt=Math.max(0,Math.min(.05,gec));once=n;if(durdu)return;const t0=performance.now();if(s.f[ben].st==='dolum'&&s.f[ben].dolu>.9)ip.yap('uz');const oz=s.dur>0?0:dt*(s.agir>0?.32:1);adimla(dt);olaylar();C.kare(dt,oz);pano(dt);olcum.kare++;olcum.sure+=gec;const is=performance.now()-t0;olcum.is+=is;olcum.cok=Math.max(olcum.cok,is);
 if(s.bitti&&(son+=dt)>(boss&&s.bitti==='a'&&s.neden!=='yakala'?2.4:1.5)&&son<90){son=99;ip.gec();temiz();kok.classList.add('bitti');o.bitince?.(s,kok)}}
 raf=requestAnimationFrame(n=>{once=n;kare(n)});EM.ses.cal('gir');
-return{s,PD,g:PD[ben].g,C,olcum,dur,get durdu(){return durdu},geri(){if(s.bitti)return false;dur(!$('.cd-dr'));return true},kapat(){oldu=1;cancelAnimationFrame(raf);kok.removeEventListener('click',tik);ola.forEach(([e,t,f])=>e.removeEventListener(t,f))}}};
+return{s,PD,g:PD[ben].g,C,olcum,dur,get durdu(){return durdu},geri(){if(s.bitti)return false;dur(!$('.cd-dr'));return true},kapat(){oldu=1;C.kapat?.();cancelAnimationFrame(raf);kok.removeEventListener('click',tik);ola.forEach(([e,t,f])=>e.removeEventListener(t,f))}}};
 EM.savasEkrani.bic=bic})(globalThis.EM=globalThis.EM||{});

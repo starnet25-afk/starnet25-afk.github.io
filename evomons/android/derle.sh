@@ -5,7 +5,7 @@ A=$(cd "$(dirname "$0")" && pwd); BT=$SDK/android-15; PL=$SDK/android-35/android
 mkdir -p "$T"/{web/web,sinif,dex}
 cp "$A"/../{index.html,*.js,*.css,*.woff2} "$T/web/web/"
 rm "$T/web/web/"{masa,figur,tarayici,three.module.min}.js # kameralı masa 4.0 motoruna çevrilene kadar girmez
-cp -r "$A/../karakter" "$A/../arena" "$A/../motor" "$A/../ekran" "$A/../aksiyon" "$T/web/web/"
+cp -r "$A/../karakter" "$A/../arena" "$A/../motor" "$A/../ekran" "$A/../aksiyon" "$A/../gorsel" "$T/web/web/"; rm -rf "$T/web/web/gorsel/arac"
 node "$A/../test/surum.js" "$T/web/web"
 "$BT/aapt2" compile --dir "$A/res" -o "$T/res.zip"
 "$BT/aapt2" link -I "$PL" --manifest "$A/AndroidManifest.xml" -A "$T/web" --min-sdk-version 26 --target-sdk-version 34 --version-code "$1" --version-name "$2" -o "$T/a.apk" "$T/res.zip"

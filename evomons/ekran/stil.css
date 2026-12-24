@@ -143,3 +143,5 @@ dialog.gen{width:min(980px,calc(100vw - 20px))}.od2{display:grid;grid-template-c
 .imza{margin-right:auto;font:400 17px/1.2 "Paytone One",Nunito,sans-serif;white-space:nowrap}
 
 .yb{margin:14px 0}.yb h3{margin:0 0 6px}.yb p{margin:4px 0}.yb ul{margin:8px 0 0;padding-left:20px}.yb li{margin:3px 0}.ybt{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.ybt th,.ybt td{padding:5px 8px;text-align:left;border-bottom:1px solid #ddd6ea}.ybt td+td{font-weight:800}
+.gor{margin-bottom:12px}.gor button[aria-pressed=true]{background:var(--sun);color:var(--ink);outline:3px solid var(--ink)}
+.g3 .g3-h{position:absolute;left:8px;right:8px;bottom:8px;display:flex;overflow-x:auto;touch-action:pan-x}.g3 .g3-h button{flex:none;margin-right:6px}.g3 button{min-height:44px;font-size:15px;padding:4px 12px}.g3 button[aria-pressed=true]{background:var(--sun);color:var(--ink)}.g3 .g3-e{position:absolute;left:10px;top:10px}.g3 .g3-e button{display:block;margin-bottom:6px}.g3 .g3-k{position:absolute;right:10px;top:10px}.g3 .g3-f{position:absolute;right:12px;top:58px;margin:0;font-size:13px}
