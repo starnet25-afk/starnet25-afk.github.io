@@ -2,6 +2,13 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-24, 5.11
+- Dosyalar: aksiyon/motor.js, ekran.js, cizim.js, stiller.js (denge); ekran/davet.js (PROTO 4); BENIOKU.md
+- Açıklama: Kullanıcı 5.10'da üst üste vuruşlarda hafif kasma bildirdi. Ölçümde sabit tarafların temas anında ani itmeleri artırdığı görüldü (120 dövüşte 2818'den 3464'e). Temas itmesi yumuşatıldı (1653), art arda vuruşlarda vuruş donması kısaldı (dövüş süresinin %14,7'sinden %7,5'ine), isim ve sayılar bir kez resme çizilip yeniden kullanılıyor, 60 Hz üstü ekranda iki kural adımının arası yumuşatılıyor (yalnız çizim). Dört yaratığın dengesi ince ayarlandı.
+- Uyum: internet odasında iki taraf da 5.11 olmalı. APK gerekmez.
+- Test: savaş motoru, taraf, kurallar 22, arayüz 56, 2.5D 20, davet 18, üyelik 21 geçti. Kazanma oranı %43-58. Test bilgisayarında kare süresi belirgin değişmedi; telefondaki etki ölçülmedi.
+- Geri dönüş: f4c0421
+
 ## 2026-12-24, 5.10
 - Dosyalar: aksiyon/motor.js, stiller.js, boss.js, cizim.js, ekran.js; ekran/davet.js (PROTO 3); yeni test/taraf.js; BENIOKU.md
 - Açıklama: Kullanıcının isteğiyle savaşta taraflar sabit: soldaki hep solda, sağdaki hep sağda. Atılma, ışınlanma, zıplama, kaçış, çekilme ve takım değişimi rakibin öbür yanına geçiremez; ileri kaçış dibindeki rakibi iter (köşeden çıkış). Arkaya geçen yetenekler önden vuracak biçimde değişti, güçleri aynı. Bosslar büyük saldırıda sağa çekilir, güvenli yerler oyuncunun tarafında çıkar.

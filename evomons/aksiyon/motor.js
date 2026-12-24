@@ -50,7 +50,8 @@ if(D.kal>0&&!h.kir&&!m.final){d*=D.kalOran;kal=1}if(s.T[D.k].kor>0&&!m.final)d/=
 if(m.azCan&&A.hp/A.max<.4)d*=1.4;if(m.karsi&&m.karsi.turler.some(t=>D.tur.includes(t)))d*=m.karsi.oran;d*=(ST(D).alinan?.(s,D,h)??1)*D.gm.zirh;
 d=Math.max(1,Math.round(d));D.hp=Math.max(0,D.hp-d);D.kombo++;D.komboT=1.1;D.beyaz=D.hp<=0?.02:.075;const I=s.ist[A.k];I.hasar+=d;I.enKombo=Math.max(I.enKombo,D.kombo);
 A.of=Math.min(100,A.of+(m.final?0:d/D.max*(D.boss?420:165))*A.gm.ofke);if(A.gm.kan)A.hp=Math.min(A.max,A.hp+d*A.gm.kan);D.of=Math.min(100,D.of+d/D.max*(D.boss?0:120));if(m.emme)A.hp=Math.min(A.max,A.hp+d*m.emme);
-s.dur=Math.max(s.dur,m.final?.09:h.agir?.075:.04);const x=Math.abs(D.x-A.x)>190+D.en?D.x-Math.sign(D.x-A.x)*D.en*.5:(D.x*2+A.x)/3;
+// vuruş anında kısa donma. Art arda gelen vuruşlarda iyice kısalır: seri vuruş takılıyormuş gibi görünmesin
+{const ard=s.t-(s.durT??-9)<.3;s.durT=s.t;s.dur=Math.max(s.dur,(m.final?.08:h.agir?.06:.03)*(ard?.4:1))}const x=Math.abs(D.x-A.x)>190+D.en?D.x-Math.sign(D.x-A.x)*D.en*.5:(D.x*2+A.x)/3;
 if(D.hp<=0)s.agir=.22;ev(s,'isabet',{k:A.k,to:D.k,x,z:Math.max(30,Math.min(orta(D),D.boss?orta(A)+40:1e9)),d,tur:m.tur,efekt:m.efekt,agir:h.agir?1:0,kr:kr?1:0,et,kal,kombo:D.kombo,son:D.hp<=0?1:0,yon:h.yon,final:m.final?1:0});
 if(D.boss){EM.aksiyon.boss.vuruldu(s,A,D,m,h,d)}
 else{const zirh=(D.kal>0&&!h.kir&&!m.final)||(D.zirh>0&&!m.final&&!h.kir);
@@ -168,7 +169,10 @@ if(s.agir>0)s.agir-=ADIM;s.t+=ADIM;if(s.esyaCd>0)s.esyaCd-=ADIM;for(const k of'a
 if(g.a.esya)esya(s,g.a.esya);if(!s.bitti)for(const k of'ab'){const f=s.f[k];if(f.st==='tasta')continue;if(f.boss)EM.aksiyon.boss.adim(s,f);else kontrol(s,f,g[k])}
 ilerle(s,s.f.a);ilerle(s,s.f.b);nesneler(s);if(s.tasat)tasAdim(s);const{a,b}=s.f;
 // iç içe geçmesinler
-const dx=b.x-a.x,mn=(a.en+b.en)*(b.boss?.8:.98);if(Math.abs(dx)<mn&&Math.abs(a.z-b.z)<(b.boss?200:90)&&a.hp>0&&b.hp>0&&a.st!=='kac'&&b.st!=='kac'&&b.st!=='tasta'){const i=(mn-Math.abs(dx))*(b.boss?.5:.225);a.x=sik(a.x-i,s.sol,s.sag);if(!b.boss)b.x=sik(b.x+i,s.sol,s.sag)}
+const dx=b.x-a.x,mn=(a.en+b.en)*(b.boss?.8:.98);if(Math.abs(dx)<mn&&Math.abs(a.z-b.z)<(b.boss?200:90)&&a.hp>0&&b.hp>0&&a.st!=='kac'&&b.st!=='kac'&&b.st!=='tasta'){const i=Math.min(5,(mn-Math.abs(dx))*(b.boss?.5:.225));
+// temasta birbirine doğru koşmaya devam etmezler: itme ile koşu çekişip titremesin
+if(!b.boss&&a.st!=='sersem'&&b.st!=='sersem'){if(a.vx>0&&!(a.at>0)&&a.st!=='hamle')a.vx*=.6;if(b.vx<0&&!(b.at>0)&&b.st!=='hamle')b.vx*=.6}
+a.x=sik(a.x-i,s.sol,s.sag);if(!b.boss)b.x=sik(b.x+i,s.sol,s.sag)}
 taraf(s);
 // bayılan yerine sıradaki girer
 if(!s.bitti)for(const k of'ab'){const f=s.f[k];if(f.hp>0)continue;const L=canli(s,k);if(!L.length){s.bitti=o(k);s.neden='yenildi';ev(s,'bitti',{k:o(k)});break}if(!f.oldu){f.oldu=s.t;ev(s,'bayildi',{k,ad:f.ad})}if(s.t-f.oldu>1.05){const i=L.find(i=>i>s.T[k].i)??L[0];degis(s,k,i,1)}}
