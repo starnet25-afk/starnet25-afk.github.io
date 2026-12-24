@@ -1,6 +1,6 @@
 # EVO MONS: proje durumu
 
-Son güncelleme: 2026-12-24. Yayındaki sürüm: **5.6** (v 22, native 1). Oynanan adres: https://starnet25-afk.github.io/evomons/
+Son güncelleme: 2026-12-24. Yayındaki sürüm: **5.7** (v 23, native 1). Oynanan adres: https://starnet25-afk.github.io/evomons/
 
 ## Teknik altyapı
 - Derlemesiz HTML, CSS ve JavaScript. Ortak ad alanı `EM`. Savaş 2D canvas üzerinde, 3D gövdeler Three.js r170 ile çizilip aynı canvas'a konur.
@@ -55,7 +55,7 @@ Depoda olmayanlar: imza anahtarı, kaynak görseller, eski sürüm arşivi ve Ba
 - Her savaşta bir ekran dinleyicisi bellekte kalıyor (ekran/efekt.js:76). Uzun oturumda bellek artar.
 - İçe aktarılan kayıt kodunun alanları doğrulanmıyor.
 
-## Test durumu (5.6)
+## Test durumu (5.7)
 | Test | Sonuç |
 |---|---|
 | test/testler.js | 14 geçti |

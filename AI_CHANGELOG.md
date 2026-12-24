@@ -2,6 +2,13 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-24, 5.7
+- Dosyalar: motor/odul.js (fiyat, satış, geri alma), ekran/ana.js (market), ekran/davet.js (oyuncuya satış), ekran/stil.css, testler
+- Açıklama: Kullanıcının isteğiyle yaratık satışı, yalnız oyun parasıyla. Markete: çoklu seçim, "fazlaları seç", son satışı geri alma. Oyuncuya: internet odasında fiyat teklifi, alıcı kabul edince el değişir. Baro satılmaz (yalnız Rekabet maçında el değiştirir), bosslar yalnız markete satılır, son yaratık satılmaz. APK gerekmez.
+- Test: kurallar 16, arayüz 45, davet 18 (iki tarayıcı, yerel aktarma sunucusu) geçti; klavye ve fare denemesi geçti. İki gerçek telefonda denenmedi.
+- Bilinen sınır: teslim mesajı sırasında bağlantı koparsa alıcı ödemez ve almaz, satıcı parasını almış olur. Sunucu denetimi yok, değiştirilmiş istemci hile yapabilir (R-04 ile aynı).
+- Geri dönüş: ada3133
+
 ## 2026-12-24, 5.6
 - Dosyalar: yeni ekran/web.js, web/ (site.webmanifest, ikonlar); aksiyon/ekran.js ve stil.css (klavye, fare, tuş yazıları), ses.js, ekran/stil.css, ekran/ana.js, index.html, test/tek-dosya.js
 - Açıklama: Kullanıcının isteğiyle bilgisayar ve iPhone için web sürümü. Fare (sol vur, sağ kaç, orta final), yeni tuşlar (Q, E, T, R, C, Enter), yetenek tuşları ekrandaki sırayla. Shift kaç tuşu kaldırıldı (Windows yapışkan tuşlar). iOS: ana ekran simgesi, güvenli kenarlar, ses kilidi, 100dvh. Savaş motoru değişmedi, APK gerekmez.

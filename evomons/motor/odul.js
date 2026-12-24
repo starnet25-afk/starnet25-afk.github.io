@@ -11,6 +11,18 @@ const yabani=(sv,zar=Math.random)=>{const L=NORMAL(),w=L.map(yw);let r=zar()*w.r
 // yakalanan yaratık kayda girer: tarih, yer ve nasıl yakalandığıyla birlikte
 function yakaladi(S,b,nasil,yer){const y={...b,id:'y'+Y.uid(),uid:Y.uid(),xp:0,z:0,tarih:Date.now(),nasil,...(yer?{yer}:{})};S.Y.push(y);if(S.takim.length<EM.veri.kurallar.takim)S.takim.push(y.id);if(!S.gorulen.includes(y.no))S.gorulen.push(y.no);return y}
 const birakToz=y=>5+Math.floor(y.sv/5)+(y.agac||[]).length*3;
+// Satış. Son yaratık satılmaz; Baro (kahraman) yalnız Rekabet maçında el değiştirir. Fiyat bilerek düşüktür: savaşmak satmaktan kârlı kalır.
+const SAT={Sıradan:10,Nadir:18,Özel:45,Efsanevi:120,Boss:200},fiyat=y=>Math.round((SAT[EM.veri.karakterler[y.no].nadir]||10)*(1+y.sv/40)*(1+y.evrim*.4)+(y.agac||[]).length*6);
+const benim=S=>S.Y.filter(y=>!y.fr),satilir=(S,y)=>!!y&&!y.fr&&!EM.veri.karakterler[y.no].kahraman&&benim(S).length>1;
+// markete: olmayan, satılamayan ve son yaratık atlanır. Son satış geri alınabilsin diye saklanır
+function sat(S,idler){const L=[];let f=0;const takim=S.takim.slice();for(const id of new Set(idler)){const y=S.Y.find(y=>y.id===id);if(!satilir(S,y))continue;f+=fiyat(y);L.push(y);S.Y=S.Y.filter(x=>x!==y)}if(!L.length)return null;S.para+=f;S.sonSatis={Y:L,f,takim};EM.kayit.duzelt(S);return{n:L.length,f}}
+function satGeri(S){const g=S.sonSatis;if(!g||S.para<g.f)return false;S.para-=g.f;S.Y.push(...g.Y.filter(y=>!S.Y.some(x=>x.id===y.id)));S.takim=g.takim;delete S.sonSatis;EM.kayit.duzelt(S);return true}
+// aynı türden fazlalar: her türün en iyisi ve takımdakiler kalır
+function fazla(S){const en={};for(const y of benim(S)){const e=en[y.no];if(!e||y.sv+y.evrim*100>e.sv+e.evrim*100)en[y.no]=y}return benim(S).filter(y=>en[y.no]!==y&&!S.takim.includes(y.id)&&!EM.veri.karakterler[y.no].kahraman)}
+// oyuncuya: fiyatı iki oyuncu belirler. Bosslar internet maçına giremediği için satılmaz
+const oyuncuyaSatilir=(S,y)=>satilir(S,y)&&!EM.veri.karakterler[y.no].boss;
+function oyuncuyaSat(S,id,f){const y=S.Y.find(y=>y.id===id);if(!oyuncuyaSatilir(S,y)||!(f>0))return null;S.Y=S.Y.filter(x=>x!==y);S.para+=f;EM.kayit.duzelt(S);return y}
+function oyuncudanAl(S,b,f,kimden){if(!(f>0)||S.para<f)return null;S.para-=f;return yakaladi(S,b,'Satın alındı',kimden)}
 // biten savaşın ödülünü kayda işler, gösterilecek satırları döndürür
 function isle(S,s,o={}){const k=s.bitti==='a',D=s.t.b.L,top=D.reduce((a,f)=>a+Y.xpOdul(f.sv,f.boss),0),en=Math.max(...D.map(f=>f.sv)),bossMu=D.some(f=>f.boss),L=[],sat=[];
 const ilk=o.rakip&&k&&!S.won.includes(o.rakip);let para=Math.round((O().paraTaban+O().paraSeviye*en)*(bossMu?O().boss:1)*(k?1:O().kayip)*(ilk?O().ilk:1));S.para+=para;const toz=k?2+Math.floor(en/12)+(bossMu?10:0)+(ilk?2:0):1;S.esya.toz=(S.esya.toz||0)+toz;sat.push(`${para} para ve ${toz} gelişim tozu kazandın`);
@@ -21,4 +33,4 @@ if(s.neden==='yakala'){const f=D[s.yakalanan],y=yakaladi(S,f.y,'Savaşta',o.yer)
 if(k&&o.rakip){if(ilk)S.won.push(o.rakip);if(bossMu){S.esya.evrimtasi++;sat.push('1 evrim taşı');S.boss[o.rakip]=(S.boss[o.rakip]||0)+1;if(S.esya.muhur<1&&!S.Y.some(y=>y.no===D[0].no&&!y.fr)){S.esya.muhur++;sat.push('Boss mührü: bir dahaki savaşta canı %25 altındayken yakalayabilirsin')}}else if(ilk&&S.won.length%4===0){S.esya.evrimtasi++;sat.push('1 evrim taşı')}
 if(rakipler(1).every(r=>S.won.includes(r.id))){S.lig++;S.won=[];sat.push(`${S.lig}. lige çıktın, rakipler güçlendi`)}}
 return{kazandi:k,satirlar:sat,yaratiklar:L,para}}
-EM.odul={rakip,rakipler,yabani,yabaniSans,isle,yakaladi,birakToz}})(globalThis.EM=globalThis.EM||{});
+EM.odul={fiyat,satilir,sat,satGeri,fazla,oyuncuyaSatilir,oyuncuyaSat,oyuncudanAl,rakip,rakipler,yabani,yabaniSans,isle,yakaladi,birakToz}})(globalThis.EM=globalThis.EM||{});
