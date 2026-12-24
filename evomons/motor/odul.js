@@ -1,6 +1,6 @@
 // Rakipler ve savaş ödülleri: para, XP, eşya, mühür, yakalama kaydı, lig.
 (EM=>{const Y=EM.yaratik,O=()=>EM.veri.kurallar.odul;
-const NORMAL=()=>EM.veri.karakterler.map((t,i)=>i).filter(i=>!EM.veri.karakterler[i].boss),BOSS=()=>EM.veri.karakterler.map((t,i)=>i).filter(i=>EM.veri.karakterler[i].boss);
+const NORMAL=()=>EM.veri.karakterler.map((t,i)=>i).filter(i=>!EM.veri.karakterler[i].boss&&!EM.veri.karakterler[i].kahraman),BOSS=()=>EM.veri.karakterler.map((t,i)=>i).filter(i=>EM.veri.karakterler[i].boss);
 // n. rakip: baş yaratığı n numaralı karakter; seviye ve takım büyüklüğü ligle artar
 function rakip(n,lig=1){const N=NORMAL(),t=EM.veri.karakterler[n];if(t.boss){const L=EM.veri.kurallar.boss.seviyeler,sv=L[Math.min(L.length-1,lig-1)];return{id:'r'+(n+1),no:n,boss:1,sv,zorluk:'boss',takim:[Y.yeni(n,sv,{id:'r'+(n+1),uid:'r'+(n+1)})]}}
 const sv=Math.min(98,4+n*2+(lig-1)*22),adet=Math.min(6,1+Math.floor(n/4)+(lig-1)),L=[];for(let i=0;i<adet;i++)L.push(Y.yeni(N[(n+i*5)%N.length],Math.max(2,sv-(i?1:0)),{id:`r${n+1}-${i}`,uid:`r${n+1}-${i}`}));L[0].id=L[0].uid='r'+(n+1);

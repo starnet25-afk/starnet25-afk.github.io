@@ -70,7 +70,7 @@ ayar('t'+k,s.T[k].i+':'+s.T[k].L.map(x=>Math.ceil(x.hp/x.max*10)).join(),()=>tak
 for(const k in PD){const f=s.f[k],b=PD[k].kutu;f.yt.forEach((m,i)=>{const e=b.querySelector('.y'+i),u=Math.max(0,f.cd[i]/m.sn);ayar(k+'c'+i,u.toFixed(2),v=>{e.lastChild.style.transform=`scaleY(${v})`;e.classList.toggle('dolu',u<=0)});ayar(k+'n'+i,u>0?Math.ceil(f.cd[i]):0,v=>e.dataset.n=v||'')});ayar(k+'f',f.of>=100,v=>{b.querySelector('.fin').classList.toggle('hazir',v);if(v){EM.ses.cal('gir');duyur('Final hazır!','#ffd21f',1)}});ayar(k+'k',Math.floor(f.kacHak),v=>b.querySelector('.kac').dataset.h=v)}
 if(es){ayar('es',JSON.stringify(s.T.a.esya),esyaYaz);if(s.yakala){const b=es.querySelector('[data-es=tas],[data-es=parlaktas],[data-es=muhur]');if(b)ayar('yk',Math.round(Q.sans(s,b.dataset.es)*100),v=>{b.querySelector('span').textContent=v?`%${v}`:'canını azalt';b.classList.toggle('iyi',v>=40)})}}
 if(komT>0&&(komT-=dt)<=0)kom.hidden=true}
-const olaylar=()=>{for(const e of s.ev.splice(0))try{O[e.tip]?.(e)}catch(x){console.error(x)}};
+const olaylar=()=>{for(const e of s.ev.splice(0))try{O[e.tip]?.(e);EM.bebek?.olay(s,e,(f,t)=>{const r=s.f[f===s.f.a?'b':'a'],y=f.x<r.x?-1:1;C.yaz(f.x+y*95,f.z+Math.min(240,f.boy)*.45,t,'#fff2b0',.9)})}catch(x){console.error(x)}};
 // --- döngü: sabit adımlı kural, serbest çizim ---
 let once=0,birik=0,raf=0,git=0,son=0;const olcum={kare:0,is:0,sure:0,cok:0};s.bas=1.2;duyur(boss?s.f.b.ad:'Hazır');
 const zam=(p)=>{const g={...p.g,basili:p.vurId!=null?(performance.now()-p.vurT)/1000:0};return g};

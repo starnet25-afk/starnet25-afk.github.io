@@ -14,5 +14,6 @@
 "Rüzgâr": {"guclu": ["Bitki", "Uçan", "Toprak"], "direncli": ["Kaya", "Rüzgâr", "Buz"], "renk": "#4fc3a5"},
 "Işık": {"guclu": ["Karanlık", "Hayalet"], "direncli": ["Işık", "Bitki", "Ateş"], "renk": "#e8b820"},
 "Ejderha": {"guclu": ["Ejderha"], "direncli": ["Peri", "Buz"], "renk": "#3a7fd0"},
-"Dövüş": {"guclu": ["Buz", "Kaya", "Karanlık"], "direncli": ["Uçan", "Psişik", "Peri", "Hayalet"], "renk": "#c7473a"}
+"Dövüş": {"guclu": ["Buz", "Kaya", "Karanlık"], "direncli": ["Uçan", "Psişik", "Peri", "Hayalet"], "renk": "#c7473a"},
+"İnsan": {"guclu":[],"direncli":[],"renk":"#c98a4b"}
 }

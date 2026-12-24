@@ -1,6 +1,6 @@
 // İnternetten maç: 5 haneli oda kodu ve davet linki (Son Siper'deki düzen). Önce telefonlar doğrudan bağlanır (PeerJS), olmazsa aynı aktarma sunucusu kullanılır.
 // Savaşı iki telefon da kendisi hesaplar; yalnız düğme basışları gider gelir. İki taraf da aynı anda aynı girdiyi uygular, kimse önde olmaz.
-(EM=>{const{esc}=EM.ui,Y=EM.yaratik,SITE='https://starnet25-afk.github.io/evomons/',PROTO=1,ON='evomons-v1-';
+(EM=>{const{esc}=EM.ui,Y=EM.yaratik,SITE='https://starnet25-afk.github.io/evomons/',PROTO=2,ON='evomons-v1-';
 const Q=new URLSearchParams(location.search),yerel=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),WSU=yerel&&Q.get('ws')||'wss://dronavcisi.51bolge.workers.dev',PJ_KAPALI=yerel&&Q.get('pj')==='0';
 class Em{constructor(){this.h={}}on(e,f){(this.h[e]=this.h[e]||[]).push(f);return this}emit(e,...a){(this.h[e]||[]).forEach(f=>{try{f(...a)}catch(x){console.error(x)}})}}
 class WConn extends Em{constructor(p,id){super();this.p=p;this.id=id;this.open=false}send(m){this.p.yolla(this.id,m)}close(){this.p.birak(this.id)}}

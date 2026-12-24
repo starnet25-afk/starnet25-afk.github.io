@@ -24,10 +24,12 @@ Rüzgâr:{f:T=>{hisir(500,2600,T*.6,.4,0,'bandpass');hisir(2400,700,T*.5,.35,T*.
 Psişik:{f:T=>{ton(330,660,T,.16,'sine');ton(334,674,T,.16,'sine');ton(990,495,T,.07,'triangle')},c:g=>{ton(880,110,.4,.35,'sine');ton(1320,165,.4,.2,'triangle',.02);hisir(1600,300,.2,.35)}},
 Karanlık:{f:T=>{ton(150,52,T,.4,'sawtooth');hisir(260,520,T,.35,0,'bandpass')},c:g=>{ton(210,28,.55,.8,'triangle');ton(233,31,.55,.4,'sawtooth');hisir(900,80,.4,.6)}},
 Işık:{f:T=>{ton(520,1560,T,.13,'sine');ton(780,2340,T,.1,'triangle')},c:g=>{[1047,1568,2093].forEach((f,i)=>ton(f,f*.98,.35,.16,'sine',i*.02));hisir(7000,2500,.2,.45,0,'highpass');ton(180,60,.2,.5)}}};
-Object.assign(TS,{Toprak:TS.Kaya,Uçan:TS.Rüzgâr,Peri:TS.Işık,Hayalet:TS.Karanlık,Ejderha:{f:TS.Ateş.f,c:g=>{TS.Karanlık.c(g);TS.Ateş.c(g)}},Dövüş:{f:TS.Rüzgâr.f,c:()=>S.vur()}});
+Object.assign(TS,{İnsan:TS.Işık,Toprak:TS.Kaya,Uçan:TS.Rüzgâr,Peri:TS.Işık,Hayalet:TS.Karanlık,Ejderha:{f:TS.Ateş.f,c:g=>{TS.Karanlık.c(g);TS.Ateş.c(g)}},Dövüş:{f:TS.Rüzgâr.f,c:()=>S.vur()}});
 const firlat=(t,T)=>{if(hazir())(TS[t]||TS.Ateş).f(T)},carp=(t,g,kr)=>{if(!hazir())return;(TS[t]||TS.Ateş).c(g);if(g>.15)ton(120,38,.2+g*.2,.5+g*.4);if(kr)hisir(6000,900,.2,.45,.02,'highpass')};
-async function kar(y){if(!hazir())return;const u=EM.yaratik.tur(y).ses;if(!u)return;try{tampon[u]=tampon[u]||fetch(u).then(r=>r.arrayBuffer()).then(b=>x.decodeAudioData(b));const b=await tampon[u],n=x.createBufferSource();n.buffer=b;n.playbackRate.value=[1.35,1.15,1][y.evrim]||1;n.connect(ana);n.start()}catch(e){delete tampon[u]}}
+async function kar(y){if(!hazir())return;const u=EM.yaratik.tur(y).ses;if(!u){EM.bebek?.kar(y);return}try{tampon[u]=tampon[u]||fetch(u).then(r=>r.arrayBuffer()).then(b=>x.decodeAudioData(b));const b=await tampon[u],n=x.createBufferSource();n.buffer=b;n.playbackRate.value=[1.35,1.15,1][y.evrim]||1;n.connect(ana);n.start()}catch(e){delete tampon[u]}}
 document.addEventListener('click',e=>{if(e.target.closest('button:not(.cd-b)'))cal('dugme')},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)x?.suspend();else if(acik)x?.resume()});
 function cal(a){if(hazir())S[a]?.()}
-return{cal,kar,firlat,carp,get acik(){return acik},degis(){acik=!acik;try{localStorage.setItem('kapisma-ses',acik?'1':'0')}catch(e){}if(acik)cal('dugme');else x?.suspend();return acik}}})();})(globalThis.EM=globalThis.EM||{});
+// EM.bebek için: kodla ses ya da dosya
+const araclar=()=>hazir()&&{x,ana,zarf,hisir,ton,tampon};
+return{cal,kar,araclar,firlat,carp,get acik(){return acik},degis(){acik=!acik;try{localStorage.setItem('kapisma-ses',acik?'1':'0')}catch(e){}if(acik)cal('dugme');else x?.suspend();return acik}}})();})(globalThis.EM=globalThis.EM||{});

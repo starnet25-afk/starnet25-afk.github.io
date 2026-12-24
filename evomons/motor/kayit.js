@@ -4,7 +4,7 @@ const bos=()=>({v:3,oyuncu:{xp:0,sv:1},Y:[],takim:[],yildiz:null,para:60,esya:{i
 const eskiSev=c=>1+(c.ek||[]).reduce((a,b)=>a+b,0);
 // evrim aşaması korunur: eski 1-4 -> 5-14, 5-9 -> 16-32, 10 ve üstü -> 36-70
 const sevCevir=e=>e<5?5+(e-1)*3:e<10?16+(e-5)*4:Math.min(70,36+(e-10)*2);
-function kartCevir(c,ben){const n=EM.veri.karakterler.length;let no=c.yz?(c.yz[0]+5*c.yz[1])%n:0;const e=eskiSev(c),b=EM.veri.karakterler[no].boss,sv=b?20:sevCevir(e),t=EM.veri.karakterler[no];
+function kartCevir(c,ben){const n=14;let no=c.yz?(c.yz[0]+5*c.yz[1])%n:0;const e=eskiSev(c),b=EM.veri.karakterler[no].boss,sv=b?20:sevCevir(e),t=EM.veri.karakterler[no];
 const y=EM.yaratik.yeni(no,sv,{uid:c.uid||EM.yaratik.uid(),z:c.w||0});y.id=c.id||'y'+y.uid;y.evrim=b?0:e>=10?2:e>=5?1:0;const ad=(c.ad||'').trim();if(ad&&ad!=='Sen'&&ad!==t.ad&&!t.evrimler.includes(ad)&&(ben||c.fr))y.ad=ad;if(c.fr)y.fr=true;return y}
 function cevir(S){if(!S||typeof S!=='object')return bos();if(S.v===3){const b=bos(),o={...b,...S,sur:4,kesif:{...b.kesif,...S.kesif},oyuncu:{...b.oyuncu,...S.oyuncu},esya:{...b.esya,...S.esya},ayar:{...b.ayar,...S.ayar}};o.Y=(o.Y||[]).filter(y=>EM.veri.karakterler[y.no]);return duzelt(o)}
 if(!S.me)return bos();const N=bos();

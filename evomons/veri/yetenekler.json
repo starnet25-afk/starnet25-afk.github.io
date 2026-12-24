@@ -54,5 +54,9 @@
 "gok-zinciri": {"ad": "Zincir Yıldırım", "an": "Büyük yıldırım, takım üyeleri arasında sıçrar.", "tur": "Elektrik", "kategori": "ozel", "guc": 118, "isabet": 100, "enerji": 0, "bekleme": 0, "efekt": "final", "sicra": 0.25, "buyuk": 1},
 "firtina-dalgasi": {"ad": "Fırtına Dalgası", "an": "Geniş alana rüzgâr hasarı, yavaşlatır.", "tur": "Rüzgâr", "kategori": "ozel", "guc": 66, "isabet": 95, "enerji": 2, "bekleme": 2, "efekt": "dalga", "etki": [{"durum": "yavaslama", "ihtimal": 0.5}], "sicra": 0.2},
 "yuksek-voltaj": {"ad": "Yüksek Voltaj", "an": "Özel saldırısını güçlendirir.", "tur": "Elektrik", "kategori": "destek", "guc": 0, "isabet": 100, "enerji": 1, "bekleme": 4, "efekt": "guclen", "kendi": {"guclu": 1.5}},
-"gok-darbesi": {"ad": "Gök Gürültüsü", "an": "Sersemletme ihtimali taşır.", "tur": "Elektrik", "kategori": "kontrol", "guc": 72, "isabet": 90, "enerji": 2, "bekleme": 3, "efekt": "simsek", "etki": [{"durum": "sersem", "ihtimal": 0.3}]}
+"gok-darbesi": {"ad": "Gök Gürültüsü", "an": "Sersemletme ihtimali taşır.", "tur": "Elektrik", "kategori": "kontrol", "guc": 72, "isabet": 90, "enerji": 2, "bekleme": 3, "efekt": "simsek", "etki": [{"durum": "sersem", "ihtimal": 0.3}]},
+"baskan-darbesi": {"ad":"Başkan Darbesi","an":"Güçlü yakın saldırı, %30 ihtimalle sersemletir.","tur":"Işık","kategori":"fiziksel","guc":120,"isabet":100,"enerji":2,"bekleme":1,"efekt":"patlama","etki":[{"durum":"sersem","ihtimal":0.3}]},
+"aslan-korumasi": {"ad":"Aslan Koruması","an":"Kendine ve takımına %30 savunma verir.","tur":"Işık","kategori":"savunma","guc":0,"isabet":100,"enerji":1,"bekleme":3,"efekt":"kalkan"},
+"enerji-patlamasi": {"ad":"Enerji Patlaması","an":"Işık enerjisiyle alan hasarı verir, rakibi geri savurur.","tur":"Işık","kategori":"ozel","guc":150,"isabet":100,"enerji":3,"bekleme":3,"efekt":"patlama"},
+"liderlik-aurasi": {"ad":"Liderlik Aurası","an":"Bütün takımın saldırı gücünü %20 artırır.","tur":"Işık","kategori":"destek","guc":0,"isabet":100,"enerji":1,"bekleme":4,"efekt":"guclen"}
 }

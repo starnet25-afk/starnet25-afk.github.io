@@ -28,22 +28,25 @@ function dovuscu(y,k,ai){const t=EM.yaratik.tur(y),S=EM.aksiyon.STIL[y.no],b=t.b
 // karakterler.json değerleri dövüş için yumuşatılır; seviye farkı canda ve hasarda aynı oranda büyür
 sv.dg=b?{saldiri:104,ozelSaldiri:104,savunma:96,ozelSavunma:96,hiz:100}:{saldiri:c(t.deger.saldiri,.45,92),ozelSaldiri:c(t.deger.ozelSaldiri,.45,92),savunma:c(t.deger.savunma,.45,84),ozelSavunma:c(t.deger.ozelSavunma,.45,84),hiz:t.deger.hiz};
 for(const k in sv.dg)sv.dg[k]*=gl(k);const max=Math.round((b?S.can:c(t.deger.can,.5,95))*CAN*G*gl('can')),hz=sv.dg.hiz;
-return{k,y,no:y.no,id:y.id,sv:y.sv,ad:sv.ad,tur:sv.tur,boss:b?1:0,sav:sv,ai:ai?1:0,d:{},gm,yt:t.yetenekler.map((id,i)=>{const m={...EM.veri.yetenekler[id],id,...EM.aksiyon.YET[id]};if(m.guc)m.guc*=gm.guc[i];if(m.sn)m.sn*=gm.bekleme[i];return m}),hp:max,max,girdi:0,h_:{},guc0:S.denge||1,rit:b?1:sik(1+(hz-88)*.0035,.86,1.13)*(S.rit||1),hiz:b?S.hiz:(250+(hz-60)*2.2)*gm.hiz,boy:(b?300:[128,152,182][y.evrim]*(S.boy||1)),en:b?92:[44,52,60][y.evrim]*(S.en||1),cd:[0,0,0,0],of:0,...taze(k,k==='a'?560:1040)}}
+return{k,y,no:y.no,id:y.id,sv:y.sv,ad:sv.ad,tur:sv.tur,boss:b?1:0,sav:sv,ai:ai?1:0,lider:t.lider?1:0,d:{},gm,yt:t.yetenekler.map((id,i)=>{const m={...EM.veri.yetenekler[id],id,...EM.aksiyon.YET[id]};if(m.guc)m.guc*=gm.guc[i];if(m.sn)m.sn*=gm.bekleme[i];return m}),hp:max,max,girdi:0,h_:{},guc0:S.denge||1,rit:b?1:sik(1+(hz-88)*.0035,.86,1.13)*(S.rit||1),hiz:b?S.hiz:(250+(hz-60)*2.2)*gm.hiz,boy:(b?300:[128,152,182][y.evrim]*(S.boy||1)),en:b?92:[44,52,60][y.evrim]*(S.en||1),cd:[0,0,0,0],of:0,...taze(k,k==='a'?560:1040)}}
 const taze=(k,x)=>({x,z:0,vx:0,vz:0,yon:k==='a'?1:-1,st:'bos',t:0,ha:null,h:null,vurdu:0,isabet:0,kacHak:2,kacDol:0,dok:0,zip:0,tam:null,tamT:0,dolu:0,kal:0,kalOran:1,kalTip:'',guc:1,gucT:0,hizli:0,yavas:0,yanma:0,yanT:0,kok:0,yenT:0,yenO:0,kombo:0,komboT:0,mus:0,mukem:0,beyaz:0,kos:0,zirh:0,at:0,atH:null,gid:0,siper:1,uyari:0,sure:0,dus:0});
 // a, b: {takim:[yaratık], esya}; o: {ar, tohum, zorluk, ikili, yakala, alan:[sol,sag]}
-function basla(a,b,x={}){const L=(T,k)=>T.takim.slice(0,EM.veri.kurallar.takim).map(y=>dovuscu(y,k,k==='b'&&!x.ikili));const s={t:0,sure:0,tohum:(x.tohum??Math.random()*2**31)|0,ar:x.ar||0,sol:x.alan?.[0]??130,sag:x.alan?.[1]??1470,T:{a:{L:L(a,'a'),i:0,deg:0,esya:a.esya||{}},b:{L:L(b,'b'),i:0,deg:0,esya:b.esya||{}}},f:{},P:[],Z:[],G:[],ev:[],dur:0,agir:0,bitti:null,neden:'',bas:1,zorluk:x.zorluk||'orta',ikili:x.ikili?1:0,yakala:x.yakala?1:0,esyaCd:0,tasat:null,ist:{a:{hasar:0,enKombo:0,kusursuz:0},b:{hasar:0,enKombo:0,kusursuz:0}},akil:{}};
+function basla(a,b,x={}){const L=(T,k)=>T.takim.slice(0,EM.veri.kurallar.takim).map(y=>dovuscu(y,k,k==='b'&&!x.ikili));const s={t:0,sure:0,tohum:(x.tohum??Math.random()*2**31)|0,ar:x.ar||0,sol:x.alan?.[0]??130,sag:x.alan?.[1]??1470,T:{a:{L:L(a,'a'),i:0,deg:0,kor:0,lid:0,esya:a.esya||{}},b:{L:L(b,'b'),i:0,deg:0,kor:0,lid:0,esya:b.esya||{}}},f:{},P:[],Z:[],G:[],ev:[],dur:0,agir:0,bitti:null,neden:'',bas:1,zorluk:x.zorluk||'orta',ikili:x.ikili?1:0,yakala:x.yakala?1:0,esyaCd:0,tasat:null,ist:{a:{hasar:0,enKombo:0,kusursuz:0},b:{hasar:0,enKombo:0,kusursuz:0}},akil:{}};
 for(const k of'ab'){s.f[k]=s.T[k].L[0];s.f[k].girdi=1}
 const n=Math.max(s.T.a.L.length,s.T.b.L.length);if(n>1&&!s.f.b.boss)for(const k of'ab')for(const f of s.T[k].L){f.max=Math.round(f.max*(n>3?.62:.78));f.hp=f.max}
 return s}
+// takımın ortak etkileri. kor: savunma +%30, lid: saldırı +%20 (kalan saniye). Doğal Lider ayaktayken takım can yeniler, kritik +%10
+const liderVar=(s,k)=>s.T[k].L.some(f=>f.lider&&f.hp>0);
+function takimAdim(s,k){const T=s.T[k];if(T.kor>0)T.kor-=ADIM;if(T.lid>0)T.lid-=ADIM;if(liderVar(s,k))for(const f of T.L)if(f.hp>0&&f.hp<f.max)f.hp=Math.min(f.max,f.hp+f.max*.005*ADIM)}
 // --- hasar ve isabet ---
 // m: {guc,tur,kategori,efekt,etki,emme,final}  h: {kx,ky,st,agir,yon,kir,sip,kok}
 function vur(s,A,D,m,h){if(D.hp<=0||s.bitti)return 0;
 if(D.dok>0){if(D.st==='kac'&&D.t<.2&&!D.mukem&&h.yakin!==0){D.mukem=1;if(D.k==='a'||s.ikili)s.agir=.1;D.of=Math.min(100,D.of+14);D.gucT=Math.max(D.gucT,1.8);D.guc=Math.max(D.guc,1.35);D.kacHak=Math.min(2,D.kacHak+1);s.ist[D.k].kusursuz++;ev(s,'kusursuz',{k:D.k,x:D.x,z:orta(D)});ST(D).kusursuz?.(s,D,A);if(D.gm.karsi)iz(araclar(s,D,{guc:32,tur:D.tur[0],kategori:'ozel',efekt:'mermi'}),'hayalet')}return 0}
 // karşı duruş: vurulunca rakibin arkasına geçer
 if(D.kal>0&&D.kalTip==='karsi'&&!m.final&&!h.kir){D.kal=0;D.kalTip='';D.x=sik(A.x-A.yon*(A.en+D.en+10),s.sol,s.sag);D.dok=.35;yonel(s,D);ev(s,'kaybol',{k:D.k,x:D.x,z:orta(D)});vur(s,D,A,{guc:16,tur:D.tur[0],kategori:'fiziksel',efekt:'pence'},{kx:260,ky:-420,st:.6,agir:1,yon:D.yon});return 0}
-const kr=zar(s)<.1+A.gm.kritik,et=EM.tur.carpan(m.tur,D.tur),r=EM.hasar.hesapla(A.sav,D.sav,{isabet:100,...m,guc:m.guc*10,deler:1},{arena:s.ar,kritik:kr,zar:.95+zar(s)*.1});
+const kr=zar(s)<.1+A.gm.kritik+(liderVar(s,A.k)?.1:0),et=EM.tur.carpan(m.tur,D.tur),r=EM.hasar.hesapla(A.sav,D.sav,{isabet:100,...m,guc:m.guc*10,deler:1},{arena:s.ar,kritik:kr,zar:.95+zar(s)*.1});
 let d=r.d/10*KAT/Math.sqrt(et)*A.guc0*(A.gucT>0?A.guc:1)*EM.hes.pow(m.final?.985:.935,Math.min(12,D.kombo)),kal=0;if(A.boss)d/=EM.veri.kurallar.boss.hasar;if(D.boss)d/=EM.veri.kurallar.boss.alinan;
-if(D.kal>0&&!h.kir&&!m.final){d*=D.kalOran;kal=1}if(D.st==='kirik')d*=1.55;if(D.st==='dolum'&&ST(D).kabuk)d*=.5;
+if(D.kal>0&&!h.kir&&!m.final){d*=D.kalOran;kal=1}if(s.T[D.k].kor>0&&!m.final)d/=1.3;if(s.T[A.k].lid>0)d*=1.2;if(D.st==='kirik')d*=1.55;if(D.st==='dolum'&&ST(D).kabuk)d*=.5;
 if(m.azCan&&A.hp/A.max<.4)d*=1.4;if(m.karsi&&m.karsi.turler.some(t=>D.tur.includes(t)))d*=m.karsi.oran;d*=(ST(D).alinan?.(s,D,h)??1)*D.gm.zirh;
 d=Math.max(1,Math.round(d));D.hp=Math.max(0,D.hp-d);D.kombo++;D.komboT=1.1;D.beyaz=D.hp<=0?.02:.075;const I=s.ist[A.k];I.hasar+=d;I.enKombo=Math.max(I.enKombo,D.kombo);
 A.of=Math.min(100,A.of+(m.final?0:d/D.max*(D.boss?420:165))*A.gm.ofke);if(A.gm.kan)A.hp=Math.min(A.max,A.hp+d*A.gm.kan);D.of=Math.min(100,D.of+d/D.max*(D.boss?0:120));if(m.emme)A.hp=Math.min(A.max,A.hp+d*m.emme);
@@ -156,7 +159,7 @@ const ic=z.guvenli?!z.guvenli.some(([a,b])=>D.x>a&&D.x<b):Math.abs(D.x-z.x)<z.w+
 s.Z=s.Z.filter(z=>z.t<z.gec+z.sur)}
 // bir adım; g: {a,b} girdileri
 function adim(s,g){if(s.bas>0){s.bas-=ADIM;return true}if(s.dur>0){s.dur-=ADIM;for(const k of'ab')tampon(s.f[k],g[k],1.2);return false}
-if(s.agir>0)s.agir-=ADIM;s.t+=ADIM;if(s.esyaCd>0)s.esyaCd-=ADIM;for(const k of'ab')if(s.T[k].deg>0)s.T[k].deg-=ADIM;
+if(s.agir>0)s.agir-=ADIM;s.t+=ADIM;if(s.esyaCd>0)s.esyaCd-=ADIM;for(const k of'ab'){if(s.T[k].deg>0)s.T[k].deg-=ADIM;takimAdim(s,k)}
 if(g.a.esya)esya(s,g.a.esya);if(!s.bitti)for(const k of'ab'){const f=s.f[k];if(f.st==='tasta')continue;if(f.boss)EM.aksiyon.boss.adim(s,f);else kontrol(s,f,g[k])}
 ilerle(s,s.f.a);ilerle(s,s.f.b);nesneler(s);if(s.tasat)tasAdim(s);const{a,b}=s.f;
 // iç içe geçmesinler
