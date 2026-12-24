@@ -12,7 +12,9 @@ if(!S.v)for(const c of S.deck||[]){const m=/^r(\d+)$/.exec(c.id);if(m&&!c.fr)c.y
 N.Y=[kartCevir({...S.me,id:'ben'},true),...(S.deck||[]).map(c=>kartCevir(c))];
 N.para=Math.max(0,S.para|0);N.won=(S.won||[]).slice();N.lig=S.lig||1;N.odul=S.odul||[];N.boss=Object.fromEntries((S.muhur||[]).map(x=>[x,1]));N.esya.muhur=(S.muhur||[]).length;N.mac=S.mac||N.mac;N.esya.evrimtasi=1;N.cevrildi=1;
 const p=S.pick&&N.Y.find(y=>y.id===S.pick);N.takim=[...(p?[p.id]:[]),...N.Y.filter(y=>y!==p&&!y.fr).sort((a,b)=>b.sv-a.sv).map(y=>y.id)].slice(0,6);return duzelt(N)}
+// dışarıdan gelen kayıt: yazılardan HTML işaretleri atılır, sayı beklenen yere yazı konsa da sayfada çalışmaz
+const arit=x=>typeof x==='string'?x.replace(/[<>"'`]/g,'').slice(0,200):Array.isArray(x)?x.map(arit):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).filter(([k])=>k!=='__proto__').map(([k,v])=>[arit(k),arit(v)])):x;
 function duzelt(S){const v=new Set(S.Y.map(y=>y.id));S.takim=[...new Set(S.takim)].filter(i=>v.has(i)&&!S.Y.find(y=>y.id===i).fr).slice(0,EM.veri.kurallar.takim);const b=S.Y.find(y=>!y.fr);if(!S.takim.length&&b)S.takim=[b.id];for(const y of S.Y)if(!S.gorulen.includes(y.no))S.gorulen.push(y.no);return EM.market.duzelt(S)}
 function yukle(dep=localStorage){let h=null;try{h=dep.getItem(KEY)}catch(e){}if(!h)return bos();let S;try{S=JSON.parse(h)}catch(e){try{dep.setItem(YEDEK,h)}catch(_){}return bos()}if(S.v===3&&S.sur!==4)try{if(!dep.getItem(YEDEK31))dep.setItem(YEDEK31,h)}catch(e){}/* 4.0'dan önceki kayıt bir kez saklanır */if(S.v!==3)try{if(!dep.getItem(YEDEK))dep.setItem(YEDEK,h)}catch(e){}return cevir(S)}
 const kaydet=(S,dep=localStorage)=>{try{dep.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
-EM.kayit={KEY,YEDEK,YEDEK31,bos,cevir,kartCevir,yukle,kaydet,sevCevir,duzelt}})(globalThis.EM=globalThis.EM||{});
+EM.kayit={KEY,YEDEK,YEDEK31,bos,cevir,kartCevir,yukle,kaydet,sevCevir,duzelt,arit}})(globalThis.EM=globalThis.EM||{});

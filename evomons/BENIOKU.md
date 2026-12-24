@@ -28,3 +28,6 @@ Savaş motoru aynıdır. `aksiyon/ekran.js` görüntüyü `EM.gorsel.kur` ile a�
 
 ## Market
 Kurallar `motor/market.js`, ekran `ekran/market.js`, bütün fiyat, paket, hediye ve görevler `veri/market.json` (değişince `node test/veri-derle.js`). Yeni arena eklenince `haritalar` listesine aynı sırayla fiyat ekle. Elmasla savaş gücü satma, Baro'yu satma. Elmas paketi ve reklam denemedir; gerçeği gelince `paketAl` ve `mkRek` değişir.
+
+## Üyelik
+Ekran ve eşleme `ekran/uyelik.js`, sunucu `sunucu/uyelik.js` (Cloudflare Worker `evomons-uyelik`, D1 `evomons-uyelik`, bağlama adı `DB`), tablolar `sunucu/uyelik.sql`. Sunucu değişince Worker ayrıca yüklenir, siteyle birlikte gitmez. Yerelde: `node test/uyelik-sunucu.mjs` (kurallar) ve `node test/uyelik.mjs` (iki cihaz). Sunucuya yalnız github.io ve Android uygulaması ulaşır; tek dosyalı HTML'de üyelik görünmez. PBKDF2 ayarı (`anahtar`) değişirse eski üyeler giremez, değiştirme. Kayda yeni yaratık türü eklenince `bicim` kendiliğinden artar ve eski sürüm yeni kaydı açmaz.

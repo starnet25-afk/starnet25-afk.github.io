@@ -2,6 +2,14 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-24, 5.9
+- Dosyalar: yeni ekran/uyelik.js, sunucu/uyelik.js, sunucu/uyelik.sql, test/uyelik.mjs, test/uyelik-sunucu.mjs; motor/kayit.js (arit), ekran/ana.js, index.html, ekran/stil.css
+- Açıklama: Kullanıcının isteğiyle üyelik: kullanıcı adı ve şifre, e-posta yok, kurtarma kodu var, misafir oynamak açık. Kayıt hesapla eşlenir, başka cihazda girince geri gelir. İki cihaz ayrı ilerlediyse oyuncu seçer, öbürü yedekte kalır. Sunucu ayrı bir Cloudflare Worker ve D1 veritabanıdır; site GitHub'da kalır. APK gerekmez.
+- Güvenlik: şifre cihazdan çıkmaz (PBKDF2, 310 bin tur), sunucuda anahtarın, oturumun ve kurtarma kodunun yalnız özeti durur, deneme sınırı vardır. Hesaptan gelen kayıttaki HTML işaretleri atılır.
+- Bilinen sınır: sunucu kaydın doğruluğunu (hile, çoğaltma) denetlemez, R-04 sürüyor. Elle yapıştırılan kayıt kodunun alanları hâlâ doğrulanmıyor (İnceleme 001); üyelikle birlikte kötü niyetli bir kod oturumu da çalabileceği için önemi arttı, kullanıcı kararı bekleniyor. Cloudflare ücretsiz planının günlük sınırları geçerli.
+- Test: sunucu kuralları 34, iki cihazlı üyelik 21 (güncel Chromium ve Chrome 83), kurallar 22, arayüz 56, 2.5D 20, davet 18 geçti. Gerçek telefonda denenmedi.
+- Geri dönüş: f7e4da5 (hesaplar sunucuda kalır)
+
 ## 2026-12-24, 5.8
 - Dosyalar: yeni motor/market.js, ekran/market.js, veri/market.json; veri/esyalar.json, motor/odul.js, motor/kayit.js, ekran/ana.js, ekran/davet.js (unvan), aksiyon/ekran.js ve cizim.js (büyük iksir düğmesi, vuruş izi rengi), stil dosyaları, testler
 - Açıklama: Kullanıcının isteğiyle "Çanta" yerine "Market". Bölümler: Vitrin (günlük hediye, günlük görevler, günün indirimleri), Eşyalar, Haritalar, Görünümler, Yaratıklar, Elmas. Harita satın almak onu savaştan önce seçme hakkı verir; otomatik gelen arenalar kapanmaz. Elmas yalnız görünüm ve harita alır, savaş gücü almaz. Baro ve bosslar satılmaz. Kayıt kopyası Profil'e taşındı. Hasar kuralları değişmedi, APK gerekmez.

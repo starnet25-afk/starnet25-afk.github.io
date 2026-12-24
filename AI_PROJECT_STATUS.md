@@ -1,6 +1,6 @@
 # EVO MONS: proje durumu
 
-Son güncelleme: 2026-12-24. Yayındaki sürüm: **5.8** (v 24, native 1). Oynanan adres: https://starnet25-afk.github.io/evomons/
+Son güncelleme: 2026-12-24. Yayındaki sürüm: **5.9** (v 25, native 1). Oynanan adres: https://starnet25-afk.github.io/evomons/
 
 ## Teknik altyapı
 - Derlemesiz HTML, CSS ve JavaScript. Ortak ad alanı `EM`. Savaş 2D canvas üzerinde, 3D gövdeler Three.js r170 ile çizilip aynı canvas'a konur.
@@ -59,13 +59,18 @@ Depoda olmayanlar: imza anahtarı, kaynak görseller, eski sürüm arşivi ve Ba
 - Çalışıyor: vitrin, günlük hediye, görev, indirim, eşya, harita seçimi, görünüm, yaratık alma ve satma.
 - Deneme: elmas paketleri (para alınmaz) ve reklam. Gerçek ödeme ve reklam yok.
 
-## Test durumu (5.8)
+## Üyelik (5.9)
+- Çalışıyor: üye ol, giriş, çıkış, kurtarma kodu, hesap silme, cihazlar arası eşleme, misafir.
+- Yok: e-posta ile kurtarma, sunucuda hile denetimi.
+
+## Test durumu (5.9)
 | Test | Sonuç |
 |---|---|
 | test/testler.js | 22 geçti |
 | test/arayuz.js | 56 geçti |
 | test/gorsel.js | 20 geçti (güncel Chromium) |
-| test/davet.js | Tekrar çalıştırmada geçti, ayrıntı AI_CHANGELOG |
+| test/davet.js | 18 geçti |
+| test/uyelik-sunucu.mjs, test/uyelik.mjs | 34 ve 21 geçti |
 | test/aksiyon.js | Son olarak 5.0'da geçti, savaş kuralları o zamandan beri aynı |
 | Gerçek telefon | 5.0 kullanıcının telefonunda videoda yaklaşık 117 kare/sn. 5.2 telefonda görüldü, 5.3 henüz denenmedi |
 | Düşük donanımlı telefon | Denenmedi |

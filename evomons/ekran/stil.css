@@ -175,3 +175,8 @@ nav button.yeni{position:relative}nav button.yeni::after{content:"";position:abs
 [data-cer]:not([data-cer=""]) .card .nm,[data-cer]:not([data-cer=""]) .card>.sub{text-shadow:0 0 3px var(--ink),0 1px 0 var(--ink),1px 0 0 var(--ink),-1px 0 0 var(--ink)}
 .mk .mk-s{gap:4px}.mk .mk-s .esi:not(:only-child){width:29px;height:29px}.mk .ind+.mk-s{margin-top:14px}.mk>b{font-size:16px}@media(max-width:560px){.mk>b{font-size:14px}}body.dov #mkb{display:none}
 @media(max-width:700px){nav button{padding:0 6px;font-size:14px}nav{gap:1px}}@media(max-width:480px){nav button{padding:0 3px;font-size:12px}}
+
+/* üyelik */
+.uy-f label{margin-top:10px}.uy-f h2{margin-top:0}.uy-f .uy-g{display:flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 0}.uy-g input{width:22px;min-height:22px;height:22px;margin:0}#uyh{min-height:1.4em;margin:4px 0;font-weight:800;color:#a3162a}.uy-n{font-size:14px;line-height:1.4;margin:10px 0 0}.lnk{background:none;border:0;box-shadow:none;text-decoration:underline;padding:4px 6px;font-size:15px;min-height:44px}
+.uy-b{display:grid;gap:10px}.uy-k{font:400 23px/1.4 "Paytone One",monospace;text-align:center;background:var(--sun);border:3px solid var(--ink);border-radius:12px;padding:10px 6px;user-select:all;-webkit-user-select:all}
+.uy-s{display:grid;grid-template-columns:1fr 1fr;gap:10px}.uy-s>*{padding:10px 6px;text-align:center;border:3px solid var(--ink);border-radius:12px;min-width:0}.uy-s b{display:block;font-weight:400;font-family:"Paytone One",sans-serif}.uy-s small{display:block;font:700 13px/1.4 Nunito,sans-serif}.uy-r{display:flex;justify-content:center;margin:6px 0}.uy-r img{width:24%;max-width:44px;aspect-ratio:1;object-fit:contain}
