@@ -2,6 +2,12 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-24, 5.2
+- Dosyalar: gorsel/baro.glb, gorsel/baro-yuz.webp, surum.json, BENIOKU.md
+- Açıklama: Yeni Baro Başkan 3D modeli. Kullanıcı onayladı. Savaş motoru ve öbür kodlar değişmedi, APK gerekmez.
+- Test: kurallar 14 geçti, arayüz geçti, 2.5D 20 denetim geçti (güncel Chromium ve Chrome 83). Aksiyon ve davet tekrarlanmadı, çünkü savaş ve bağlantı dosyaları aynı. Gerçek telefonda henüz denenmedi.
+- Geri dönüş: 6dc78c7 içindeki baro.glb ve baro-yuz.webp birlikte geri konur, v yükseltilir. Oyuncu Profil'den 2D'yi de seçebilir.
+
 ## 2026-12-24, inceleme 001 (oyun sürümü değişmedi)
 - Dosyalar: AI_REVIEW_001.md, AI_SECURITY_DESIGN.md ve ilgili belgeler
 - Açıklama: ChatGPT'nin yedi bulgusu kod ve ölçümle değerlendirildi. evomons/ klasörüne dokunulmadı.

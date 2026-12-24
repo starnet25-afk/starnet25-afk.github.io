@@ -1,6 +1,6 @@
 # EVO MONS: proje durumu
 
-Son güncelleme: 2026-12-24. Yayındaki sürüm: **5.1** (v 17, native 1). Oynanan adres: https://starnet25-afk.github.io/evomons/
+Son güncelleme: 2026-12-24. Yayındaki sürüm: **5.2** (v 18, native 1). Oynanan adres: https://starnet25-afk.github.io/evomons/
 
 ## Teknik altyapı
 - Derlemesiz HTML, CSS ve JavaScript. Ortak ad alanı `EM`. Savaş 2D canvas üzerinde, 3D gövdeler Three.js r170 ile çizilip aynı canvas'a konur.
@@ -39,10 +39,11 @@ Depoda olmayanlar: imza anahtarı, kaynak görseller, eski sürüm arşivi ve Ba
 - Rekabet modu bir bilgisayarda iki tarayıcıyla denendi, iki gerçek telefonla denenmedi.
 
 ## Devam eden
-- Baro Başkan'ın yeni 3D modeli: kullanıcının çizimine daha çok benzeyen yüz ve saç, gömülü dokular, 11 zorunlu animasyon. **Paket teslim edildi, oyuna takılmadı.** Oyuna girmesi kullanıcı onayına bağlı.
+- Yeni Baro modeli 5.2 ile takıldı, gerçek telefonda görülmesi bekleniyor.
+- Bellek ve kayıt düzeltmeleri kullanıcı onayı bekliyor.
 
 ## Çalışmayan ya da olmayan
-- Depodaki evomons/EvoMons.apk hâlâ 4.2 paketidir. Kurulunca oyun içeriğini kendisi 5.1'e günceller, ama yeni APK (5.0) depoya konmadı. İnternetsiz ilk kurulumda eski oyun açılır.
+- Depodaki evomons/EvoMons.apk hâlâ 4.2 paketidir. Kurulunca oyun içeriğini kendisi yayındaki sürüme günceller, ama yeni APK (5.0) depoya konmadı. İnternetsiz ilk kurulumda eski oyun açılır.
 - gorsel/arac/ depoda olmadığı için model üretim kodu ChatGPT tarafından incelenemez. Eklenmesi kullanıcı onayına bağlı.
 - Kameralı masa savaşı (eski sıra tabanlı motora bağlıydı, 4.0'dan beri çalışmaz, yayında yok).
 - Sunucu tarafında hile ve sonuç doğrulaması yok.
@@ -53,17 +54,17 @@ Depoda olmayanlar: imza anahtarı, kaynak görseller, eski sürüm arşivi ve Ba
 - Her savaşta bir ekran dinleyicisi bellekte kalıyor (ekran/efekt.js:76). Uzun oturumda bellek artar.
 - İçe aktarılan kayıt kodunun alanları doğrulanmıyor.
 
-## Test durumu (5.1)
+## Test durumu (5.2)
 | Test | Sonuç |
 |---|---|
-| test/testler.js (kurallar) | 14 geçti, 2026-12-24 tekrar çalıştırıldı |
-| test/arayuz.js (tarayıcı) | 5.1'de geçti, ardından yalnız bir yenilgi duruşu değişti |
-| test/gorsel.js (2.5D) | 5.1'de geçti; Chrome 83 denemesi 5.0'da |
-| test/aksiyon.js, test/davet.js | 5.0'da geçti; 5.1'de motor değişmediği için tekrarlanmadı |
-| Gerçek telefon | 5.0 kullanıcının telefonunda videoda yaklaşık 117 kare/sn. 5.1 telefonda görülmedi |
+| test/testler.js | 14 geçti |
+| test/arayuz.js | Geçti |
+| test/gorsel.js | 20 denetim geçti, güncel Chromium ve Chrome 83 |
+| test/aksiyon.js, test/davet.js | Son olarak 5.0'da geçti, ilgili dosyalar o zamandan beri aynı |
+| Gerçek telefon | 5.0 kullanıcının telefonunda videoda yaklaşık 117 kare/sn. 5.2 henüz görülmedi |
 | Düşük donanımlı telefon | Denenmedi |
 
 ## Sonraki hedefler
-1. Kullanıcı onaylarsa yeni Baro modelini oyuna takmak.
+1. Yeni Baro modelini gerçek telefonda görmek.
 2. AI_PENDING_REVIEWS.md konularını ChatGPT'ye inceletmek.
 3. Diğer karakterlerin 3D geçiş sırasına karar vermek.

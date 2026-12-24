@@ -64,7 +64,7 @@ PROJE: EVO MONS
 
 KONU: Yeni Baro Başkan GLB modeli
 
-MEVCUT DURUM: Model bitti, oyuna takılmadı. Oyunda 5.1'deki eski model var.
+MEVCUT DURUM: Model 5.2 ile oyuna takıldı.
 
 YAPILAN DEĞİŞİKLİK: Yüz kullanıcının çiziminden, saç, eldiven, arma ve botlar yeniden şekillendirildi. 1,83 MB, 39.956 üçgen, 20 kemik, 23 animasyon, 8 malzeme, 2 gömülü doku. Khronos doğrulayıcıda 0 hata, 0 uyarı. Oyunun geçici kopyasında 2.5D testleri geçti.
 
