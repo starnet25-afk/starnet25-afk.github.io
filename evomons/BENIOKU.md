@@ -29,7 +29,10 @@ Savaş motoru aynıdır. `aksiyon/ekran.js` görüntüyü `EM.gorsel.kur` ile a�
 ## Savaş işaretleri (5.10, 5.12)
 - Yaratıklar atılma, kaçış, zıplama ve ışınlanmayla birbirinin içinden geçebilir. 5.10 ve 5.11'de taraflar sabitti, kullanıcı geri aldırdı (yedek/evo-mons-5.11).
 - Halka, isim, mini can, KAÇ/KORU ve hamle adı `aksiyon/cizim.js` `etiketler` ve `tehlike` içinde. Mavi: ekrandaki oyuncu, kırmızı: rakip. İki kişilik ekranda ilk oyuncu mavi.
-- Savaş kuralı değişirse `ekran/davet.js` `PROTO` artırılır (5.12'de 5).
+- Savaş kuralı değişirse `ekran/davet.js` `PROTO` artırılır (5.13'te 6).
+
+## Evrim taşı (5.13)
+Her boss zaferi 1 (lig ve keşif), keşif ve yabani savaşta her 6 zafer 1 (`motor/odul.js` `KES_TAS`, sayaç `S.oyuncu.evt`), ligde her 4 yeni rakip 1, 7 günlük hediye sırasında 1, günün bütün görevleri bitince 1, Markette 150 para.
 
 ## Market
 Kurallar `motor/market.js`, ekran `ekran/market.js`, bütün fiyat, paket, hediye ve görevler `veri/market.json` (değişince `node test/veri-derle.js`). Yeni arena eklenince `haritalar` listesine aynı sırayla fiyat ekle. Elmasla savaş gücü satma, Baro'yu satma. Elmas paketi ve reklam denemedir; gerçeği gelince `paketAl` ve `mkRek` değişir.

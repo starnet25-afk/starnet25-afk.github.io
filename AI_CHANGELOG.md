@@ -2,6 +2,14 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-24, 5.13
+- Dosyalar: motor/odul.js, motor/market.js, veri/market.json, veri/esyalar.json, ekran/ana.js, ekran/market.js (evrim taşı); aksiyon/stiller.js, yz.js, cizim.js (Baro); ekran/davet.js (PROTO 6); test/testler.js; BENIOKU.md
+- Açıklama (evrim taşı): Kullanıcı taşın para dışında kazanılmadığını bildirdi. Taş yalnız Lig'de geliyordu; keşif bossları bile vermiyordu. Artık her boss zaferi 1, her 6 keşif ya da yabani savaş zaferi 1 (sayaç sonuç ekranında), 7 günlük hediye sırasında 1, günün bütün görevleri bitince 1. Ligdeki ve Marketteki yollar kaldı. Dağılımı kullanıcı Claude'a bıraktı.
+- Açıklama (Baro): Liderlik Aurası, kusursuz kaçıştan gelen güç artışını siliyordu, düzeltildi. Koruma ve Liderlik çalışıyor ama görünmüyordu: işaret ve geri sayım eklendi. Koruma sarsılmazlığı 1,4 sn yerine 2 sn (o sürede hasar azaltması %25 yerine %30). Darbe ve Patlama'nın menzili arttı, Patlama 10 sn yerine 9 sn. Denge için genel çarpan 1.14'ten 1.06'ya indi.
+- Uyum: internet odasında iki taraf da 5.13 olmalı. Kayıtta yeni sayaç: oyuncu.evt. APK gerekmez.
+- Test: savaş motoru geçti (Baro kazanma oranı %50), kurallar 23, arayüz 56, 2.5D 20, davet 18, üyelik 34 ve 21. Gerçek telefonda denenmedi.
+- Geri dönüş: 464dd2b
+
 ## 2026-12-24, 5.12
 - Dosyalar: aksiyon/motor.js, stiller.js, boss.js (5.9 kurallarına dönüş + kısa vuruş donması), cizim.js, kukla.js; ekran/davet.js (PROTO 5); test/taraf.js kaldırıldı; BENIOKU.md
 - Açıklama: Kullanıcı sabit tarafları denedi ve oynanışı bozduğunu söyledi; isteğiyle yaratıklar yine birbirinin içinden geçebiliyor, yetenekler ve boss saldırıları eski davranışında. İsim, renk, uyarı, kamera, final yazısı ve 5.11'in akıcılık düzeltmeleri kaldı. Yere düşen yaratık 77 derece döndürüldüğü için kuyruğunun üstünde dikiliyordu; artık yere yığılıyor (2B yaratıklar).

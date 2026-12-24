@@ -5,7 +5,7 @@
 "tas": {"ad": "Yakalama mührü", "an": "Yabani yaratığı yakalamayı dener.", "fiyat": 30, "yakala": 1},
 "parlaktas": {"ad": "Parlak mühür", "an": "Yakalama ihtimali 1,7 kat.", "fiyat": 90, "yakala": 1.7},
 "muhur": {"ad": "Boss mührü", "an": "Boss yakalamak için gereken mühür. Boss yenilince bırakır.", "bossYakala": 1},
-"evrimtasi": {"ad": "Evrim taşı", "an": "Seviyesi yeten yaratığı evrimleştirir.", "fiyat": 150},
+"evrimtasi": {"ad": "Evrim taşı", "an": "Seviyesi yeten yaratığı evrimleştirir. Boss, keşif, günlük görev ve hediyeden de gelir.", "fiyat": 150},
 "xp2": {"ad": "2 kat XP", "an": "Sonraki 3 zaferinde yaratıkların iki kat XP alır. Alınca kendiliğinden çalışır.", "fiyat": 120, "savas": 3},
 "para2": {"ad": "2 kat para", "an": "Zaferlerinde iki kat para kazandırır. Satılmaz, günlük hediyeden ve deneme reklamından gelir.", "savas": 1}
 }

@@ -22,7 +22,7 @@
 "un-arena": {"tip":"unvan","ad":"Arena Kurdu","para":300},
 "un-efsane": {"tip":"unvan","ad":"Efsane Eğitmen","elmas":12}
 },
-"hediye": [{"ad":"40 para","para":40},{"ad":"2 yakalama mührü","ic":{"tas":2}},{"ad":"2 iksir","ic":{"iksir":2}},{"ad":"3 elmas","elmas":3},{"ad":"10 gelişim tozu","ic":{"toz":10}},{"ad":"3 zafer 2 kat para","ic":{"para2":3}},{"ad":"1 parlak mühür ve 5 elmas","ic":{"parlaktas":1},"elmas":5}],
+"hediye": [{"ad":"40 para","para":40},{"ad":"2 yakalama mührü","ic":{"tas":2}},{"ad":"2 iksir","ic":{"iksir":2}},{"ad":"3 elmas","elmas":3},{"ad":"1 evrim taşı","ic":{"evrimtasi":1}},{"ad":"3 zafer 2 kat para","ic":{"para2":3}},{"ad":"1 parlak mühür ve 5 elmas","ic":{"parlaktas":1},"elmas":5}],
 "gorevler": {
 "kazan": {"ad":"3 savaş kazan","n":3,"para":50,"elmas":2},
 "yakala": {"ad":"1 yaratık yakala","n":1,"para":40,"elmas":2},

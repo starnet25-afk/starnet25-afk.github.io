@@ -48,7 +48,7 @@ const gorevler=S=>{const D=M().donen;return[...M().sabit,D[S.market.gun%D.length
 // biten görevleri döndürür
 function olay(S,...adlar){if(!S.market)return[];gunle(S);const o=gorevler(S).filter(g=>!g.bitti).map(g=>g.id);for(const a of adlar)S.market.gorev[a]=(S.market.gorev[a]||0)+1;return gorevler(S).filter(g=>g.bitti&&o.includes(g.id))}
 const hepsi=S=>({elmas:M().hepsi,hazir:gorevler(S).every(g=>g.alindi),alindi:S.market.alinan.includes('hepsi')});
-function gorevAl(S,id){if(id==='hepsi'){const h=hepsi(S);if(!h.hazir||h.alindi)return null;S.market.alinan.push(id);ver(S,{elmas:h.elmas});return{para:0,elmas:h.elmas}}const g=gorevler(S).find(g=>g.id===id);if(!g||!g.bitti||g.alindi)return null;S.market.alinan.push(id);ver(S,{para:g.para,elmas:g.elmas});return g}
+function gorevAl(S,id){if(id==='hepsi'){const h=hepsi(S);if(!h.hazir||h.alindi)return null;S.market.alinan.push(id);ver(S,{elmas:h.elmas,ic:{evrimtasi:1}});return{para:0,elmas:h.elmas,tas:1}}const g=gorevler(S).find(g=>g.id===id);if(!g||!g.bitti||g.alindi)return null;S.market.alinan.push(id);ver(S,{para:g.para,elmas:g.elmas});return g}
 // --- deneme satın alma ve deneme reklamı ---
 const paketHak=(S,id)=>!S.market.al['e:'+id];
 function paketAl(S,id){const p=Object.prototype.hasOwnProperty.call(M().elmasPaketi,id)&&M().elmasPaketi[id];if(!p||!paketHak(S,id))return null;S.market.al['e:'+id]=1;S.market.deneme+=p.elmas;ver(S,{elmas:p.elmas});return p}

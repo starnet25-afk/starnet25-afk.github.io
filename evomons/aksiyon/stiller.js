@@ -47,7 +47,7 @@ h:{v1:{poz:'dal'},v2:{poz:'kafa'},v3:{poz:'yukari',ky:-260},v4:{poz:'dal',at:c=>
 kusursuz(s,f,D){s.Z.push({k:f.k,x:D.x,w:64,yk:[0,420],gec:.18,sur:.09,t:0,tik:0,gor:'yildirim',takip:1,M:{guc:12,tur:'Elektrik',kategori:'ozel',efekt:'simsek'},h:{kx:120,ky:-300,st:.6,agir:1}})},cakis:(s,f,c)=>c.z({x:f.x,w:110,yk:[0,300],gec:.01,sur:.1,gor:'yildirim',M:c.gucle(.5)}),final:{ad2:'Göğün öfkesi'},finalYap(c){finalYagmur(c,'yildirim',10)}},
 {ad:'Volkanların hükümdarı',an:'Zırhını kır: su saldırıları iki kat aşındırır. Zırhı kırılınca kalbi açığa çıkar.',govde:'kaya',denge:1,can:560,hiz:150},
 {ad:'Fırtınaların hükümdarı',an:'Havada uçar. Büyük yıldırımından sonra yorgun düşüp yere iner, o an saldır.',govde:'kanat',denge:1,can:520,hiz:260,uc:1},
-{ad:'Küçük lider',an:'Kısa boylu ama yumrukları ağır. Dördüncü vuruşu yere altın halka açar. Takımdayken herkesin canı yavaşça yenilenir.',govde:'insan',denge:1.14,mesafe:130,boy:.96,carpan:{on:.95,son:.95},kac:{sn:.26,v:900,tip:'takla'},
+{ad:'Küçük lider',an:'Kısa boylu ama yumrukları ağır. Dördüncü vuruşu yere altın halka açar. Takımdayken herkesin canı yavaşça yenilenir.',govde:'insan',denge:1.06,mesafe:130,boy:.96,carpan:{on:.95,son:.95},kac:{sn:.26,v:900,tip:'takla'},
 h:{v1:{poz:'pence'},v2:{poz:'kafa'},v3:{poz:'savur'},v4:{poz:'ez',at:c=>c.z({x:c.f.x+c.y*90,w:110,yk:[0,170],gec:0,sur:.14,gor:'halka',M:c.gucle(.3),h:{kx:520,ky:-340}})},yukari:{poz:'yukari'},dalis:{poz:'ez'}},
 cakis:(s,f,c)=>c.z({x:f.x,w:130,yk:[0,200],gec:.01,sur:.14,gor:'halka',M:c.gucle(.45)}),final:{ad2:'Aslan ruhu'},finalYap(c){finalAslan(c)}}];
 // --- finaller ---
@@ -108,10 +108,10 @@ A.YET={
 'gun-isigi':{kisa:'Işık sütunu',si:'yagmur',sn:7,on:.22,an:'Rakibe doğru ilerleyen ışık sütunları.',yap(c){for(let i=0;i<5;i++)c.sonra(i*.13,()=>c.z({x:A.sik(c.f.x+c.y*(150+i*120),40,1560),w:54,yk:[0,520],gec:.2,sur:.14,gor:'isikSutun',M:c.gucle(.5),h:{kx:60,ky:-420,st:.5}}))}},
 'isik-hizi':{kisa:'Işık hızı',si:'guclen',sn:10,on:.06,son:.05,an:'Rakibin yanında belirir, altı saniye çok hızlanır.',yap(c){if(c.uz>200)c.isinlan(c.D.x-c.y*(c.D.en+c.f.en+30));c.guclen(1.4,6,1)}},
 // Baro Başkan
-'baskan-darbesi':{kisa:'Darbe',si:'vur',sn:4,on:.12,son:.16,an:'İleri atılıp ağır bir yumruk indirir, sersemletebilir.',yap(c){c.dash(1150,.22,.62,{kx:520,ky:-360,st:.6})}},
-'aslan-korumasi':{kisa:'Koruma',si:'kalkan',sn:8,on:.08,an:'Altı saniye bütün takımın savunması %30 artar, kısa süre sarsılmazsın.',yap(c){c.kal(1.4,.75,'');c.s.T[c.f.k].kor=6}},
-'enerji-patlamasi':{kisa:'Patlama',si:'patlama',sn:10,on:.26,zirh:1,an:'Çevresinde büyük ışık patlaması, rakibi uzağa savurur.',yap(c){c.z({x:c.f.x,w:240,yk:[0,320],gec:0,sur:.16,gor:'patlar',M:c.gucle(.62),h:{kx:880,ky:-420,st:.65}});c.z({x:c.f.x,w:260,yk:[0,260],gec:.05,sur:.2,gor:'halka',bos:1})}},
-'liderlik-aurasi':{kisa:'Liderlik',si:'guclen',sn:12,on:.14,son:.08,an:'Altı saniye bütün takım %20 daha sert vurur.',yap(c){c.s.T[c.f.k].lid=6;c.guclen(1,6,0)}},
+'baskan-darbesi':{kisa:'Darbe',si:'vur',sn:4,on:.12,son:.16,an:'İleri atılıp ağır bir yumruk indirir, sersemletebilir.',yap(c){c.dash(1250,.3,.62,{kx:520,ky:-360,st:.6})}},
+'aslan-korumasi':{kisa:'Koruma',si:'kalkan',sn:8,on:.08,an:'Altı saniye bütün takımın savunması %30 artar, ilk iki saniye sarsılmazsın.',yap(c){c.kal(2,.7,'');c.s.T[c.f.k].kor=6}},
+'enerji-patlamasi':{kisa:'Patlama',si:'patlama',sn:9,on:.26,zirh:1,an:'Çevresinde büyük ışık patlaması, rakibi uzağa savurur.',yap(c){c.z({x:c.f.x,w:310,yk:[0,320],gec:0,sur:.16,gor:'patlar',M:c.gucle(.66),h:{kx:880,ky:-420,st:.65}});c.z({x:c.f.x,w:330,yk:[0,260],gec:.05,sur:.2,gor:'halka',bos:1})}},
+'liderlik-aurasi':{kisa:'Liderlik',si:'guclen',sn:12,on:.14,son:.08,an:'Altı saniye bütün takım %20 daha sert vurur.',yap(c){c.s.T[c.f.k].lid=6;A.ev(c.s,'guclen',{k:c.f.k,tur:'Işık'})} /* kendi güç artışına dokunmaz, üstüne eklenir */},
 // Kayaçınar
 'kok-duvari':{kisa:'Kök duvarı',si:'duvar',sn:9.5,on:.14,an:'Önünde mermi durduran kök duvarı yükselir ve iter.',yap(c){c.kal(2.6,.6,'alan');c.z({x:c.f.x+c.y*130,w:70,yk:[0,240],gec:.02,sur:.5,gor:'kok',M:{guc:12,tur:'Bitki',kategori:'fiziksel',efekt:'patlama'},h:{kx:620,ky:-300,yon:c.y}})}},
 'cinar-darbesi':{kisa:'Çınar darbesi',si:'vur',sn:4.6,on:.24,zirh:1,an:'Tepeden inen ağır dal, havadakini yere çakar.',yap(c){c.f.vx=c.y*Math.min(700,Math.max(0,c.uz-120)*3);A.ev(c.s,'savur',{k:c.f.k,ha:'dolu',h:A.hareket(c.f,'dolu')});c.z({yapis:'a',kay:110,w:120,yk:[0,330],gec:0,sur:.14,gor:'yok',h:{kx:320,ky:c.D.z>40?700:-260,st:.7,cak:1}})}},

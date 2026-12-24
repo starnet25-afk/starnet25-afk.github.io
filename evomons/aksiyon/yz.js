@@ -2,7 +2,7 @@
 // Zorluk yalnızca tepki süresini, kaçışı ve kombo becerisini değiştirir. Her saldırıdan önce kısa bir uyarı duruşu verir.
 (EM=>{const Q=EM.aksiyon,Z={kolay:{ara:.4,kac:.12,atak:.42,yet:.3,bag:.42,hava:.15,uyar:.44},orta:{ara:.24,kac:.34,atak:.64,yet:.5,bag:.74,hava:.5,uyar:.32},zor:{ara:.14,kac:.58,atak:.82,yet:.72,bag:.94,hava:.85,uyar:.26}};
 // yeteneğin işe yaradığı uzaklık, düğme simgesine göre
-const MEN={mermi:[170,900],ok:[170,1000],kaya:[170,700],seri:[150,900],isin:[120,800],dalga:[140,800],yagmur:[110,900],simsek:[110,900],patlama:[0,190],sarmal:[60,650],pence:[80,480],hilal:[60,600],halkalar:[100,700],dikit:[60,560],muhur:[60,900],ez:[60,900],vur:[0,230]};
+const MEN={mermi:[170,900],ok:[170,1000],kaya:[170,700],seri:[150,900],isin:[120,800],dalga:[140,800],yagmur:[110,900],simsek:[110,900],patlama:[0,240],sarmal:[60,650],pence:[80,480],hilal:[60,600],halkalar:[100,700],dikit:[60,560],muhur:[60,900],ez:[60,900],vur:[0,230]};
 function yz(s,k,zor=s.zorluk){const a=s.akil[k]=s.akil[k]||{t:0},c=Z[zor]||Z.orta,f=s.f[k],D=s.f[Q.obur(k)],S=Q.STIL[f.no],g=Q.bos(),r=()=>Q.zar(s),dx=D.x-f.x,uz=Math.abs(dx),y=Math.sign(dx)||1,yar=n=>[0,1,2,3].filter(i=>f.cd[i]<=0&&n(f.yt[i]));
 if(a.kim!==f){a.kim=f;a.uyar=a.dol=0;a.yur=0;a.t=.35}g.x=a.yur||0;if(s.bitti||f.hp<=0||f.st==='tasta')return Q.bos();a.t-=Q.ADIM;
 if(D.hp<=0||D.st==='giris'){g.x=uz<240?-y*.6:0;return g}
