@@ -1,0 +1,37 @@
+# EVO MONS: değişiklik kaydı
+
+En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
+
+## 2026-12-24, belgeler (oyun sürümü değişmedi)
+- Dosyalar: AI_DEVELOPMENT_PROTOCOL.md, AI_PROJECT_STATUS.md, AI_CHANGELOG.md, AI_TECHNICAL_DECISIONS.md, AI_PENDING_REVIEWS.md
+- Açıklama: Claude ve ChatGPT ortak çalışma belgeleri. evomons/ klasörüne dokunulmadı, APK gerekmez.
+- Test: evomons/ altında fark olmadığı denetlendi.
+- Geri dönüş: commit geri alınır, oyunu etkilemez.
+
+## 2026-12-24, 5.1 (6dc78c7)
+- Dosyalar: gorsel/ ve modeldeki duruşlar
+- Açıklama: 3D görüntü daha net, ışıltı kare hızından bağımsız, kafa vuruşu ve yenilgi duruşu düzeltildi.
+- Test: kurallar 14 geçti, arayüz geçti, 2.5D geçti. Aksiyon ve davet tekrarlanmadı.
+- Geri dönüş: e0ddd2f
+
+## 2026-12-24, 5.0 (e0ddd2f)
+- Dosyalar: yeni gorsel/ modülü, aksiyon/ekran.js bağlantısı, android sürümü
+- Açıklama: 2.5D görüntü, 3D Baro Başkan, 2D'ye güvenli dönüş, Profil'de ayar ve deneme alanı.
+- Test: kurallar 14 geçti; aksiyon, arayüz, davet ve 2.5D geçti (güncel Chromium ve Chrome 83). APK derlendi, imza eşleşti.
+- Geri dönüş: 1ec636f ya da Profil'den 2D seçimi
+
+## 2026-12-24, 4.7 (1ec636f)
+- Baro Başkan yalnız final değince konuşur. Test: kurallar 14 geçti, arayüz geçti.
+
+## 4.1 ile 4.6 arası
+| Sürüm | Commit | Açıklama |
+|---|---|---|
+| 4.6 | e75825f | Baro Başkan yeni görsel paketi, kare kare canlandırma |
+| 4.5 | 13f2f3a | Kartlarda "Nasıl yakalanır?" |
+| 4.4 | 1091a0a | Baro Başkan karakteri, haritada zor yakalama |
+| 4.3.1 | 8db6100 | Açılışa "Designed By NoKTa" imzası |
+| 4.3 | 845ab49 | Açılışta iki mod, Güncelle tuşu, botlar, sohbet |
+| 4.2 | b57518e | Gelişim ve Rekabet modu, davet kodu |
+| 4.1 | 9dd86c1 | Oyun, kaynak ve kendini güncelleyen uygulama |
+
+Bu sürümlerin test ayrıntısı burada: kayıt yok.
