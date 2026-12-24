@@ -6,7 +6,8 @@ function rakip(n,lig=1){const N=NORMAL(),t=EM.veri.karakterler[n];if(t.boss){con
 const sv=Math.min(98,4+n*2+(lig-1)*22),adet=Math.min(6,1+Math.floor(n/4)+(lig-1)),L=[];for(let i=0;i<adet;i++)L.push(Y.yeni(N[(n+i*5)%N.length],Math.max(2,sv-(i?1:0)),{id:`r${n+1}-${i}`,uid:`r${n+1}-${i}`}));L[0].id=L[0].uid='r'+(n+1);
 return{id:'r'+(n+1),no:n,sv,zorluk:lig>1||n>=8?'zor':n>=4?'orta':'kolay',takim:L.reverse()}}
 const rakipler=lig=>[...NORMAL(),...BOSS()].map(n=>rakip(n,lig));
-const yabani=(sv,zar=Math.random)=>{const L=NORMAL(),w=L.map(n=>({Sıradan:5,Nadir:4,Özel:2.5,Efsanevi:1})[EM.veri.karakterler[n].nadir]||1);let r=zar()*w.reduce((a,b)=>a+b),i=0;while((r-=w[i])>0)i++;const x=Math.max(2,Math.min(95,sv-3+Math.floor(zar()*6)));return Y.yeni(L[i],x)};
+const YW={Sıradan:5,Nadir:4,Özel:2.5,Efsanevi:1},yw=n=>YW[EM.veri.karakterler[n].nadir]||1,yabaniSans=n=>NORMAL().includes(n)?yw(n)/NORMAL().reduce((a,i)=>a+yw(i),0):0;
+const yabani=(sv,zar=Math.random)=>{const L=NORMAL(),w=L.map(yw);let r=zar()*w.reduce((a,b)=>a+b),i=0;while((r-=w[i])>0)i++;const x=Math.max(2,Math.min(95,sv-3+Math.floor(zar()*6)));return Y.yeni(L[i],x)};
 // yakalanan yaratık kayda girer: tarih, yer ve nasıl yakalandığıyla birlikte
 function yakaladi(S,b,nasil,yer){const y={...b,id:'y'+Y.uid(),uid:Y.uid(),xp:0,z:0,tarih:Date.now(),nasil,...(yer?{yer}:{})};S.Y.push(y);if(S.takim.length<EM.veri.kurallar.takim)S.takim.push(y.id);if(!S.gorulen.includes(y.no))S.gorulen.push(y.no);return y}
 const birakToz=y=>5+Math.floor(y.sv/5)+(y.agac||[]).length*3;
@@ -20,4 +21,4 @@ if(s.neden==='yakala'){const f=D[s.yakalanan],y=yakaladi(S,f.y,'Savaşta',o.yer)
 if(k&&o.rakip){if(ilk)S.won.push(o.rakip);if(bossMu){S.esya.evrimtasi++;sat.push('1 evrim taşı');S.boss[o.rakip]=(S.boss[o.rakip]||0)+1;if(S.esya.muhur<1&&!S.Y.some(y=>y.no===D[0].no&&!y.fr)){S.esya.muhur++;sat.push('Boss mührü: bir dahaki savaşta canı %25 altındayken yakalayabilirsin')}}else if(ilk&&S.won.length%4===0){S.esya.evrimtasi++;sat.push('1 evrim taşı')}
 if(rakipler(1).every(r=>S.won.includes(r.id))){S.lig++;S.won=[];sat.push(`${S.lig}. lige çıktın, rakipler güçlendi`)}}
 return{kazandi:k,satirlar:sat,yaratiklar:L,para}}
-EM.odul={rakip,rakipler,yabani,isle,yakaladi,birakToz}})(globalThis.EM=globalThis.EM||{});
+EM.odul={rakip,rakipler,yabani,yabaniSans,isle,yakaladi,birakToz}})(globalThis.EM=globalThis.EM||{});

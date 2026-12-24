@@ -141,3 +141,5 @@ dialog.gen{width:min(980px,calc(100vw - 20px))}.od2{display:grid;grid-template-c
 .sh-b{position:absolute;z-index:3;top:62px;left:calc(50% + 32px);max-width:min(300px,40vw);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:4px 10px;font:800 15px/1.25 Nunito,sans-serif;overflow-wrap:anywhere;pointer-events:none}
 @media(orientation:portrait){.od2{grid-template-columns:minmax(0,1fr)}.od2 .tkm{grid-template-columns:repeat(3,minmax(0,1fr))}.od2>.sh{position:static;height:220px}.dv-son.shl{grid-template-columns:minmax(0,1fr)}.dv-son.shl>.sh{height:180px}}
 .imza{margin-right:auto;font:400 17px/1.2 "Paytone One",Nunito,sans-serif;white-space:nowrap}
+
+.yb{margin:14px 0}.yb h3{margin:0 0 6px}.yb p{margin:4px 0}.yb ul{margin:8px 0 0;padding-left:20px}.yb li{margin:3px 0}.ybt{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.ybt th,.ybt td{padding:5px 8px;text-align:left;border-bottom:1px solid #ddd6ea}.ybt td+td{font-weight:800}

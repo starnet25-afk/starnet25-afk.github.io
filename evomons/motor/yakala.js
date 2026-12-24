@@ -4,4 +4,6 @@ function ihtimal(f,arac){const K=EM.veri.kurallar.yakala,tas=EM.veri.esyalar[ara
 if(!tas.yakala)return 0;// kahraman: ancak canı %25 altındayken ve düşük ihtimalle
 if(EM.yaratik.tur(f).kahraman){const h=f.hp/f.max/.25;return h>1?0:Math.min(.3,(.04+.08*(1-h))*tas.yakala)}
 const p=K.nadir[N(f)]*(1.35-1.15*f.hp/f.max)*tas.yakala*(Object.keys(f.d).length?K.durum:1);return Math.max(K.enAz,Math.min(K.enCok,p))}
-EM.yakala={ihtimal}})(globalThis.EM=globalThis.EM||{});
+// kamerada mühür tutmayınca kaçma ihtimali
+const kacma=y=>.16+(1-EM.veri.kurallar.yakala.nadir[N(y)])*.35;
+EM.yakala={ihtimal,kacma}})(globalThis.EM=globalThis.EM||{});

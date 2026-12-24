@@ -14,3 +14,4 @@ Derleme yok; klasör olduğu gibi HTTPS bir adrese konur. Bilgisayarda: `python3
 - Testler: `node test/testler.js` (kurallar), `node test/aksiyon.js` (savaş ve denge, birkaç dakika), `node test/arayuz.js <tek dosya>` (tarayıcı, Playwright gerekir).
 - `arsiv/` (depoda yok): 2.1 dosyaları, iki telefonlu maç denemesi ve 3.1'in sıra tabanlı motoru. Pakete girmez.
 - Baro Başkan (`karakterler.json` sıra 14, `kahraman:1`, 4.4): yalnız Keşif haritasında çıkar (`veri/dogma.json` `kahraman`: 20 dakikalık dilimlerin %11'i), yalnız savaşta ve canı %25 altındayken yakalanır (`motor/yakala.js`), hediye ya da ödül olarak verilmez. Rekabette ortaya konup kaptırılabilir. Antrenmanda herkese açıktır. Sesleri `ekran/bebek.js` ve `karakter/ses/baro-*.mp3`; `baro-orijinal.mp3` kullanıcının kendi kaydıdır, değiştirme.
+- `ekran/yakbilgi.js`: kartlardaki "Nasıl yakalanır?" bölümü. Rakamlar kurallardan hesaplanır (harita sıklığı için doğma kuralı 240 dilim çalıştırılır), elle yazılmaz.
