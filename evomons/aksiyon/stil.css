@@ -40,3 +40,4 @@
 @media(orientation:portrait){.cd-cevir{display:flex}}
 @media(min-width:1000px) and (min-height:600px){.cd-sag:not(.b){transform:scale(1.25);transform-origin:100% 100%}.iki .cd-sag{transform:none!important}}
 #dovus *{-webkit-tap-highlight-color:transparent}
+.cd-bek{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:6;background:#21123be0;color:#fff;border:2px solid #fff;border-radius:14px;padding:10px 18px;font:800 17px Nunito,sans-serif}.cd-p.benim b{color:#ffd21f}

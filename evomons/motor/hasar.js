@@ -7,7 +7,7 @@ const savunma=(D,m)=>(fizik(m)?D.dg.savunma:D.dg.ozelSavunma)*EM.durum.carp(D,'s
 function kalkan(D,m,taraf){if(m.deler)return 1;let o=1;for(const k of[D.kal,taraf?.kal])if(k&&k.n>0&&(!k.kategori||k.kategori===(fizik(m)?'fiziksel':'ozel')))o=Math.min(o,k.oran);return o}
 // x: {kritik, zar (0.95-1.05), zaman, arena, savun, taraf}
 function hesapla(A,D,m,x={}){const H=EM.veri.kurallar.hasar,S=fizik(m)?A.dg.saldiri:A.dg.ozelSaldiri,V=Math.max(1,savunma(D,m)),tur=EM.tur.carpan(m.tur,D.tur);
-let d=m.guc*H.k*Math.pow(S/V,H.us)*EM.yaratik.buyume(A.sv)*tur*(x.kritik?H.kritikCarpan:1)*(x.arena!=null?EM.arena.guc(x.arena,m.tur):1)*(x.zar??1)*(x.zaman??1)*(A.boss?EM.veri.kurallar.boss.hasar:1)*(D.boss?EM.veri.kurallar.boss.alinan:1);
+let d=m.guc*H.k*EM.hes.pow(S/V,H.us)*EM.yaratik.buyume(A.sv)*tur*(x.kritik?H.kritikCarpan:1)*(x.arena!=null?EM.arena.guc(x.arena,m.tur):1)*(x.zar??1)*(x.zaman??1)*(A.boss?EM.veri.kurallar.boss.hasar:1)*(D.boss?EM.veri.kurallar.boss.alinan:1);
 d*=EM.durum.carp(A,'hasar')*(A.guclu&&!m.bas?A.guclu:1)*(m.azCan&&A.hp/A.max<.4?m.azCan:1)*(m.karsi&&m.karsi.turler.some(t=>D.tur.includes(t))?m.karsi.oran:1);
 d*=(x.savun&&!m.deler?H.savun:x.savun?.7:1)*kalkan(D,m,x.taraf);
 return{d:Math.max(1,Math.round(d)),tur,kalkan:kalkan(D,m,x.taraf)<1}}

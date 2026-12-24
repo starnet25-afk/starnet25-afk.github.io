@@ -24,7 +24,7 @@ function hareket(f,ad){if(f.h_[ad])return f.h_[ad];const S=ST(f),x={...H[ad]};fo
 // gelişim ağacından gelen ek parça
 function iz(c,gor){const yer=['dalga','alevDalga','sarsinti'].includes(gor);c.p({gor,M:c.gucle(.4),nisan:yer?0:1,om:.8,...(yer?{z:32,vx:c.y*600,r:38,dal:80,del:1}:{vx:c.y*820,r:22,iz:gor==='kure'||gor==='hayalet'?620:0}),h:{kx:200,ky:-260,st:.42}})}
 // --- kurulum ---
-function dovuscu(y,k,ai){const t=EM.yaratik.tur(y),S=EM.aksiyon.STIL[y.no],b=t.boss,sv=EM.savas.savasci(y),G=EM.yaratik.buyume(y.sv),ev_=b?1:EM.veri.kurallar.seviye.evrimCarpan[Math.min(2,y.evrim)],c=(v,u,m)=>Math.pow(v,u)*Math.pow(m,1-u)*ev_,gm=EM.gelisim.etkiler(y),gl=k=>EM.gelisim.carp(y,k);
+function dovuscu(y,k,ai){const t=EM.yaratik.tur(y),S=EM.aksiyon.STIL[y.no],b=t.boss,sv=EM.savas.savasci(y),G=EM.yaratik.buyume(y.sv),ev_=b?1:EM.veri.kurallar.seviye.evrimCarpan[Math.min(2,y.evrim)],c=(v,u,m)=>EM.hes.pow(v,u)*EM.hes.pow(m,1-u)*ev_,gm=EM.gelisim.etkiler(y),gl=k=>EM.gelisim.carp(y,k);
 // karakterler.json değerleri dövüş için yumuşatılır; seviye farkı canda ve hasarda aynı oranda büyür
 sv.dg=b?{saldiri:104,ozelSaldiri:104,savunma:96,ozelSavunma:96,hiz:100}:{saldiri:c(t.deger.saldiri,.45,92),ozelSaldiri:c(t.deger.ozelSaldiri,.45,92),savunma:c(t.deger.savunma,.45,84),ozelSavunma:c(t.deger.ozelSavunma,.45,84),hiz:t.deger.hiz};
 for(const k in sv.dg)sv.dg[k]*=gl(k);const max=Math.round((b?S.can:c(t.deger.can,.5,95))*CAN*G*gl('can')),hz=sv.dg.hiz;
@@ -42,7 +42,7 @@ if(D.dok>0){if(D.st==='kac'&&D.t<.2&&!D.mukem&&h.yakin!==0){D.mukem=1;if(D.k==='
 // karşı duruş: vurulunca rakibin arkasına geçer
 if(D.kal>0&&D.kalTip==='karsi'&&!m.final&&!h.kir){D.kal=0;D.kalTip='';D.x=sik(A.x-A.yon*(A.en+D.en+10),s.sol,s.sag);D.dok=.35;yonel(s,D);ev(s,'kaybol',{k:D.k,x:D.x,z:orta(D)});vur(s,D,A,{guc:16,tur:D.tur[0],kategori:'fiziksel',efekt:'pence'},{kx:260,ky:-420,st:.6,agir:1,yon:D.yon});return 0}
 const kr=zar(s)<.1+A.gm.kritik,et=EM.tur.carpan(m.tur,D.tur),r=EM.hasar.hesapla(A.sav,D.sav,{isabet:100,...m,guc:m.guc*10,deler:1},{arena:s.ar,kritik:kr,zar:.95+zar(s)*.1});
-let d=r.d/10*KAT/Math.sqrt(et)*A.guc0*(A.gucT>0?A.guc:1)*Math.pow(m.final?.985:.935,Math.min(12,D.kombo)),kal=0;if(A.boss)d/=EM.veri.kurallar.boss.hasar;if(D.boss)d/=EM.veri.kurallar.boss.alinan;
+let d=r.d/10*KAT/Math.sqrt(et)*A.guc0*(A.gucT>0?A.guc:1)*EM.hes.pow(m.final?.985:.935,Math.min(12,D.kombo)),kal=0;if(A.boss)d/=EM.veri.kurallar.boss.hasar;if(D.boss)d/=EM.veri.kurallar.boss.alinan;
 if(D.kal>0&&!h.kir&&!m.final){d*=D.kalOran;kal=1}if(D.st==='kirik')d*=1.55;if(D.st==='dolum'&&ST(D).kabuk)d*=.5;
 if(m.azCan&&A.hp/A.max<.4)d*=1.4;if(m.karsi&&m.karsi.turler.some(t=>D.tur.includes(t)))d*=m.karsi.oran;d*=(ST(D).alinan?.(s,D,h)??1)*D.gm.zirh;
 d=Math.max(1,Math.round(d));D.hp=Math.max(0,D.hp-d);D.kombo++;D.komboT=1.1;D.beyaz=D.hp<=0?.02:.075;const I=s.ist[A.k];I.hasar+=d;I.enKombo=Math.max(I.enKombo,D.kombo);
@@ -53,7 +53,7 @@ if(D.boss){EM.aksiyon.boss.vuruldu(s,A,D,m,h,d)}
 else{const zirh=(D.kal>0&&!h.kir&&!m.final)||(D.zirh>0&&!m.final&&!h.kir);
 if(D.kal>0&&h.kir){D.kal=0;ev(s,'kirildi',{k:D.k,x:D.x,z:orta(D)})}
 if(kal&&D.kalTip==='diken'&&h.yakin&&A.hp>0){A.hp=Math.max(1,A.hp-Math.round(d*1.2));A.vx=-h.yon*420;A.beyaz=.07;ev(s,'diken',{k:D.k,x:(A.x+D.x)/2,z:orta(D),d:Math.round(d*1.2),to:A.k})}
-if(!zirh||D.hp<=0){D.st='sersem';D.t=0;D.ha=D.h=null;D.dolu=0;D.at=0;D.sure=h.st*Math.pow(.95,Math.min(10,D.kombo));D.vx=h.yon*h.kx;D.dus=0;if(h.ky||D.z>0){D.vz=-(h.ky||-190);D.z=Math.max(D.z,1)}if(D.kombo>=14&&!m.final||D.hp<=0){D.dus=1;if(D.hp>0)D.dok=.8; /* 14 vuruştan sonra kombo kopar: kimse köşede bitmeyen komboya sıkışmaz */D.vz=Math.max(D.vz,430);D.vx=h.yon*Math.max(300,h.kx)}if(h.agir&&h.kx>400||h.cak)D.dus=1;if(h.kok){D.kok=h.kok}}}
+if(!zirh||D.hp<=0){D.st='sersem';D.t=0;D.ha=D.h=null;D.dolu=0;D.at=0;D.sure=h.st*EM.hes.pow(.95,Math.min(10,D.kombo));D.vx=h.yon*h.kx;D.dus=0;if(h.ky||D.z>0){D.vz=-(h.ky||-190);D.z=Math.max(D.z,1)}if(D.kombo>=14&&!m.final||D.hp<=0){D.dus=1;if(D.hp>0)D.dok=.8; /* 14 vuruştan sonra kombo kopar: kimse köşede bitmeyen komboya sıkışmaz */D.vz=Math.max(D.vz,430);D.vx=h.yon*Math.max(300,h.kx)}if(h.agir&&h.kx>400||h.cak)D.dus=1;if(h.kok){D.kok=h.kok}}}
 if(D.hp>0)for(const e of m.etki||[]){if(zar(s)>=e.ihtimal)continue;etki(s,D,e.durum)}
 ST(A).isabet?.(s,A,D,m,h,d);if(A.gm.etki&&D.hp>0&&D.kombo>0&&D.kombo%5===0)etki(s,D,A.gm.etki);return d}
 function etki(s,D,ad){if(D.hp<=0)return;if(ad==='yanma'||ad==='zehir'){D.yanma=3;D.d.yanma=1}else if(ad==='yavaslama'||ad==='kirilma'||ad==='korku'){D.yavas=ad==='korku'?1.6:3;D.d.yavaslama=1}else if(ad==='donma'||ad==='sersem'){if(D.boss||D.mus>0)return;D.st='sersem';D.t=0;D.sure=.85;D.mus=6;D.ha=D.h=null}else return;ev(s,'durum',{k:D.k,durum:ad})}
@@ -70,7 +70,7 @@ function araclar(s,f,m){const D=s.f[o(f.k)],y=f.yon,g=yetGuc(m)*(m.final?.42/.42
 return{s,f,D,y,m,g,M,zar:()=>zar(s),uz:Math.abs(D.x-f.x),
 gucle:(k,x)=>({...M,guc:g*k,...x}),
 p(x={}){const q={k:f.k,x:f.x+y*f.en,z:orta(f),vx:y*860,vz:0,r:24,om:1.6,M,gor:'kure',...x,h:{kx:280,ky:-170,st:.42,yon:Math.sign(x.vx||y)||y,...x.h}};
-if(x.nisan){const a=Math.atan2(orta(D)-q.z,Math.max(60,Math.abs(D.x-q.x))),b=sik(a,-1.1,1.1),v=Math.abs(q.vx);q.vx=Math.sign(q.vx)*Math.cos(b)*v;q.vz=Math.sin(b)*v}s.P.push(q);return q},
+if(x.nisan){const a=EM.hes.atan2(orta(D)-q.z,Math.max(60,Math.abs(D.x-q.x))),b=sik(a,-1.1,1.1),v=Math.abs(q.vx);q.vx=Math.sign(q.vx)*EM.hes.cos(b)*v;q.vz=EM.hes.sin(b)*v}s.P.push(q);return q},
 z(x={}){const q={k:f.k,x:D.x,w:80,yk:[0,190],gec:.35,sur:.12,t:0,tik:0,M,gor:'patlar',...x,h:{kx:160,ky:-420,st:.5,agir:1,...x.h}};s.Z.push(q);return q},
 dash(v,sn,k=1,h={}){f.vx=y*v;f.at=sn;f.atH={M:{...M,guc:g*k},h:{kx:200,ky:-300,st:.5,agir:1,...h},k:0};f.dok=Math.max(f.dok,sn*.8);f.ck=0;if(f.z>0||D.z>60){f.z=Math.max(f.z,1);f.vz=sik((D.z-f.z)/sn*1.3,-1500,1100)}},
 kal(sn,oran,tip=''){f.kal=sn;f.kalOran=oran;f.kalTip=tip;ev(s,'kalkan',{k:f.k,tur:m.tur})},
@@ -116,7 +116,7 @@ if(e.iyiles){if(s.esyaCd>0||f.hp<=0||f.hp>=f.max)return false;T.esya[id]--;s.esy
 if(e.temizle){if(!(f.yanma>0||f.yavas>0||f.kok>0))return false;T.esya[id]--;f.yanma=f.yavas=f.kok=0;f.d={};ev(s,'can',{k:'a',h:0,tur:'Peri'});return true}
 if(e.yakala||e.bossYakala){const p=sans(s,id);if(p<=0||s.tasat)return false;T.esya[id]--;s.tasat={t:0,id,p,x0:f.x,z0:orta(f),ok:zar(s)<p,vur:0};ev(s,'tas',{x:f.x,z:orta(f)});return true}return false}
 function sans(s,id){const D=s.f.b;if(!s.yakala||D.hp<=0)return 0;const d={};if(D.yanma>0)d.yanma=1;if(D.yavas>0||D.st==='sersem')d.yavaslama=1;return EM.yakala.ihtimal({y:D.y,no:D.no,boss:D.boss,hp:D.hp,max:D.max,d},id)}
-function tasAdim(s){const q=s.tasat,D=s.f.b;q.t+=ADIM;if(q.t<.35){const u=q.t/.35;q.x=q.x0+(D.x-q.x0)*u;q.z=q.z0+(orta(D)-q.z0)*u+Math.sin(u*Math.PI)*120;return}
+function tasAdim(s){const q=s.tasat,D=s.f.b;q.t+=ADIM;if(q.t<.35){const u=q.t/.35;q.x=q.x0+(D.x-q.x0)*u;q.z=q.z0+(orta(D)-q.z0)*u+EM.hes.sin(u*Math.PI)*120;return}
 if(!q.vur){if(D.hp<=0){s.tasat=null;return}q.vur=1;q.x=D.x;D.st='tasta';D.t=0;D.vx=0;D.at=0;D.dok=9;ev(s,'tasGir',{x:D.x,z:orta(D)})}
 q.z=Math.max(26,q.z-600*ADIM);D.vx=0;if(q.t>1.45){D.dok=.2;if(q.ok){s.bitti='a';s.neden='yakala';s.yakalanan=s.T.b.i;ev(s,'yakalandi',{x:q.x,z:q.z})}else{bitir(D);D.vz=420;D.z=1;ev(s,'kurtuldu',{x:q.x,z:q.z,k:'b'});s.tasat=null}}}
 // --- ilerleme ---
@@ -144,7 +144,7 @@ if(!f.ucar&&(f.z>0||f.vz>0)){const as=f.st==='sersem'&&f.kombo<9?.78:1;f.vz-=YER
 f.x+=f.vx*n;if(f.x<s.sol||f.x>s.sag){if(f.st==='sersem'&&Math.abs(f.vx)>450){f.vx*=-.45;f.vz=Math.max(f.vz,320);f.z=Math.max(f.z,1);ev(s,'duvar',{k:f.k,x:f.x,z:orta(f)})}f.x=sik(f.x,s.sol,s.sag)}
 if(yerde(f)&&f.st==='bos')f.kos+=Math.abs(f.vx)*n}
 function nesneler(s){const n=ADIM;for(const g of s.G)g.t-=n;const hazir=s.G.filter(g=>g.t<=0);if(hazir.length){s.G=s.G.filter(g=>g.t>0);for(const g of hazir)if(g.f.hp>0&&!s.bitti&&s.f[g.k]===g.f)g.fn()}
-for(const p of s.P){const D=s.f[o(p.k)],A=s.f[p.k];p.om-=n;if(p.iz){const a=Math.atan2(orta(D)-p.z,D.x-p.x),v=p.iz>1?p.iz:660;p.vx+=(Math.cos(a)*v-p.vx)*n*4.4;p.vz+=(Math.sin(a)*v-p.vz)*n*4.4}if(p.yc){p.vz-=p.yc*n;if(p.z<p.r&&p.vz<0){if(p.sek>0){p.sek--;p.vz*=-.62;p.z=p.r;ev(s,'toz',{x:p.x});p.bit=0}else{p.om=0;p.z=p.r}}}if(p.buyu)p.r=Math.min(p.enR||78,p.r+p.buyu*n);p.x+=p.vx*n;p.z+=p.vz*n;
+for(const p of s.P){const D=s.f[o(p.k)],A=s.f[p.k];p.om-=n;if(p.iz){const a=EM.hes.atan2(orta(D)-p.z,D.x-p.x),v=p.iz>1?p.iz:660;p.vx+=(EM.hes.cos(a)*v-p.vx)*n*4.4;p.vz+=(EM.hes.sin(a)*v-p.vz)*n*4.4}if(p.yc){p.vz-=p.yc*n;if(p.z<p.r&&p.vz<0){if(p.sek>0){p.sek--;p.vz*=-.62;p.z=p.r;ev(s,'toz',{x:p.x});p.bit=0}else{p.om=0;p.z=p.r}}}if(p.buyu)p.r=Math.min(p.enR||78,p.r+p.buyu*n);p.x+=p.vx*n;p.z+=p.vz*n;
 // koruyucu alan mermiyi siler, prizma geri yollar
 if(D.kal>0&&!p.M.final&&!p.ge&&Math.abs(D.x-p.x)<D.en+p.r+46&&Math.abs(orta(D)-p.z)<D.boy*.9){if(D.kalTip==='yansit'){p.k=D.k;p.vx*=-1.1;p.vz*=-1;p.h={...p.h,yon:Math.sign(p.vx)};p.bit=0;p.om=Math.max(p.om,1);ev(s,'yansidi',{k:D.k,x:p.x,z:p.z});continue}if(D.kalTip==='alan'){p.om=0;ev(s,'yansidi',{k:D.k,x:p.x,z:p.z});continue}}
 if((p.cok?p.t0===undefined||s.t-p.t0>p.cok:!p.bit)&&Math.abs(D.x-p.x)<p.r+D.en*.8&&Math.abs(orta(D)-p.z)<(p.yuk||p.r)+D.boy*.42&&!(p.dal&&D.z>p.dal)){const d=D.dok>0;vur(s,A,D,p.M,{...p.h,yon:p.cok?Math.sign(p.vx)||p.h.yon:p.h.yon});p.t0=s.t;if(p.cek&&!D.boss&&!d)D.x+=(p.x-D.x)*.5;p.bit=1;if(!p.del&&!p.cok&&!d){p.om=0;p.carp=1}if(p.cok&&!--p.tk)p.om=0}

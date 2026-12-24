@@ -85,7 +85,7 @@ T+=ddt;const a=s.f.a,b=s.f.b;
 // yavaş telefonda çözünürlük düşer, oyun hızı korunur
 if(dt>0&&dt<.049){kareD+=dt;if(++kareN>=80){const or=kareD/kareN;if(or>.0205&&kalite>.55&&!document.hidden){kalite*=.82;boyut()}kareD=kareN=0}}
 const uz=Math.abs(a.x-b.x),oran=W/H,hz=Math.max(a.z,b.boss?0:b.z),fin=[a,b].find(f=>f.st==='yet'&&f.ym.final),bs=b.boss;
-let w=sik(uz+(bs?760:640),bs?1240:940,Math.min(1560,GW-14,GH*oran-14));w=Math.max(w,Math.min(1300,(hz+330)*oran*.8));const cx=(a.x+b.x)/2+(s.ikili?0:w*.09),cy=YER-w/oran*(bs?.2:.12),h_=1-Math.exp(-4.5*dt);
+let w=sik(uz+(bs?760:640),bs?1240:940,Math.min(1560,GW-14,GH*oran-14));w=Math.max(w,Math.min(1300,(hz+330)*oran*.8));const cx=(a.x+b.x)/2+(!s.tek?0:w*.09),cy=YER-w/oran*(bs?.2:.12),h_=1-Math.exp(-4.5*dt);
 kam.w+=(w-kam.w)*h_;kam.x+=(cx-kam.x)*Math.min(1,h_*1.3);kam.y+=(cy-hz*.5-kam.y)*h_;kam.vur*=Math.exp(-11*dt);const vw=kam.w*(1-kam.vur),vh=vw/oran;kam.x=sik(kam.x,vw/2+6,GW-vw/2-6);kam.y=sik(kam.y,vh/2+6,GH-vh/2-6);
 kam.sars*=Math.exp(-11*dt);const sx=az?0:(Math.random()-.5)*kam.sars*2,sy=az?0:(Math.random()-.5)*kam.sars*1.6,m=cv.width/vw;g.setTransform(m,0,0,m,cv.width/2-(kam.x+sx)*m,cv.height/2-(kam.y+sy)*m);nor();g.drawImage(ar,0,0,GW,GH);
 if(O[6]&&!az){if((simT-=dt)<0){simT=rn(4,9);parlak=1}if(parlak>0){parlak-=dt*4;g.fillStyle='#dfe9ff';g.globalAlpha=Math.max(0,parlak)*.4;g.fillRect(0,0,GW,GH);nor()}}

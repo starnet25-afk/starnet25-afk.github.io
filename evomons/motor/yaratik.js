@@ -11,8 +11,8 @@ const evrimAdi=y=>tur(y).evrimler[Math.min(y.evrim,sonEvrim(y))],ad=y=>y.ad||evr
 function degerler(y){const t=tur(y),o={};
 if(t.boss){const g=buyume(y.sv)/buyume(100),a=V().kurallar.boss.canAlt;for(const d of DG)o[d]=Math.max(1,Math.round(t.deger[d]*g));o.can=Math.max(1,Math.round(t.deger.can*g*(a+(1-a)*y.sv/100)));for(const d of DG)o[d]=Math.round(o[d]*(1+(y.gel?.[d]||0)*V().gelisim.deger.artis));return o}
 // denge: toplamı yüksek yaratıklar biraz törpülenir, can farkı daraltılır (kurallar.json seviye.denge)
-const n=K().denge,top=DG.reduce((a,d)=>a+t.deger[d],0),c=K().evrimCarpan[Math.min(y.evrim,2)]*Math.pow(n.ortalama/top,n.us)*buyume(y.sv);
-const gl=d=>1+(y.gel?.[d]||0)*V().gelisim.deger.artis;for(const d of DG){const x=d==='can'?n.can*Math.pow(t.deger.can/n.can,n.canUs):t.deger[d];o[d]=Math.max(1,Math.round(x*c*gl(d)))}return o}
+const n=K().denge,top=DG.reduce((a,d)=>a+t.deger[d],0),c=K().evrimCarpan[Math.min(y.evrim,2)]*EM.hes.pow(n.ortalama/top,n.us)*buyume(y.sv);
+const gl=d=>1+(y.gel?.[d]||0)*V().gelisim.deger.artis;for(const d of DG){const x=d==='can'?n.can*EM.hes.pow(t.deger.can/n.can,n.canUs):t.deger[d];o[d]=Math.max(1,Math.round(x*c*gl(d)))}return o}
 const guc=y=>{const d=degerler(y);return DG.reduce((a,k)=>a+d[k],0)};
 // --- XP ---
 const xpGerek=sv=>Math.round((20+6*sv)*(.5+.05*sv));
