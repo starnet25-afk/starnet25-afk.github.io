@@ -60,13 +60,13 @@ Depoda olmayanlar: imza anahtarı, kaynak görseller, eski sürüm arşivi ve Ba
 - Deneme: elmas paketleri (para alınmaz) ve reklam. Gerçek ödeme ve reklam yok.
 
 ## Test durumu (5.8)
-- 5.8: kurallar 22, arayüz 56, 2.5D 20, davet tekrar çalıştırmada geçti (ayrıntı AI_CHANGELOG).
 | Test | Sonuç |
 |---|---|
-| test/testler.js | 14 geçti |
-| test/arayuz.js | Geçti |
-| test/gorsel.js | 20 denetim geçti, güncel Chromium ve Chrome 83 |
-| test/aksiyon.js, test/davet.js | Son olarak 5.0'da geçti, ilgili dosyalar o zamandan beri aynı |
+| test/testler.js | 22 geçti |
+| test/arayuz.js | 56 geçti |
+| test/gorsel.js | 20 geçti (güncel Chromium) |
+| test/davet.js | Tekrar çalıştırmada geçti, ayrıntı AI_CHANGELOG |
+| test/aksiyon.js | Son olarak 5.0'da geçti, savaş kuralları o zamandan beri aynı |
 | Gerçek telefon | 5.0 kullanıcının telefonunda videoda yaklaşık 117 kare/sn. 5.2 telefonda görüldü, 5.3 henüz denenmedi |
 | Düşük donanımlı telefon | Denenmedi |
 
