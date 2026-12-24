@@ -35,7 +35,7 @@
 #dovus.iki [data-yer="0"]{right:142px;bottom:66px}#dovus.iki [data-yer="1"]{right:95px;bottom:66px}#dovus.iki [data-yer="2"]{right:48px;bottom:74px}#dovus.iki [data-yer="3"]{right:1px;bottom:78px}#dovus.iki .fin{bottom:128px;width:46px;height:46px;right:0}#dovus.iki .fin small{display:none}#dovus.iki .vur small{display:none}
 .iki .cd-tk button[disabled]{width:42px}
 .cd-ust:not(.x) .cd-p.a .cd-tk{position:relative}.cd-p.a .cd-tk:not(:empty)::after{content:'Dokun, değiştir';position:absolute;left:0;top:100%;margin-top:2px;font:800 11px/1.2 Nunito,sans-serif;color:#fff;text-shadow:0 1px 2px #21123b,0 0 3px #21123b;pointer-events:none}.iki .cd-p .cd-tk::after{display:none}
-@media(max-width:780px){.cd-es{top:106px}.cd-es~.cd-duy,.cd-duy{top:148px}.iki .cd-duy{top:104px}}
+@media(max-width:860px){.cd-es{top:106px}.cd-es~.cd-duy,.cd-duy{top:148px}.iki .cd-duy{top:104px}}
 @media(max-height:350px){.cd-ust .cd-p.b .cd-tk button[disabled]{width:12px!important;height:12px!important;border-width:1px;border-radius:50%}.cd-p.b .cd-tk [disabled] img{display:none}}
 @media(orientation:portrait){.cd-cevir{display:flex}}
 @media(min-width:1000px) and (min-height:600px){.cd-sag:not(.b){transform:scale(1.25);transform-origin:100% 100%}.iki .cd-sag{transform:none!important}}

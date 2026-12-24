@@ -1,0 +1,37 @@
+{
+"haritalar": [{"para":0},{"para":250},{"para":250},{"para":250},{"para":300},{"para":300},{"para":350},{"para":350},{"para":600},{"elmas":15}],
+"paketler": {
+"iksirli": {"ad":"İksir paketi","an":"5 iksir","ic":{"iksir":5},"para":170},
+"muhurlu": {"ad":"Mühür paketi","an":"5 yakalama mührü","ic":{"tas":5},"para":125},
+"avci": {"ad":"Avcı paketi","an":"5 yakalama mührü, 2 parlak mühür, 2 iksir","ic":{"tas":5,"parlaktas":2,"iksir":2},"para":330},
+"sefer": {"ad":"Sefer paketi","an":"3 iksir, 1 büyük iksir, 2 ilaç, 3 yakalama mührü","ic":{"iksir":3,"buyukiksir":1,"ilac":2,"tas":3},"para":290}
+},
+"gorunum": {
+"iz-mavi": {"tip":"vurus","ad":"Buz mavisi","renk":["#ffffff","#bfeaff","#38b6ff","#1267d6"],"para":150},
+"iz-yesil": {"tip":"vurus","ad":"Zehir yeşili","renk":["#f6ffd9","#b6ff5c","#3fd13a","#127a2c"],"para":150},
+"iz-mor": {"tip":"vurus","ad":"Gece moru","renk":["#fbeaff","#dca0ff","#a445ff","#5a14b8"],"para":250},
+"iz-altin": {"tip":"vurus","ad":"Altın","renk":["#ffffff","#ffefa0","#ffc61a","#c27a00"],"elmas":8},
+"iz-seker": {"tip":"vurus","ad":"Pembe ve turkuaz","renk":["#ffffff","#8ffcff","#ff5fc4","#b01680"],"elmas":12},
+"cer-gumus": {"tip":"cerceve","ad":"Gümüş çerçeve","renk":["#eef3fa","#8b9ab3"],"para":200},
+"cer-orman": {"tip":"cerceve","ad":"Orman çerçevesi","renk":["#b8f08a","#1f7a32"],"para":300},
+"cer-altin": {"tip":"cerceve","ad":"Altın çerçeve","renk":["#fff3a6","#d99200"],"elmas":10},
+"cer-gece": {"tip":"cerceve","ad":"Gece çerçevesi","renk":["#ff8ae2","#3b1a9c"],"elmas":12},
+"un-avci": {"tip":"unvan","ad":"Avcı","para":100},
+"un-kasif": {"tip":"unvan","ad":"Sokak Kaşifi","para":150},
+"un-koleksiyon": {"tip":"unvan","ad":"Koleksiyoncu","para":200},
+"un-arena": {"tip":"unvan","ad":"Arena Kurdu","para":300},
+"un-efsane": {"tip":"unvan","ad":"Efsane Eğitmen","elmas":12}
+},
+"hediye": [{"ad":"40 para","para":40},{"ad":"2 yakalama mührü","ic":{"tas":2}},{"ad":"2 iksir","ic":{"iksir":2}},{"ad":"3 elmas","elmas":3},{"ad":"10 gelişim tozu","ic":{"toz":10}},{"ad":"3 zafer 2 kat para","ic":{"para2":3}},{"ad":"1 parlak mühür ve 5 elmas","ic":{"parlaktas":1},"elmas":5}],
+"gorevler": {
+"kazan": {"ad":"3 savaş kazan","n":3,"para":50,"elmas":2},
+"yakala": {"ad":"1 yaratık yakala","n":1,"para":40,"elmas":2},
+"oyna": {"ad":"5 savaş yap","n":5,"para":40,"elmas":2},
+"kesif": {"ad":"Keşifte 2 savaş kazan","n":2,"para":50,"elmas":2},
+"bot": {"ad":"Botlara karşı 2 maç kazan","n":2,"para":40,"elmas":2}
+},
+"sabit": ["kazan","yakala"], "donen": ["oyna","kesif","bot"], "hepsi": 4,
+"elmasPaketi": {"kucuk":{"ad":"Küçük kese","elmas":20},"orta":{"ad":"Orta kese","elmas":60},"buyuk":{"ad":"Büyük sandık","elmas":150}},
+"reklam": {"gunluk":5,"sure":6,"oduller":{"elmas":{"ad":"2 elmas","elmas":2},"para":{"ad":"40 para","para":40},"kat":{"ad":"1 zaferde 2 kat para","ic":{"para2":1}}}},
+"yaratik": {"adet":4,"kat":8,"gunluk":1}, "indirim": {"adet":3,"hak":3}
+}

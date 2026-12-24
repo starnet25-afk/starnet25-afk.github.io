@@ -2,6 +2,14 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-24, 5.8
+- Dosyalar: yeni motor/market.js, ekran/market.js, veri/market.json; veri/esyalar.json, motor/odul.js, motor/kayit.js, ekran/ana.js, ekran/davet.js (unvan), aksiyon/ekran.js ve cizim.js (büyük iksir düğmesi, vuruş izi rengi), stil dosyaları, testler
+- Açıklama: Kullanıcının isteğiyle "Çanta" yerine "Market". Bölümler: Vitrin (günlük hediye, günlük görevler, günün indirimleri), Eşyalar, Haritalar, Görünümler, Yaratıklar, Elmas. Harita satın almak onu savaştan önce seçme hakkı verir; otomatik gelen arenalar kapanmaz. Elmas yalnız görünüm ve harita alır, savaş gücü almaz. Baro ve bosslar satılmaz. Kayıt kopyası Profil'e taşındı. Hasar kuralları değişmedi, APK gerekmez.
+- Gerçek değil: elmas paketleri ve reklamlar denemedir. Ödeme, reklam ağı ve sunucu bağlantısı yok; deneme elması kayıtta ayrı sayılır.
+- Bilinen sınır: günler telefonun saatine bağlı, saat değiştirilerek hile yapılabilir.
+- Test: kurallar 22, arayüz 56, 2.5D 20 geçti; market Chrome 83'te açıldı. Davet ilk çalışmada 1. maçın bitiş canında fark gösterip süreye takıldı, ikincide tamamı geçti: bitişten sonraki karelerde can yenilenmesi sürdüğü için ölçüm anına bağlı. Klavye denemesinde "E mühür atar" adımı bazen kalıyor, 5.7'de de aynı. Gerçek telefonda denenmedi.
+- Geri dönüş: 647fdc7
+
 ## 2026-12-24, 5.7
 - Dosyalar: motor/odul.js (fiyat, satış, geri alma), ekran/ana.js (market), ekran/davet.js (oyuncuya satış), ekran/stil.css, testler
 - Açıklama: Kullanıcının isteğiyle yaratık satışı, yalnız oyun parasıyla. Markete: çoklu seçim, "fazlaları seç", son satışı geri alma. Oyuncuya: internet odasında fiyat teklifi, alıcı kabul edince el değişir. Baro satılmaz (yalnız Rekabet maçında el değiştirir), bosslar yalnız markete satılır, son yaratık satılmaz. APK gerekmez.
