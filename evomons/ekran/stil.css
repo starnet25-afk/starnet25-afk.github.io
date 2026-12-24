@@ -140,3 +140,4 @@ dialog.gen{width:min(980px,calc(100vw - 20px))}.od2{display:grid;grid-template-c
 .sh-h{position:absolute;top:108px;left:50%;transform:translateX(-50%);width:min(420px,60vw);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;z-index:4}.sh-h button{font-size:14px;line-height:1.1;padding:3px 4px;box-shadow:0 2px 0 var(--ink)}
 .sh-b{position:absolute;z-index:3;top:62px;left:calc(50% + 32px);max-width:min(300px,40vw);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:4px 10px;font:800 15px/1.25 Nunito,sans-serif;overflow-wrap:anywhere;pointer-events:none}
 @media(orientation:portrait){.od2{grid-template-columns:minmax(0,1fr)}.od2 .tkm{grid-template-columns:repeat(3,minmax(0,1fr))}.od2>.sh{position:static;height:220px}.dv-son.shl{grid-template-columns:minmax(0,1fr)}.dv-son.shl>.sh{height:180px}}
+.imza{margin-right:auto;font:400 17px/1.2 "Paytone One",Nunito,sans-serif;white-space:nowrap}
