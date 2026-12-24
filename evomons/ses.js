@@ -1,6 +1,6 @@
 // Sesler. Vuruş, düğme ve para sesleri kodla üretilir; karakter sesi dosyadan çalar (veri/karakterler.json: ses). Her türün kendi fırlatma ve çarpma sesi var.
 (EM=>{EM.ses=(()=>{let x=null,ana=null,acik=true;const tampon={};try{acik=localStorage.getItem('kapisma-ses')!=='0'}catch(e){}
-function hazir(){if(!acik)return null;if(!x){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;x=new A();ana=x.createDynamicsCompressor();const g=x.createGain();g.gain.value=.55;ana.connect(g);g.connect(x.destination)}if(x.state==='suspended')x.resume();return x}
+function hazir(){if(!acik)return null;if(!x){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;x=new A();ana=x.createDynamicsCompressor();const g=x.createGain();g.gain.value=.55;ana.connect(g);g.connect(x.destination)}if(x.state!=='running')x.resume()?.catch?.(()=>{});return x}
 const zarf=(v,t,s)=>{const g=x.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+s);g.connect(ana);return g};
 function ton(f1,f2,s,v=.4,tip='sine',b=0){const t=x.currentTime+b,o=x.createOscillator();o.type=tip;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+s);o.connect(zarf(v,t,s));o.start(t);o.stop(t+s+.02)}
 let gur=null;function hisir(f1,f2,s,v=.4,b=0,tip='lowpass'){if(!gur){gur=x.createBuffer(1,x.sampleRate,x.sampleRate);const d=gur.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
@@ -28,7 +28,9 @@ Object.assign(TS,{İnsan:TS.Işık,Toprak:TS.Kaya,Uçan:TS.Rüzgâr,Peri:TS.Iş�
 const firlat=(t,T)=>{if(hazir())(TS[t]||TS.Ateş).f(T)},carp=(t,g,kr)=>{if(!hazir())return;(TS[t]||TS.Ateş).c(g);if(g>.15)ton(120,38,.2+g*.2,.5+g*.4);if(kr)hisir(6000,900,.2,.45,.02,'highpass')};
 async function kar(y){if(!hazir())return;const u=EM.yaratik.tur(y).ses;if(!u){EM.bebek?.kar(y);return}try{tampon[u]=tampon[u]||fetch(u).then(r=>r.arrayBuffer()).then(b=>x.decodeAudioData(b));const b=await tampon[u],n=x.createBufferSource();n.buffer=b;n.playbackRate.value=[1.35,1.15,1][y.evrim]||1;n.connect(ana);n.start()}catch(e){delete tampon[u]}}
 document.addEventListener('click',e=>{if(e.target.closest('button:not(.cd-b)'))cal('dugme')},true);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)x?.suspend();else if(acik)x?.resume()});
+// iPhone ses kilidini yalnız parmak kalkınca, tık ya da tuşla açar; araya giren arama sonrası da burası düzeltir
+for(const t of['touchend','pointerup','keydown'])document.addEventListener(t,()=>{if(!x||x.state!=='running')hazir()},{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)x?.suspend();else if(acik)x?.resume()?.catch?.(()=>{})});
 function cal(a){if(hazir())S[a]?.()}
 // EM.bebek için: kodla ses ya da dosya
 const araclar=()=>hazir()&&{x,ana,zarf,hisir,ton,tampon};

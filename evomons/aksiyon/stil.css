@@ -42,3 +42,10 @@
 #dovus *{-webkit-tap-highlight-color:transparent}
 .cd-bek{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:6;background:#21123be0;color:#fff;border:2px solid #fff;border-radius:14px;padding:10px 18px;font:800 17px Nunito,sans-serif}.cd-p.benim b{color:#ffd21f}
 #dovus .y.res .ik{filter:none;margin:0}#dovus .y.res .ik img{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+
+/* bilgisayar: tuş yazıları, çubuk gizli */
+#dovus.pc .cd-cub{display:none}#dovus.pc [data-tus]::before{content:attr(data-tus);position:absolute;top:-9px;left:50%;transform:translateX(-50%);z-index:3;background:#fff;color:#21123b;border:2px solid #21123b;border-radius:6px;padding:1px 5px;font:800 12px/1.2 Nunito,sans-serif;white-space:nowrap;text-shadow:none}#dovus.pc .fin{opacity:.75}#dovus .cd-es button{position:relative}#dovus.pc .cd-es button::before{top:auto;bottom:-13px}
+#dovus.pc:not(.iki) .cd-p.a .cd-tk:not(:empty)::after{content:'R ile değiştir'}#dovus.pc .cd-dr ul{font-size:12.5px;margin-bottom:6px}
+.wt{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:3px 18px;margin:0 0 10px;text-align:left;max-width:800px;font:600 13px/1.3 Nunito,sans-serif}.wt>div{display:flex}.wt dt{flex:none;width:132px;font-weight:800}.wt dd{margin:0}.cd-dr .wt dt{color:#ffd21f}.wo{margin:0 0 10px;padding-left:22px;line-height:1.4}
+.cd-ust{top:max(8px,env(safe-area-inset-top))}.cd-sag{bottom:max(8px,calc(env(safe-area-inset-bottom) - 4px))}
+@media(hover:hover) and (pointer:fine){button:not(:disabled):hover{filter:brightness(1.06)}}

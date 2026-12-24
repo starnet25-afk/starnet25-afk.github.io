@@ -2,6 +2,12 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-24, 5.6
+- Dosyalar: yeni ekran/web.js, web/ (site.webmanifest, ikonlar); aksiyon/ekran.js ve stil.css (klavye, fare, tuş yazıları), ses.js, ekran/stil.css, ekran/ana.js, index.html, test/tek-dosya.js
+- Açıklama: Kullanıcının isteğiyle bilgisayar ve iPhone için web sürümü. Fare (sol vur, sağ kaç, orta final), yeni tuşlar (Q, E, T, R, C, Enter), yetenek tuşları ekrandaki sırayla. Shift kaç tuşu kaldırıldı (Windows yapışkan tuşlar). iOS: ana ekran simgesi, güvenli kenarlar, ses kilidi, 100dvh. Savaş motoru değişmedi, APK gerekmez.
+- Test: kurallar 15, arayüz 43, 2.5D geçti; klavye ve fare 13 adım gerçek tarayıcıda denendi. iPhone yalnız Chromium'da taklit edildi, gerçek Safari'de denenmedi. Aksiyon ve davet tekrarlanmadı.
+- Geri dönüş: 9db5f31
+
 ## 2026-12-24, 5.5
 - Dosyalar: ekran/ana.js, ekran/saha.js, ekran/kesif.js, test/arayuz.js, surum.json
 - Açıklama: Kullanıcı yakaladıklarını bulamadı. Kayıt doğruydu (savaşta yakalama yeniden açınca da duruyor). Keşif'e "Yakaladıkların" düğmesi, sonuç ekranına kısayol ve "yenildi ama yakalanmadı" açıklaması eklendi; koleksiyonda son yakalanan başta. APK gerekmez.
