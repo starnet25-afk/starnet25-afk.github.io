@@ -2,6 +2,14 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-24, 5.10
+- Dosyalar: aksiyon/motor.js, stiller.js, boss.js, cizim.js, ekran.js; ekran/davet.js (PROTO 3); yeni test/taraf.js; BENIOKU.md
+- Açıklama: Kullanıcının isteğiyle savaşta taraflar sabit: soldaki hep solda, sağdaki hep sağda. Atılma, ışınlanma, zıplama, kaçış, çekilme ve takım değişimi rakibin öbür yanına geçiremez; ileri kaçış dibindeki rakibi iter (köşeden çıkış). Arkaya geçen yetenekler önden vuracak biçimde değişti, güçleri aynı. Bosslar büyük saldırıda sağa çekilir, güvenli yerler oyuncunun tarafında çıkar.
+- Görüntü: yaratık üstünde isim ve mini can, ayak altında mavi ya da kırmızı halka, saldırılarda taraf rengi, daha az parlama ve parça, KAÇ / KORU uyarısı, daha yakın ve daha az sallanan kamera, finalde yavaşlama ve kimin finali yazısı, hamle adı kullananın üstünde.
+- Uyum: savaş kuralı değiştiği için internet odasında iki taraf da 5.10 olmalı. Kayıt biçimi değişmedi, APK gerekmez.
+- Test: taraf denemesi 448.557 adımda taraf değişimi yok; savaş motoru (792 dövüş, boss, final) geçti, yaratıkların kazanma oranı %42-58; kurallar 22, arayüz 56, 2.5D 20, davet 18, üyelik 34 ve 21 geçti. Gerçek telefonda denenmedi.
+- Geri dönüş: 553f602
+
 ## 2026-12-24, 5.9
 - Dosyalar: yeni ekran/uyelik.js, sunucu/uyelik.js, sunucu/uyelik.sql, test/uyelik.mjs, test/uyelik-sunucu.mjs; motor/kayit.js (arit), ekran/ana.js, index.html, ekran/stil.css
 - Açıklama: Kullanıcının isteğiyle üyelik: kullanıcı adı ve şifre, e-posta yok, kurtarma kodu var, misafir oynamak açık. Kayıt hesapla eşlenir, başka cihazda girince geri gelir. İki cihaz ayrı ilerlediyse oyuncu seçer, öbürü yedekte kalır. Sunucu ayrı bir Cloudflare Worker ve D1 veritabanıdır; site GitHub'da kalır. APK gerekmez.

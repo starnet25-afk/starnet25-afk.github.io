@@ -26,6 +26,11 @@ Savaş motoru aynıdır. `aksiyon/ekran.js` görüntüyü `EM.gorsel.kur` ile a�
 - Baro modeli (5.2) kodla üretilir. Önce yüz: `python gorsel/arac/yuz.py gorsel/arac/yuz-kaynak.png baro-yuz.png` (kullanıcının çiziminden), sonra `python gorsel/arac/baro.py gorsel/baro.glb baro-yuz.png` (numpy, scipy, scikit-image, fast-simplification, opencv). PNG'den `gorsel/baro-yuz.webp` de yenilenir; ikisi birlikte değişmeli, yüz ağının yeri dokuya göredir. Three.js paketi `uc-derle.sh` (0.170.0).
 - Test: `node test/gorsel.js <tek dosya>`; `CHROME=<yol>` ile eski tarayıcıda (Chrome 83 denendi).
 
+## Sabit taraflar ve savaş işaretleri (5.10)
+- `aksiyon/motor.js` `taraf(s)`: a hep solda, b hep sağda; her adımın sonunda uygulanır. Yeni yetenek yazarken rakibin öbür yanına geçme, `f.yon` değerini elle değiştirme. Deneme: `node test/taraf.js`.
+- Halka, isim, mini can, KAÇ/KORU ve hamle adı `aksiyon/cizim.js` `etiketler` ve `tehlike` içinde. Mavi: ekrandaki oyuncu, kırmızı: rakip. İki kişilik ekranda sol mavi, sağ kırmızı.
+- Savaş kuralı değişirse `ekran/davet.js` `PROTO` artırılır (5.10'da 3).
+
 ## Market
 Kurallar `motor/market.js`, ekran `ekran/market.js`, bütün fiyat, paket, hediye ve görevler `veri/market.json` (değişince `node test/veri-derle.js`). Yeni arena eklenince `haritalar` listesine aynı sırayla fiyat ekle. Elmasla savaş gücü satma, Baro'yu satma. Elmas paketi ve reklam denemedir; gerçeği gelince `paketAl` ve `mkRek` değişir.
 

@@ -16,7 +16,7 @@ kok.innerHTML=`<canvas class="cd-t"></canvas><canvas class="cd-e"></canvas>
 ${iki?'':`<div class="cd-es"></div>`}
 ${iki?'<div class="cd-cub a" data-c="a"><i></i></div><div class="cd-cub b" data-c="b"><i></i></div>':'<div class="cd-cub a" data-c="a"><i></i></div>'}
 ${dugme('a',ben)}${iki?dugme('b'):''}<div class="cd-cevir"><b>Telefonu yan çevir</b><span>Savaş yatay ekranda oynanır.</span></div>`;kok.classList.toggle('iki',!!iki);
-const $=q=>kok.querySelector(q),cv=$('.cd-t'),C=await(EM.gorsel?.kur||Q.cizim)(cv,s),E=EM.efekt.kur($('.cd-e'),n=>C.sars(n*.3));
+const $=q=>kok.querySelector(q),cv=$('.cd-t'),C=await(EM.gorsel?.kur||Q.cizim)(cv,s),E=EM.efekt.kur($('.cd-e'),n=>C.sars(n*.3));C.ben(ben);{const f=E.isabet;E.isabet=(b,t,g,...x)=>f(b,t,(g??.4)*.6,...x)} // parlama ve parça az tutulur, yaratıklar efektin altında kaybolmasın
 const Pk=(x,z,b_)=>({...C.e2p(x,z),b:(b_||130)*C.olc()}),fp=f=>Pk(f.x,Q.orta(f),f.boy);let durdu=0,oldu=0;
 // pc: klavye ya da fareyle oynanıyor; tuş yazıları çıkar, ekrandaki çubuk gizlenir. Dokununca kapanır.
 let pc=!EM.uygulama&&matchMedia('(hover:hover) and (pointer:fine)').matches,fareSon=0;const pcYap=v=>{v=!!v;if(v!==pc||!pcYap.ilk){pcYap.ilk=1;pc=v;kok.classList.toggle('pc',v);ip.yaz()}};
@@ -51,7 +51,7 @@ pcYap(pc);
 function dur(x){if(s.bitti)return;durdu=x&&!ag?1:0;temiz();$('.cd-dr')?.remove();if(x){const f=s.f[ben],S=Q.STIL[f.no],e=document.createElement('div');e.className='cd-dr';e.innerHTML=`<h2>${esc(f.ad)}: ${S.ad}</h2><p>${esc(S.an)}</p><ul><li><b>Vur ×4</b> kombo</li><li><b>Çubuk yukarı + Vur</b> havaya kaldırır, zıplayıp havada sürdür</li><li><b>Havada çubuk aşağı + Vur</b> yere çakma</li><li><b>Kaçarken Vur</b> atılma vuruşu</li><li><b>Vur'u basılı tut</b> dolumlu vuruş, kalkanı ve savunmayı kırar</li><li><b>Tam anında Kaç</b> zaman yavaşlar, güçlenirsin</li>${f.yt.map(m=>`<li><b>${esc(m.kisa)}</b> ${esc(m.an)}</li>`).join('')}${boss?`<li><b>Boss</b> ${esc(EM.veri.karakterler[s.f.b.no].zayif.ipucu)}</li>`:''}</ul>${pc&&!iki?EM.web.tablo():''}<div class="row"><button class="go" data-s="devam">Devam</button>${EM.web.tamVar()?'<button data-web="tam">Tam ekran</button>':''}<button data-s="cekil">Savaştan çekil</button></div>`;kok.append(e)}}
 const tik=e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.s==='devam')dur(0);else o.cekil?.()};kok.addEventListener('click',tik);
 // --- olaylar: ses, efekt, sarsıntı ---
-const kom=$('.cd-kom'),duy=$('.cd-duy');let komT=0;const duyur=(t,c,ufak)=>{duy.classList.toggle('ufak',!!ufak);duy.textContent=t;duy.style.color=c||'#fff';duy.classList.remove('on');void duy.offsetWidth;duy.classList.add('on')},R=EM.efekt.RENK,sacla=(t,x,z,n,h,b)=>{const p=Pk(x,z);E.sac(t,p.x,p.y,Math.round(n*Math.min(1,C.kalite+.2)),h,b)};
+const kom=$('.cd-kom'),duy=$('.cd-duy');let komT=0;const duyur=(t,c,ufak)=>{duy.classList.toggle('ufak',!!ufak);duy.textContent=t;duy.style.color=c||'#fff';duy.classList.remove('on');void duy.offsetWidth;duy.classList.add('on')},R=EM.efekt.RENK,sacla=(t,x,z,n,h,b)=>{const p=Pk(x,z);E.sac(t,p.x,p.y,Math.round(n*.55*Math.min(1,C.kalite+.2)),h,b)};
 const O={
 savur(e){C.hilal(e.k,e.h,e.k===ben&&o.vurus);EM.ses.cal(e.h.agir?'firlat':'kac')},
 isabet(e){const f=s.f[e.to],p=Pk(e.x,e.z,Math.min(190,f.boy)*(e.agir?.8:.55)),sert=e.agir?.62:.22,rt=e.k===ben&&o.vurus&&!e.agir&&(!e.efekt||e.efekt==='pence')?o.vurus:e.tur;E.isabet(p,rt,Math.min(1,sert+e.d/f.max),e.efekt==='pence'?'':e.efekt,e.kr);EM.ses.carp(e.tur,sert+(e.kr?.2:0),e.kr);C.yaz(e.x,e.z+Math.min(200,f.boy)*.35,e.d+(e.kr?'!':''),e.to===ben?'#ff9aa2':e.kr?'#ffd21f':e.et>1?'#ffb35c':e.et<1?'#cfd6e6':'#fff',e.agir||e.kr?1.3:.9);C.sars(e.agir?9:3.2);C.it(e.agir?.03:.01);C.izSac(e.x,e.z,rt,e.agir?9:4);
@@ -59,8 +59,8 @@ if(e.k===ben||iki){if(e.kombo>1){kom.hidden=false;kom.className='cd-kom '+(iki?e
 kusursuz(e){E.halka(Pk(e.x,e.z,170),.35,'#8fe9ff');EM.ses.cal('iyi');if(e.k===ben||iki)duyur('Tam anında!','#8fe9ff',1)},
 kac(e){EM.ses.cal('kac');sacla('Rüzgâr',e.x,8,6,150,6)},zip(e){sacla(e.iki?s.f[e.k].tur[0]:'Toprak',e.x,e.z,7,130,5);EM.ses.cal('salla')},toz(e){sacla('Toprak',e.x,0,e.buyuk?18:5,e.buyuk?300:110,e.buyuk?9:5);if(e.buyuk){C.sars(9);EM.ses.carp('Toprak',.5)}},
 yat(e){sacla('Toprak',e.x,0,12,190,7);C.sars(6);EM.ses.carp('Toprak',.2)},duvar(e){sacla('Kaya',e.x,e.z,14,260,8);C.sars(10)},
-yetenek(e){EM.ses.firlat(e.m.tur,e.on+.05);if(e.k!==ben&&!iki)duyur(e.m.ad,R[e.m.tur][1],1)},
-final(e){EM.ses.kar(s.f[e.k].y);EM.ses.firlat(e.m.tur,e.on);duyur(e.m.ad,R[e.m.tur][1]);titre(60);sacla(e.m.tur,e.x,e.z,30,320,9)},
+yetenek(e){EM.ses.firlat(e.m.tur,e.on+.05);C.hamleAdi(e.k,e.m.ad)},
+final(e){EM.ses.kar(s.f[e.k].y);EM.ses.firlat(e.m.tur,e.on);duyur(`${iki?`${s.f[e.k].ad}: final`:e.k===ben?'SENİN FİNALİN':'RAKİBİN FİNALİ'}`,e.k===ben?'#8fd0ff':'#ff8a8a');C.hamleAdi(e.k,e.m.ad);titre(60);sacla(e.m.tur,e.x,e.z,30,320,9)},
 salla(e){if(e.m.guc)sacla(e.m.tur,e.x,e.z,e.m.final?34:9,e.m.final?420:200,e.m.final?12:7);if(e.m.final)C.sars(12)},
 alan(e){const z=e.z;if(z.gor==='yok'||z.gor==='aura')return;const b=z.gor==='patlar'||z.gor==='lav'||z.gor==='sutun',st=z.gor==='yildirim'||z.gor==='dusenKaya';if(z.gor==='arena'){C.sars(20);EM.ses.carp(e.tur,1);EM.ses.cal('ozel');titre(90);return}sacla(e.tur,z.x,z.isin?z.bz:20,b?22:9,b?400:240,b?10:7);if(b||st)C.sars(b?8:6);if(st||b||z.gor==='dikit'||z.gor==='kok')EM.ses.carp(e.tur,.15)},
 patla(e){E.isabet(Pk(e.x,e.z,300),e.tur,1,'',1);C.sars(20);C.it(.05);EM.ses.cal('ozel')},
