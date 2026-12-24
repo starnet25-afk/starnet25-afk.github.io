@@ -6,7 +6,7 @@ Kullanıcı bir bölümü kopyalayıp ChatGPT'ye verir, cevabı Claude'a taşır
 |---|---|---|---|
 | R-01 | 2.5D çizim yolu ve performans | Yüksek | İlk görüş geldi, cihaz ölçümü eksik |
 | R-02 | Animasyon eşlemesi ve vuruş zamanı | Orta | Görüş geldi, değerlendirildi |
-| R-03 | Yeni Baro GLB modeli | Yüksek | Model bitince açılacak |
+| R-03 | Yeni Baro GLB modeli | Yüksek | Paket hazır, görüş bekliyor |
 | R-04 | Güncelleme ve rekabet güvenliği | Yüksek | Tasarım hazır: AI_SECURITY_DESIGN.md, ikinci görüş bekliyor |
 | R-05 | Kod düzeni ve test kapsamı | Orta | Yalnız cihaz testleri değerlendirildi |
 | R-06 | AI_REVIEW_001.md sonundaki üç soru | Yüksek | Bekliyor |
@@ -64,17 +64,17 @@ PROJE: EVO MONS
 
 KONU: Yeni Baro Başkan GLB modeli
 
-MEVCUT DURUM: Model üretiliyor. Oyunda 5.1'deki eski model var.
+MEVCUT DURUM: Model bitti, oyuna takılmadı. Oyunda 5.1'deki eski model var.
 
-YAPILAN DEĞİŞİKLİK: Henüz yok. Dosya ve doğrulama sonucu hazır olunca bu bölüm doldurulacak.
+YAPILAN DEĞİŞİKLİK: Yüz kullanıcının çiziminden, saç, eldiven, arma ve botlar yeniden şekillendirildi. 1,83 MB, 39.956 üçgen, 20 kemik, 23 animasyon, 8 malzeme, 2 gömülü doku. Khronos doğrulayıcıda 0 hata, 0 uyarı. Oyunun geçici kopyasında 2.5D testleri geçti.
 
 AMAÇ: Çizime benzerlik, tek iskelette üç evrim, gömülü doku, en çok 4-5 MB.
 
-TEKNİK DOSYALAR: Paket kullanıcıya verilecek, kullanıcı ChatGPT'ye taşıyacak.
+TEKNİK DOSYALAR: baro_3d_paket.zip. Depoda değil, kullanıcı ChatGPT'ye taşıyacak.
 
 BEKLENEN DEĞERLENDİRME: glTF geçerliliği, iskelet ve ağırlıklar, animasyonlar, üçgen ve doku bütçesi, çizime benzerlik.
 
-CLAUDE'UN NOTU: Model bitmeden inceleme istenmemeli.
+CLAUDE'UN NOTU: Gerçek telefonda denenmedi. Bilinen eksikler paketteki README_TR.txt içinde.
 
 ---
 ## R-04

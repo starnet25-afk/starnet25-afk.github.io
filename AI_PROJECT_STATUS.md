@@ -39,7 +39,7 @@ Depoda olmayanlar: imza anahtarı, kaynak görseller, eski sürüm arşivi ve Ba
 - Rekabet modu bir bilgisayarda iki tarayıcıyla denendi, iki gerçek telefonla denenmedi.
 
 ## Devam eden
-- Baro Başkan'ın yeni 3D modeli: kullanıcının çizimine daha çok benzeyen yüz ve saç, gömülü dokular, 11 zorunlu animasyon. **Oyuna takılmadı, teslim edilmedi.** Oyuna girmesi kullanıcı onayına bağlı.
+- Baro Başkan'ın yeni 3D modeli: kullanıcının çizimine daha çok benzeyen yüz ve saç, gömülü dokular, 11 zorunlu animasyon. **Paket teslim edildi, oyuna takılmadı.** Oyuna girmesi kullanıcı onayına bağlı.
 
 ## Çalışmayan ya da olmayan
 - Depodaki evomons/EvoMons.apk hâlâ 4.2 paketidir. Kurulunca oyun içeriğini kendisi 5.1'e günceller, ama yeni APK (5.0) depoya konmadı. İnternetsiz ilk kurulumda eski oyun açılır.
@@ -64,6 +64,6 @@ Depoda olmayanlar: imza anahtarı, kaynak görseller, eski sürüm arşivi ve Ba
 | Düşük donanımlı telefon | Denenmedi |
 
 ## Sonraki hedefler
-1. Baro modelini bitirip kullanıcıya göstermek, onaylarsa takmak.
+1. Kullanıcı onaylarsa yeni Baro modelini oyuna takmak.
 2. AI_PENDING_REVIEWS.md konularını ChatGPT'ye inceletmek.
 3. Diğer karakterlerin 3D geçiş sırasına karar vermek.
