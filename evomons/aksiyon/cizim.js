@@ -42,7 +42,8 @@ function yazR(t,px,c,k,lw){const ad=t+'|'+px+c+k;let r=YZ.get(ad);if(r)return r;
 const yazK=(r,x,y,b)=>g.drawImage(r.e,x-r.w*b/2,y-r.u*b,r.w*b,r.h*b);
 function etiketler(dt){const q=kam.w/W*sik(H/430,1,1.7),L_=[];for(const f of[s.f.a,s.f.b]){const k=K.get(f),e=etk[f.k];if(e.f!==f){e.f=f;e.g=f.hp/f.max;e.hT=e.uT=0}const u=f.hp/f.max;e.g+=(u-e.g)*Math.min(1,dt*5);if(e.g<u)e.g=u;e.hT-=dt;e.uT-=dt;const u_=tehlike(f);if(u_){e.u=u_;e.uT=u_==='!'?.05:.3}if(!k||!yerGor(f))continue;
 e.r=yazR(f.ad,15,tk(f.k),'#21123b',5);e.w=Math.max(70,e.r.gen)*q;e.x=f.x;e.y=Math.max(YER-f.z-(k.boyG||k.H)-12*q,kam.y-kam.w*H/W/2+(f.boss?96:84)*kam.w/W+(q-kam.w/W)*30);L_.push(e)}
-// taraflar sabit olduğu için iç içe gelen isimler iki yana açılır
+// iç içe gelen isimler iki yana açılır; yerleri ancak yaratıklar iyice ayrılınca değişir
+if(L_.length===2){const d=L_[1].x-L_[0].x;if(Math.abs(d)>40||!etk.yer)etk.yer=d<0?-1:1;if(etk.yer<0)L_.reverse()}
 if(L_.length===2&&Math.abs(L_[0].y-L_[1].y)<44*q){const ov=(L_[0].w+L_[1].w)/2+12*q-(L_[1].x-L_[0].x);if(ov>0){L_[0].x-=ov/2;L_[1].x+=ov/2}}
 for(const e of L_){const f=e.f,c=tk(f.k),x=sik(e.x,kam.x-kam.w/2+e.w/2+6*q,kam.x+kam.w/2-e.w/2-6*q),bw=70*q,bh=7*q;let y=e.y;g.fillStyle='#21123b';g.fillRect(x-bw/2-2*q,y-bh-2*q,bw+4*q,bh+4*q);g.fillStyle='#fff';g.fillRect(x-bw/2,y-bh,bw*e.g,bh);g.fillStyle=c;g.fillRect(x-bw/2,y-bh,bw*f.hp/f.max,bh);
 y-=bh+6*q;yazK(e.r,x,y,q);y-=19*q;let alt=e.y+17*q; // yukarıda yer kalmayınca yazılar isim yerine altına iner

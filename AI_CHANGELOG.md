@@ -2,6 +2,13 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-24, 5.12
+- Dosyalar: aksiyon/motor.js, stiller.js, boss.js (5.9 kurallarına dönüş + kısa vuruş donması), cizim.js, kukla.js; ekran/davet.js (PROTO 5); test/taraf.js kaldırıldı; BENIOKU.md
+- Açıklama: Kullanıcı sabit tarafları denedi ve oynanışı bozduğunu söyledi; isteğiyle yaratıklar yine birbirinin içinden geçebiliyor, yetenekler ve boss saldırıları eski davranışında. İsim, renk, uyarı, kamera, final yazısı ve 5.11'in akıcılık düzeltmeleri kaldı. Yere düşen yaratık 77 derece döndürüldüğü için kuyruğunun üstünde dikiliyordu; artık yere yığılıyor (2B yaratıklar).
+- Uyum: internet odasında iki taraf da 5.12 olmalı. APK gerekmez.
+- Test: savaş motoru, kurallar 22, arayüz 56, 2.5D 20, davet 18, üyelik 21 geçti; kazanma oranı %41-58. Gerçek telefonda denenmedi.
+- Geri dönüş: c1b925c
+
 ## 2026-12-24, 5.11
 - Dosyalar: aksiyon/motor.js, ekran.js, cizim.js, stiller.js (denge); ekran/davet.js (PROTO 4); BENIOKU.md
 - Açıklama: Kullanıcı 5.10'da üst üste vuruşlarda hafif kasma bildirdi. Ölçümde sabit tarafların temas anında ani itmeleri artırdığı görüldü (120 dövüşte 2818'den 3464'e). Temas itmesi yumuşatıldı (1653), art arda vuruşlarda vuruş donması kısaldı (dövüş süresinin %14,7'sinden %7,5'ine), isim ve sayılar bir kez resme çizilip yeniden kullanılıyor, 60 Hz üstü ekranda iki kural adımının arası yumuşatılıyor (yalnız çizim). Dört yaratığın dengesi ince ayarlandı.

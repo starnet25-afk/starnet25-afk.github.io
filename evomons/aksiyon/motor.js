@@ -42,8 +42,8 @@ function takimAdim(s,k){const T=s.T[k];if(T.kor>0)T.kor-=ADIM;if(T.lid>0)T.lid-=
 // m: {guc,tur,kategori,efekt,etki,emme,final}  h: {kx,ky,st,agir,yon,kir,sip,kok}
 function vur(s,A,D,m,h){if(D.hp<=0||s.bitti)return 0;
 if(D.dok>0){if(D.st==='kac'&&D.t<.2&&!D.mukem&&h.yakin!==0){D.mukem=1;if(D.k==='a'||s.ikili)s.agir=.1;D.of=Math.min(100,D.of+14);D.gucT=Math.max(D.gucT,1.8);D.guc=Math.max(D.guc,1.35);D.kacHak=Math.min(2,D.kacHak+1);s.ist[D.k].kusursuz++;ev(s,'kusursuz',{k:D.k,x:D.x,z:orta(D)});ST(D).kusursuz?.(s,D,A);if(D.gm.karsi)iz(araclar(s,D,{guc:32,tur:D.tur[0],kategori:'ozel',efekt:'mermi'}),'hayalet')}return 0}
-// karşı duruş: vurulunca kaybolup rakibin dibinde belirir
-if(D.kal>0&&D.kalTip==='karsi'&&!m.final&&!h.kir){D.kal=0;D.kalTip='';D.x=sik(A.x+A.yon*(A.en+D.en+10),s.sol,s.sag);D.dok=.35;yonel(s,D);ev(s,'kaybol',{k:D.k,x:D.x,z:orta(D)});vur(s,D,A,{guc:16,tur:D.tur[0],kategori:'fiziksel',efekt:'pence'},{kx:260,ky:-420,st:.6,agir:1,yon:D.yon});return 0}
+// karşı duruş: vurulunca rakibin arkasına geçer
+if(D.kal>0&&D.kalTip==='karsi'&&!m.final&&!h.kir){D.kal=0;D.kalTip='';D.x=sik(A.x-A.yon*(A.en+D.en+10),s.sol,s.sag);D.dok=.35;yonel(s,D);ev(s,'kaybol',{k:D.k,x:D.x,z:orta(D)});vur(s,D,A,{guc:16,tur:D.tur[0],kategori:'fiziksel',efekt:'pence'},{kx:260,ky:-420,st:.6,agir:1,yon:D.yon});return 0}
 const kr=zar(s)<.1+A.gm.kritik+(liderVar(s,A.k)?.1:0),et=EM.tur.carpan(m.tur,D.tur),r=EM.hasar.hesapla(A.sav,D.sav,{isabet:100,...m,guc:m.guc*10,deler:1},{arena:s.ar,kritik:kr,zar:.95+zar(s)*.1});
 let d=r.d/10*KAT/Math.sqrt(et)*A.guc0*(A.gucT>0?A.guc:1)*EM.hes.pow(m.final?.985:.935,Math.min(12,D.kombo)),kal=0;if(A.boss)d/=EM.veri.kurallar.boss.hasar;if(D.boss)d/=EM.veri.kurallar.boss.alinan;
 if(D.kal>0&&!h.kir&&!m.final){d*=D.kalOran;kal=1}if(s.T[D.k].kor>0&&!m.final)d/=1.3;if(s.T[A.k].lid>0)d*=1.2;if(D.st==='kirik')d*=1.55;if(D.st==='dolum'&&ST(D).kabuk)d*=.5;
@@ -61,12 +61,7 @@ if(!zirh||D.hp<=0){D.st='sersem';D.t=0;D.ha=D.h=null;D.dolu=0;D.at=0;D.sure=h.st
 if(D.hp>0)for(const e of m.etki||[]){if(zar(s)>=e.ihtimal)continue;etki(s,D,e.durum)}
 ST(A).isabet?.(s,A,D,m,h,d);if(A.gm.etki&&D.hp>0&&D.kombo>0&&D.kombo%5===0)etki(s,D,A.gm.etki);return d}
 function etki(s,D,ad){if(D.hp<=0)return;if(ad==='yanma'||ad==='zehir'){D.yanma=3;D.d.yanma=1}else if(ad==='yavaslama'||ad==='kirilma'||ad==='korku'){D.yavas=ad==='korku'?1.6:3;D.d.yavaslama=1}else if(ad==='donma'||ad==='sersem'){if(D.boss||D.mus>0)return;D.st='sersem';D.t=0;D.sure=.85;D.mus=6;D.ha=D.h=null}else return;ev(s,'durum',{k:D.k,durum:ad})}
-// Taraflar sabittir: a hep solda, b hep sağda. Bu yüzden herkes hep rakibine bakar
-const yonel=(s,f)=>{f.yon=f.k==='a'?1:-1};
-// Hiçbir hareket (zıplama, kaçış, atılma, ışınlanma, çekilme) rakibin öbür yanına geçiremez. İleri kaçan, dibindeki rakibi iter: köşeden böyle çıkılır.
-function taraf(s){const{a,b}=s.f;if(b.st==='tasta'||a.st==='tasta')return;const ar=(a.en+b.en)*.5,ov=ar-(b.x-a.x);if(ov>0){if(b.surt>0){b.surt=0;b.vx*=.2}
-const da=Math.max(0,a.x-(a.ox??a.x)),db=Math.max(0,(b.ox??b.x)-b.x);let u=da+db>0?da/(da+db):.5;if(b.boss)u=1;else if(a.st==='kac'&&b.st!=='kac')u=0;else if(b.st==='kac'&&a.st!=='kac')u=1;
-a.x-=ov*u;b.x+=ov*(1-u);if(b.x>s.sag){b.x=s.sag;a.x=Math.min(a.x,b.x-ar)}if(a.x<s.sol){a.x=s.sol;b.x=Math.max(b.x,a.x+ar)}}a.x=sik(a.x,s.sol,s.sag);b.x=sik(b.x,s.sol,s.sag);a.ox=a.x;b.ox=b.x}
+const yonel=(s,f)=>{const d=s.f[o(f.k)];if(Math.abs(d.x-f.x)>12)f.yon=d.x>f.x?1:-1};
 // --- hareketler ---
 function hamle(s,f,ad){const h=hareket(f,ad),d=s.f[o(f.k)],uz=Math.abs(d.x-f.x);f.st='hamle';f.t=0;f.ha=ad;f.h=h;f.vurdu=0;f.vs=0;f.isabet=0;if(h.zirh)f.zirh=h.on+h.ak;
 // yakındaki hedefe döner ve gerektiği kadar atılır: parmakla oynarken vuruşlar boşa gitmesin
@@ -103,7 +98,7 @@ const h=f.h,vurusBitti=f.st==='hamle'&&f.t>h.on+h.ak*.6;
 const iptal=f.st==='bos'||f.st==='dolum'||vurusBitti||(f.st==='hamle'&&f.t<.05)||(f.st==='yet'&&f.t>f.yOn+.05&&!(f.at>0)&&!f.ym.kilit);
 if(T==='kac'&&iptal&&f.kacHak>=1){al();f.kacHak--;f.st='kac';f.t=0;f.mukem=0;f.dolu=0;const K=S.kac||{},y=Math.abs(g.x)>.25?Math.sign(g.x):-f.yon;f.kacY=y;f.kacS=K.sn||.26;f.dok=f.kacS+.01;f.vx=y*(K.v||880);if(K.tip==='isin'){ev(s,'kaybol',{k:f.k,x:f.x,z:orta(f)});f.vx=y*1300}if(K.sic&&f.z<=0){f.vz=K.sic;f.z=1}else if(f.z>0)f.vz=Math.max(0,f.vz*.3);ev(s,'kac',{k:f.k,x:f.x,z:f.z});return}
 // kaçıştan çıkan koşu vuruşu
-if(f.st==='kac'&&T==='vur'&&f.t>.1){al();f.dok=Math.min(f.dok,.06);return hamle(s,f,f.z>30?'h1':'kosu')}
+if(f.st==='kac'&&T==='vur'&&f.t>.1){al();f.dok=Math.min(f.dok,.06);if(Math.abs(g.x)>.25)f.yon=Math.sign(g.x);return hamle(s,f,f.z>30?'h1':'kosu')}
 const kes=f.st==='bos'||f.st==='dolum'||(f.st==='hamle'&&(f.isabet?f.t>h.on+h.ak*.4:f.t>h.on+h.ak)); // isabet eden vuruş yetenek, final ya da zıplamayla kesilir
 if(T==='fin'&&kes&&f.of>=100){al();return yetenek(s,f,-1)}
 if(T&&T[0]==='y'&&kes&&f.cd[+T[1]]<=0){al();return yetenek(s,f,+T[1])}
@@ -112,12 +107,12 @@ if(f.st==='hamle'){if(T==='vur'&&h.sonra&&f.t>h.on+h.ak*.85){al();return hamle(s
 if(yerde(f)&&Math.abs(g.x)>.3&&f.t>h.on+h.ak+h.son*.55&&!h.agir)bitir(f);else return}
 if(f.st==='bos'){if(T==='vur'){al();if(f.z>4)return hamle(s,f,f.tamY>.55?'dalis':'h1');return hamle(s,f,f.tamY<-.55?'yukari':'v1')}
 if(g.basili>.24&&yerde(f)){f.st='dolum';f.t=0;f.dolu=0;f.parladi=0;return}
-const hz=f.hiz*(f.yavas>0?.62:1)*(f.hizli>0?1.35:1)*(f.kok>0?0:1)*EM.arena.hiz(s.ar,f.tur),hedef=(Math.abs(g.x)<.15?0:g.x)*hz,iv=yerde(f)?3800:1900;f.vx+=sik(hedef-f.vx,-iv*n,iv*n);yonel(s,f);
+const hz=f.hiz*(f.yavas>0?.62:1)*(f.hizli>0?1.35:1)*(f.kok>0?0:1)*EM.arena.hiz(s.ar,f.tur),hedef=(Math.abs(g.x)<.15?0:g.x)*hz,iv=yerde(f)?3800:1900;f.vx+=sik(hedef-f.vx,-iv*n,iv*n);if(Math.abs(g.x)>.2)f.yon=Math.sign(g.x);else if(yerde(f)&&Math.abs(f.vx)<30)yonel(s,f);
 if(g.y>.6&&f.z>30&&f.vz<200)f.vz-=2800*n;if(S.suzul&&f.vz<0&&g.y<-.4)f.vz=Math.max(f.vz,-170)}
 else if(f.st==='dolum'){f.vx=f.vx*.86+(Math.abs(g.x)>.2?g.x*18:0);f.dolu=Math.min(1,f.t*f.gm.dolum/.62);yonel(s,f);if(S.kabuk)f.zirh=.05;if(f.dolu>=1&&!f.parladi){f.parladi=1;ev(s,'doldu',{k:f.k})}if(!g.basili){if(f.dolu>.18)hamle(s,f,f.dolu>=1?'dolu':'agir');else bitir(f);f.dolu=0}}}
 // --- takım ---
 function degis(s,k,i,zorla){const T=s.T[k],f=s.f[k],y=T.L[i];if(!y||y===f||y.hp<=0||s.bitti||(!zorla&&(T.deg>0||f.hp<=0||f.st==='sersem'||f.st==='yatis'||f.st==='yet')))return false;
-const D=s.f[o(k)],x=zorla?sik(D.x+(k==='a'?-1:1)*420,s.sol,s.sag):f.x;const ko=f.kombo;Object.assign(y,taze(k,x));y.kombo=0;T.i=i;T.deg=5;s.f[k]=y;y.girdi=1;y.z=zorla?340:260;y.vz=-500;y.dok=.7;y.st='giris';if(!zorla){y.cak=1;y.kombo=0}yonel(s,y);ev(s,'degis',{k,x:y.x,z:y.z,ad:y.ad});return true}
+const D=s.f[o(k)],x=zorla?sik(D.x+(D.x>800?-1:1)*420,s.sol+40,s.sag-40):f.x;const ko=f.kombo;Object.assign(y,taze(k,x));y.kombo=0;T.i=i;T.deg=5;s.f[k]=y;y.girdi=1;y.z=zorla?340:260;y.vz=-500;y.dok=.7;y.st='giris';if(!zorla){y.cak=1;y.kombo=0}yonel(s,y);ev(s,'degis',{k,x:y.x,z:y.z,ad:y.ad});return true}
 const canli=(s,k)=>s.T[k].L.map((f,i)=>i).filter(i=>s.T[k].L[i].hp>0);
 // --- eşya ve yakalama (a oyuncusu) ---
 function esya(s,id){const T=s.T.a,f=s.f.a,e=EM.veri.esyalar[id];if(!e||!(T.esya[id]>0)||s.bitti||s.bas>0)return false;
@@ -159,7 +154,7 @@ if(D.kal>0&&!p.M.final&&!p.ge&&Math.abs(D.x-p.x)<D.en+p.r+46&&Math.abs(orta(D)-p
 if((p.cok?p.t0===undefined||s.t-p.t0>p.cok:!p.bit)&&Math.abs(D.x-p.x)<p.r+D.en*.8&&Math.abs(orta(D)-p.z)<(p.yuk||p.r)+D.boy*.42&&!(p.dal&&D.z>p.dal)){const d=D.dok>0;vur(s,A,D,p.M,{...p.h,yon:p.cok?Math.sign(p.vx)||p.h.yon:p.h.yon});p.t0=s.t;if(p.cek&&!D.boss&&!d)D.x+=(p.x-D.x)*.5;p.bit=1;if(!p.del&&!p.cok&&!d){p.om=0;p.carp=1}if(p.cok&&!--p.tk)p.om=0}
 if(p.x<20||p.x>1580)p.om=0;if(p.om<=0&&p.biter&&!p.b_){p.b_=1;p.biter(p)}}
 s.P=s.P.filter(p=>p.om>0);
-for(const z of s.Z){const A=s.f[z.k],D=s.f[o(z.k)];z.t+=n;if(z.takip&&z.t<z.gec-(z.kil||.22))z.x=D.x;if(z.eg!=null){const m=z.bz+z.eg*Math.max(0,(D.x-z.bx)*z.isin);z.yk=[m-z.yar,m+z.yar]}if(z.yapis)z.x=z.yapis==='d'?D.x:A.x+(z.kay||0)*A.yon;if(z.ku)z.x+=z.ku*n;if(z.surer&&A.st!=='yet'||z.hucum&&z.t>z.gec&&!(A.surt>0)){z.sur=0;continue}if(z.t<z.gec)continue;if(!z.acti){z.acti=1;ev(s,'alan',{z,x:z.x,tur:z.M.tur});z.ac?.(z)}
+for(const z of s.Z){const A=s.f[z.k],D=s.f[o(z.k)];z.t+=n;if(z.takip&&z.t<z.gec-(z.kil||.22))z.x=D.x;if(z.eg!=null){const m=z.bz+z.eg*Math.max(0,(D.x-z.bx)*z.isin);z.yk=[m-z.yar,m+z.yar]}if(z.yapis)z.x=z.yapis==='d'?D.x:A.x+(z.kay||0)*A.yon;if(z.ku)z.x+=z.ku*n;if(z.surer&&A.st!=='yet'){z.sur=0;continue}if(z.t<z.gec)continue;if(!z.acti){z.acti=1;ev(s,'alan',{z,x:z.x,tur:z.M.tur});z.ac?.(z)}
 if(z.cek&&D.dok<=0&&!D.boss&&Math.abs(D.x-z.x)<z.w*1.8&&D.z<z.yk[1]+40)D.x+=(z.x-D.x)*n*z.cek;
 const ic=z.guvenli?!z.guvenli.some(([a,b])=>D.x>a&&D.x<b):Math.abs(D.x-z.x)<z.w+D.en*.6;if(!z.bos&&ic&&D.z<z.yk[1]&&D.z+D.boy>z.yk[0]){if(z.arap?z.t-z.gec>=z.tik*z.arap:!z.tik){z.tik++;vur(s,A,D,z.M,{...z.h,yon:z.h.yon||(z.cek?Math.sign(z.x-D.x)||1:Math.sign(D.x-(z.guvenli?800:A.x))||1)})}}else if(z.arap)z.tik=Math.max(z.tik,Math.floor((z.t-z.gec)/z.arap))}
 s.Z=s.Z.filter(z=>z.t<z.gec+z.sur)}
@@ -169,11 +164,7 @@ if(s.agir>0)s.agir-=ADIM;s.t+=ADIM;if(s.esyaCd>0)s.esyaCd-=ADIM;for(const k of'a
 if(g.a.esya)esya(s,g.a.esya);if(!s.bitti)for(const k of'ab'){const f=s.f[k];if(f.st==='tasta')continue;if(f.boss)EM.aksiyon.boss.adim(s,f);else kontrol(s,f,g[k])}
 ilerle(s,s.f.a);ilerle(s,s.f.b);nesneler(s);if(s.tasat)tasAdim(s);const{a,b}=s.f;
 // iç içe geçmesinler
-const dx=b.x-a.x,mn=(a.en+b.en)*(b.boss?.8:.98);if(Math.abs(dx)<mn&&Math.abs(a.z-b.z)<(b.boss?200:90)&&a.hp>0&&b.hp>0&&a.st!=='kac'&&b.st!=='kac'&&b.st!=='tasta'){const i=Math.min(5,(mn-Math.abs(dx))*(b.boss?.5:.225));
-// temasta birbirine doğru koşmaya devam etmezler: itme ile koşu çekişip titremesin
-if(!b.boss&&a.st!=='sersem'&&b.st!=='sersem'){if(a.vx>0&&!(a.at>0)&&a.st!=='hamle')a.vx*=.6;if(b.vx<0&&!(b.at>0)&&b.st!=='hamle')b.vx*=.6}
-a.x=sik(a.x-i,s.sol,s.sag);if(!b.boss)b.x=sik(b.x+i,s.sol,s.sag)}
-taraf(s);
+const dx=b.x-a.x,mn=(a.en+b.en)*(b.boss?.8:.98);if(Math.abs(dx)<mn&&Math.abs(a.z-b.z)<(b.boss?200:90)&&a.hp>0&&b.hp>0&&a.st!=='kac'&&b.st!=='kac'&&!(a.at>0)&&!(b.at>0)&&!a.h?.gecer&&!b.h?.gecer&&b.st!=='tasta'){const i=Math.min(5,(mn-Math.abs(dx))*(b.boss?.5:.225))*(dx>=0?1:-1);a.x=sik(a.x-i,s.sol,s.sag);if(!b.boss)b.x=sik(b.x+i,s.sol,s.sag)}
 // bayılan yerine sıradaki girer
 if(!s.bitti)for(const k of'ab'){const f=s.f[k];if(f.hp>0)continue;const L=canli(s,k);if(!L.length){s.bitti=o(k);s.neden='yenildi';ev(s,'bitti',{k:o(k)});break}if(!f.oldu){f.oldu=s.t;ev(s,'bayildi',{k,ad:f.ad})}if(s.t-f.oldu>1.05){const i=L.find(i=>i>s.T[k].i)??L[0];degis(s,k,i,1)}}
 s.sure=s.t;return true}
