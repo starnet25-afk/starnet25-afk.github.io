@@ -2,6 +2,12 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-24, inceleme 001 (oyun sürümü değişmedi)
+- Dosyalar: AI_REVIEW_001.md, AI_SECURITY_DESIGN.md ve ilgili belgeler
+- Açıklama: ChatGPT'nin yedi bulgusu kod ve ölçümle değerlendirildi. evomons/ klasörüne dokunulmadı.
+- Test: ölçümler geçici kopyada yapıldı, oyun testleri gerekmedi.
+- Geri dönüş: commit geri alınır, oyunu etkilemez.
+
 ## 2026-12-24, belgeler (oyun sürümü değişmedi)
 - Dosyalar: AI_DEVELOPMENT_PROTOCOL.md, AI_PROJECT_STATUS.md, AI_CHANGELOG.md, AI_TECHNICAL_DECISIONS.md, AI_PENDING_REVIEWS.md
 - Açıklama: Claude ve ChatGPT ortak çalışma belgeleri. evomons/ klasörüne dokunulmadı, APK gerekmez.

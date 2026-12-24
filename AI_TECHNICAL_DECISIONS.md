@@ -1,6 +1,6 @@
 # EVO MONS: teknik kararlar
 
-Durum: K kabul edildi, B bekliyor, R reddedildi. ChatGPT'nin değerlendirmediği kararlar açıkça öyle yazılır. Şu an hiçbiri ChatGPT tarafından incelenmedi.
+Durum: K kabul edildi, B bekliyor, R reddedildi. ChatGPT'nin değerlendirmediği kararlar açıkça öyle yazılır. K-03, K-07 ve K-08 ilk incelemede ele alındı (AI_REVIEW_001.md).
 
 ## K-01 Unity yerine mevcut web altyapısı
 - Gerekçe: çalışan oyun korunuyor, GitHub'dan anında güncelleme sürüyor.
@@ -43,7 +43,14 @@ Durum: K kabul edildi, B bekliyor, R reddedildi. ChatGPT'nin değerlendirmediği
 - Kural: gerçek GPS sürümünde sunucu tarafı doğrulaması olmadan açılmaz.
 
 ## Değerlendirilmiş ChatGPT önerileri
-Henüz yok.
+Ayrıntı: AI_REVIEW_001.md ve AI_SECURITY_DESIGN.md.
 
 | No | Öneri | Claude'un değerlendirmesi | Karar | Kullanıcı onayı |
 |---|---|---|---|---|
+| Ö-01 | 2.5D ayrımı ve motor korunsun | Doğru | K | Bekliyor |
+| Ö-02 | GPU kaynak temizliği doğrulansın | GPU temiz, sızıntı ekran/efekt.js dinleyicisinde | B | Bekliyor |
+| Ö-03 | Ayarlanabilir temas zamanı | Uygun, acil değil | B | Bekliyor |
+| Ö-04 | İmzalı manifest | Doğru, yeni APK ister | B | Bekliyor |
+| Ö-05 | Sunucu doğrulaması | Doğru, önce sahiplik taşınmalı | B | Bekliyor |
+| Ö-06 | Kayıt yedeği ve doğrulama | Dışa aktarma var, doğrulama ve otomatik yedek eksik | B | Bekliyor |
+| Ö-07 | Gerçek cihaz testleri | Doğru | B | Bekliyor |

@@ -49,6 +49,10 @@ Depoda olmayanlar: imza anahtarı, kaynak görseller, eski sürüm arşivi ve Ba
 - Bulut kaydı yok, kayıt telefondadır.
 - iOS uygulaması yok.
 
+## Bilinen hatalar (onay bekliyor)
+- Her savaşta bir ekran dinleyicisi bellekte kalıyor (ekran/efekt.js:76). Uzun oturumda bellek artar.
+- İçe aktarılan kayıt kodunun alanları doğrulanmıyor.
+
 ## Test durumu (5.1)
 | Test | Sonuç |
 |---|---|

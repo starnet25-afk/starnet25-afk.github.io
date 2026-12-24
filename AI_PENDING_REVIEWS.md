@@ -4,11 +4,12 @@ Kullanıcı bir bölümü kopyalayıp ChatGPT'ye verir, cevabı Claude'a taşır
 
 | No | Konu | Öncelik | Durum |
 |---|---|---|---|
-| R-01 | 2.5D çizim yolu ve performans | Yüksek | Bekliyor |
-| R-02 | Animasyon eşlemesi ve vuruş zamanı | Orta | Bekliyor |
+| R-01 | 2.5D çizim yolu ve performans | Yüksek | İlk görüş geldi, cihaz ölçümü eksik |
+| R-02 | Animasyon eşlemesi ve vuruş zamanı | Orta | Görüş geldi, değerlendirildi |
 | R-03 | Yeni Baro GLB modeli | Yüksek | Model bitince açılacak |
-| R-04 | Güncelleme ve rekabet güvenliği | Yüksek | Bekliyor |
-| R-05 | Kod düzeni ve test kapsamı | Orta | Bekliyor |
+| R-04 | Güncelleme ve rekabet güvenliği | Yüksek | Tasarım hazır: AI_SECURITY_DESIGN.md, ikinci görüş bekliyor |
+| R-05 | Kod düzeni ve test kapsamı | Orta | Yalnız cihaz testleri değerlendirildi |
+| R-06 | AI_REVIEW_001.md sonundaki üç soru | Yüksek | Bekliyor |
 
 ---
 ## R-01
