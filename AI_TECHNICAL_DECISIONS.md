@@ -41,6 +41,7 @@ Durum: K kabul edildi, B bekliyor, R reddedildi. ChatGPT'nin değerlendirmediği
 ## K-09 Yaratık doğmasında güvenlik önce gelir
 - Karar: sınıflandırılamayan yerde doğma yok. Harita şimdilik kurmaca.
 - Kural: gerçek GPS sürümünde sunucu tarafı doğrulaması olmadan açılmaz.
+- İstisna (kullanıcı, 2026-12-24): tek ilde deneme sürümü sunucusuz açıldı (5.4). Genel yayında kural geçerlidir. ChatGPT henüz değerlendirmedi.
 
 ## Değerlendirilmiş ChatGPT önerileri
 Ayrıntı: AI_REVIEW_001.md ve AI_SECURITY_DESIGN.md.

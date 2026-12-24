@@ -5,7 +5,8 @@ Derleme yok; klasör olduğu gibi HTTPS bir adrese konur. Bilgisayarda: `python3
 - `aksiyon/`: ana savaş sistemi. `motor` (sabit 1/60 sn adım), `stiller` (14 tarz, 48 yetenek), `boss`, `yz` (rakip aklı, oyuncuyla aynı girdiler), `kukla` (tek resimden canlandırma), `cizim`, `ekran` (dokunma, klavye, ses). Klavye: oklar, J vur, K zıpla, L kaç, 1-4 yetenek, F final.
 - `ekran/`: `ana` (menüler), `gelis` (geliştirme), `kesif` (kurmaca harita), `kamera` (kamera üstüne 2B yaratık), `kart`, `qr`, `sonuc`, `efekt`.
 - `masa.html`, `masa.js`, `figur.js`, `tarayici.js`: kameralı masa. ESKİ sıra tabanlı motora bağlı, 4.0 ile ÇALIŞMAZ; APK aşamasında çevrilecek.
-- Güvenlik kuralı: hiçbir yaratık `EM.dogma.kontrol` olumlu demeden doğmaz. `veri/bolgeler.json` kurmacadır; gerçek konumda doğma yoktur.
+- Güvenlik kuralı: hiçbir yaratık `EM.dogma.kontrol` olumlu demeden doğmaz. `veri/bolgeler.json` kurmacadır.
+- Gerçek konumla keşif (5.4, deneme, yalnız Erzurum): `motor/saha.js` (veri, çevre, doğma), `ekran/saha.js` (ekran), `saha/erzurum.js` (sokak verisi). Veri: `python saha-kaynak/indir.py <klasör> 40.2 39.0 42.7 41.1`, sonra `python saha-kaynak/hazirla.py <klasör> Erzurum saha/erzurum.js`. Yeni il için `IL` listesine ve `test/tek-dosya.js`'e ekle. Konum kaydedilmez, gönderilmez. Sunucu denetimi ve sahte konum tespiti yoktur. Kaynak yazısı (© OpenStreetMap, Overture Maps) haritadan kaldırılmaz (ODbL).
 - Tek dosya: `node test/tek-dosya.js <çıktı.html>`.
 - `karakterler.json`da sırayı değiştirme: kayıtlar ve QR kodları sıra numarası tutar, yeni karakter sona eklenir.
 - `ekran/davet.js`: Rekabet modu. Oda kodu ve davet linki, PeerJS, olmazsa Son Siper ile ortak aktarma sunucusu (oda numarası 9 ile başlar). İki telefon savaşı aynı girdilerle ayrı ayrı hesaplar; motorda Math.pow, sin, cos, atan2 yerine EM.hes kullanılır, savaş kuralında Math.random olmaz. Deneme: `node test/davet.js`.

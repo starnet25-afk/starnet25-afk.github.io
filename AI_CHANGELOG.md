@@ -2,6 +2,15 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-24, 5.4
+- Dosyalar: yeni motor/saha.js, ekran/saha.js, saha/erzurum.js (sokak verisi); motor/dogma.js, ekran/kesif.js, ekran/ana.js, stil.css, index.html, testler, surum.json. Üretim betikleri kaynak klasöründe (saha-kaynak/), yayına girmez.
+- Açıklama: Kullanıcının isteğiyle gerçek konumla keşif denemesi. Yalnız Erzurum ili. Ana caddeler dışındaki sokaklar açık (kullanıcının kararı). Veri Overture Maps ve OpenStreetMap; konum telefondan çıkmaz ve kaydedilmez. Yeni APK gerekmez.
+- Güvenlik: ana cadde, demiryolu, kapalı bölge, kavşak, bina, çıkmaz sokak ve sınıflandırılamayan yer elenir; telefonda dogma.kontrol her yaratık için yeniden çalışır. Zayıf konumda (±20 m üstü), hızlı giderken ve yasak yere yaklaşınca yaratıklar gizlenir.
+- Düzeltilen hata: dogma.uzak, çokgende art arda aynı nokta varsa NaN veriyor ve tampon denetimini geçiriyordu.
+- Test: kurallar 15 geçti (515 gerçek harita yaratığı denetlendi), arayüz 42 geçti (sahte konumla), 2.5D geçti, yeni ekran Chrome 83'te açıldı. Aksiyon ve davet tekrarlanmadı. Gerçek sokakta henüz denenmedi.
+- Bilinen eksik: sunucu denetimi ve sahte konum tespiti yok; açık veride kaldırım bilgisi yok; haritada işaretlenmemiş tesis bilinemez.
+- Geri dönüş: 1160f37 içindeki evomons/ geri konur, v yükseltilir.
+
 ## 2026-12-24, 5.3
 - Dosyalar: aksiyon/ekran.js, aksiyon/stil.css, surum.json
 - Açıklama: Kullanıcının isteğiyle koruma tuşu Final'in altına alındı, öbür üç yetenek yan yana. Bütün yaratıklarda geçerli: koruma yoksa şifa, o da yoksa güçlenme, o da yoksa son yetenek oraya gelir. İki kişilik düzende Final de sağ kenara alındı. Yalnız tuş yerleri değişti; motor, hasar ve klavye tuşları aynı. APK gerekmez.

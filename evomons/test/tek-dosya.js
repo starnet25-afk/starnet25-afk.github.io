@@ -8,7 +8,7 @@ const kod=(f,s=oku(f))=>`<script>\n// ===== ${f} =====\n${(YAMA[f]?YAMA[f](s):s)
 const yazi=s=>s.replace(/url\((yazi\d\.woff2)\)/g,(_,f)=>`url(data:font/woff2;base64,${b64(f)})`);
 h=h.replace(/<link rel="stylesheet" href="yazi\.css">/,'').replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,f)=>`<style>\n/* ===== ${f} ===== */\n${oku(f)}\n</style>\n`);
 const S=[...h.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]);h=h.replace(/<script src="[^"]+"><\/script>/g,'');
-const L=['arena','karakter','karakter/ses','gorsel'].flatMap(d=>fs.readdirSync(R+d).filter(f=>/\.(webp|mp3|glb)$/.test(f)).map(f=>d+'/'+f)).concat('gorsel/three.js');
+const L=['arena','karakter','karakter/ses','gorsel'].flatMap(d=>fs.readdirSync(R+d).filter(f=>/\.(webp|mp3|glb)$/.test(f)).map(f=>d+'/'+f)).concat('gorsel/three.js','saha/erzurum.js');
 const harita=`// Gömülü dosyaları adıyla bulur\n(EM=>{const U={};EM.dosya=f=>{if(U[f])return U[f];const e=document.getElementById('d:'+f);if(!e)return f;const b=atob(e.textContent.trim()),d=new Uint8Array(b.length);for(let i=0;i<b.length;i++)d[i]=b.charCodeAt(i);e.remove();return U[f]=URL.createObjectURL(new Blob([d],{type:/mp3$/.test(f)?'audio/mpeg':/js$/.test(f)?'text/javascript':/glb$/.test(f)?'model/gltf-binary':'image/webp'}))}})(globalThis.EM=globalThis.EM||{});`;
 const resim=`// Karakter resimleri dosyanın içinden gelir\n(EM=>{const r=EM.yaratik.resim;EM.yaratik.resim=(...a)=>EM.dosya(r(...a))})(globalThis.EM);`;
 const veri=L.map(f=>`<script type="text/plain" id="d:${f}">${b64(f)}</script>`).join('\n');
