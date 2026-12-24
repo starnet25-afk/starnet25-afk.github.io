@@ -10,4 +10,4 @@ window.sonApk=n=>goster(`Yeni sürüm ${n} için uygulamayı yeniden indirmen ge
 async function denetle(){goster('Denetleniyor');if(app){A.checkNow();return}try{const j=await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();if(j.vn===cur)goster('En yeni sürüm sende');else location.reload()}catch(e){goster('Siteye ulaşılamadı, internetini kontrol et')}}
 if(!app&&/^https?:$/.test(location.protocol))fetch('version.json').then(r=>r.json()).then(j=>{cur=j.vn}).catch(()=>{});
 addEventListener('load',()=>setTimeout(()=>{try{app&&EM.surum.acildi&&A.ready()}catch(e){}},1200));
-EM.surum={SITE,denetle,acildi:0,bosta:()=>true,get ad(){return cur},get yazi(){return yazi}}})(globalThis.EM=globalThis.EM||{});
+EM.surum={SITE,denetle,app,acildi:0,bosta:()=>true,get ad(){return cur},get yazi(){return yazi}}})(globalThis.EM=globalThis.EM||{});

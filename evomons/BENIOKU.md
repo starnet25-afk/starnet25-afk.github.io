@@ -9,6 +9,7 @@ Derleme yok; klasör olduğu gibi HTTPS bir adrese konur. Bilgisayarda: `python3
 - Tek dosya: `node test/tek-dosya.js <çıktı.html>`.
 - `karakterler.json`da sırayı değiştirme: kayıtlar ve QR kodları sıra numarası tutar, yeni karakter sona eklenir.
 - `ekran/davet.js`: Rekabet modu. Oda kodu ve davet linki, PeerJS, olmazsa Son Siper ile ortak aktarma sunucusu (oda numarası 9 ile başlar). İki telefon savaşı aynı girdilerle ayrı ayrı hesaplar; motorda Math.pow, sin, cos, atan2 yerine EM.hes kullanılır, savaş kuralında Math.random olmaz. Deneme: `node test/davet.js`.
+- `ekran/sohbet.js`: rekabet sohbeti (oda, maç arası, savaşta hazır sözler). Açılış ekranı, mod menüleri ve botlar `ekran/ana.js` içinde (MENU, girisSayfa, BOT).
 - Güncelleme: `surum.json` içindeki `v` ve `vn` artırılır, `bash test/yayin.sh <depo yolu> [apk]`, commit, push. Uygulama yalnız değişen dosyaları indirir (`Guncelle.java`). `android/` değişirse `native` ve `Guncelle.YERLI` de artar, yeni APK gerekir.
 - Testler: `node test/testler.js` (kurallar), `node test/aksiyon.js` (savaş ve denge, birkaç dakika), `node test/arayuz.js <tek dosya>` (tarayıcı, Playwright gerekir).
 - `arsiv/` (depoda yok): 2.1 dosyaları, iki telefonlu maç denemesi ve 3.1'in sıra tabanlı motoru. Pakete girmez.
