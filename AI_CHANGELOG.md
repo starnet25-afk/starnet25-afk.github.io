@@ -2,6 +2,12 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-24, 5.5
+- Dosyalar: ekran/ana.js, ekran/saha.js, ekran/kesif.js, test/arayuz.js, surum.json
+- Açıklama: Kullanıcı yakaladıklarını bulamadı. Kayıt doğruydu (savaşta yakalama yeniden açınca da duruyor). Keşif'e "Yakaladıkların" düğmesi, sonuç ekranına kısayol ve "yenildi ama yakalanmadı" açıklaması eklendi; koleksiyonda son yakalanan başta. APK gerekmez.
+- Test: kurallar 15, arayüz 43 geçti; ayrıca gerçek harita, mühür, yeniden açma ve koleksiyon uçtan uca denendi. Son düğme genişliği ayarından sonra yalnız sözdizimi denetlendi.
+- Geri dönüş: 747a06d
+
 ## 2026-12-24, 5.4
 - Dosyalar: yeni motor/saha.js, ekran/saha.js, saha/erzurum.js (sokak verisi); motor/dogma.js, ekran/kesif.js, ekran/ana.js, stil.css, index.html, testler, surum.json. Üretim betikleri kaynak klasöründe (saha-kaynak/), yayına girmez.
 - Açıklama: Kullanıcının isteğiyle gerçek konumla keşif denemesi. Yalnız Erzurum ili. Ana caddeler dışındaki sokaklar açık (kullanıcının kararı). Veri Overture Maps ve OpenStreetMap; konum telefondan çıkmaz ve kaydedilmez. Yeni APK gerekmez.
