@@ -1,6 +1,6 @@
 # EVO MONS: proje durumu
 
-Son güncelleme: 2026-12-24. Yayındaki sürüm: **5.2** (v 18, native 1). Oynanan adres: https://starnet25-afk.github.io/evomons/
+Son güncelleme: 2026-12-24. Yayındaki sürüm: **5.3** (v 19, native 1). Oynanan adres: https://starnet25-afk.github.io/evomons/
 
 ## Teknik altyapı
 - Derlemesiz HTML, CSS ve JavaScript. Ortak ad alanı `EM`. Savaş 2D canvas üzerinde, 3D gövdeler Three.js r170 ile çizilip aynı canvas'a konur.
@@ -39,7 +39,8 @@ Depoda olmayanlar: imza anahtarı, kaynak görseller, eski sürüm arşivi ve Ba
 - Rekabet modu bir bilgisayarda iki tarayıcıyla denendi, iki gerçek telefonla denenmedi.
 
 ## Devam eden
-- Yeni Baro modeli 5.2 ile takıldı, gerçek telefonda görülmesi bekleniyor.
+- Yeni Baro modeli 5.2 ile takıldı, kullanıcının telefonunda görüldü.
+- 5.3 tuş yerleşiminin gerçek telefonda denenmesi bekleniyor.
 - Bellek ve kayıt düzeltmeleri kullanıcı onayı bekliyor.
 
 ## Çalışmayan ya da olmayan
@@ -54,14 +55,14 @@ Depoda olmayanlar: imza anahtarı, kaynak görseller, eski sürüm arşivi ve Ba
 - Her savaşta bir ekran dinleyicisi bellekte kalıyor (ekran/efekt.js:76). Uzun oturumda bellek artar.
 - İçe aktarılan kayıt kodunun alanları doğrulanmıyor.
 
-## Test durumu (5.2)
+## Test durumu (5.3)
 | Test | Sonuç |
 |---|---|
 | test/testler.js | 14 geçti |
 | test/arayuz.js | Geçti |
 | test/gorsel.js | 20 denetim geçti, güncel Chromium ve Chrome 83 |
 | test/aksiyon.js, test/davet.js | Son olarak 5.0'da geçti, ilgili dosyalar o zamandan beri aynı |
-| Gerçek telefon | 5.0 kullanıcının telefonunda videoda yaklaşık 117 kare/sn. 5.2 henüz görülmedi |
+| Gerçek telefon | 5.0 kullanıcının telefonunda videoda yaklaşık 117 kare/sn. 5.2 telefonda görüldü, 5.3 henüz denenmedi |
 | Düşük donanımlı telefon | Denenmedi |
 
 ## Sonraki hedefler

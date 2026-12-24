@@ -2,6 +2,12 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-24, 5.3
+- Dosyalar: aksiyon/ekran.js, aksiyon/stil.css, surum.json
+- Açıklama: Kullanıcının isteğiyle koruma tuşu Final'in altına alındı, öbür üç yetenek yan yana. Bütün yaratıklarda geçerli: koruma yoksa şifa, o da yoksa güçlenme, o da yoksa son yetenek oraya gelir. İki kişilik düzende Final de sağ kenara alındı. Yalnız tuş yerleri değişti; motor, hasar ve klavye tuşları aynı. APK gerekmez.
+- Test: kurallar 14 geçti, arayüz 35 geçti, 2.5D 20 geçti; dört ekran görüntüsünde tuş çakışması yok. Aksiyon ve davet tekrarlanmadı (motor ve bağlantı aynı). Gerçek telefonda henüz denenmedi.
+- Geri dönüş: cb3b26d içindeki iki dosya geri konur, v yükseltilir.
+
 ## 2026-12-24, 5.2
 - Dosyalar: gorsel/baro.glb, gorsel/baro-yuz.webp, surum.json, BENIOKU.md
 - Açıklama: Yeni Baro Başkan 3D modeli. Kullanıcı onayladı. Savaş motoru ve öbür kodlar değişmedi, APK gerekmez.
