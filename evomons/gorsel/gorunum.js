@@ -9,7 +9,7 @@ const Renderer2D=(cv,s)=>EM.aksiyon.cizim(cv,s);
 async function Renderer25D(cv,s){yaz(BEKCI,'1');let C=null,bitti=0;const bekci=()=>yaz(BEKCI,null);
 try{await G.hazirla();const S=G.sahne;
 const kukla=async(y,boy,ol,f)=>{if(G.figur.modelAdi(y)&&!S.dustu&&!bitti)try{return await G.figur.hazirla(y,boy,f,s)}catch(e){console.warn('3B model açılamadı, 2B kullanılıyor:',e.message)}return EM.kukla.hazirla(y,boy,ol)};
-C=await EM.aksiyon.cizim(cv,s,{hazirla:kukla});
+C=await EM.aksiyon.cizim(cv,s,{hazirla:kukla,net:2});
 // 3B savaşçıları 2B kuklalarla değiştirir; savaşın durumu ve kamera olduğu gibi kalır
 const ikiB=neden=>{if(bitti)return;bitti=1;sonNeden=neden;S.dinle.delete(ikiB);for(const[f,k]of[...C.K])if(k.uc)EM.kukla.hazirla(f.y,f.boy,1.6).then(q=>{C.K.set(f,q);k.kapat()}).catch(()=>{})};
 S.dinle.add(ikiB);let sure=0,is=0,n=0,kotu=0;const kare=C.kare;setTimeout(bekci,3000);
