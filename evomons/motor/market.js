@@ -1,5 +1,5 @@
 // Market kuralları: günlük vitrin, eşya, harita, görünüm, yaratık, elmas, günlük görev ve deneme reklamı. Ekranı bilmez (ekran/market.js).
-// Elmas yalnız görünüm ve harita alır, savaş gücü almaz. Gerçek para yoktur: elmas paketleri denemedir.
+// Elmas yalnız görünüm ve harita alır, savaş gücü almaz. Paralı harita ve görünümler elmasla da alınır (kod sonuna :e, kur market.json elmasKur). Gerçek para yoktur: elmas paketleri denemedir.
 (EM=>{const Y=EM.yaratik,M=()=>EM.veri.market,say=v=>Math.max(0,Math.floor(+v)||0),obje=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 const bos=()=>({gun:0,al:{},yar:[],gorev:{},alinan:[],reklam:0,hediye:{gun:0,n:0},harita:null,haritalar:[0],sahip:[],sec:{},deneme:0});
 // kayıttan gelen bozuk ya da yabancı alanları atar
@@ -21,15 +21,18 @@ while(yar.length<Math.min(a.adet,L.length)){const w=L.map(EM.odul.agirlik);let x
 function indirimler(S){const r=zar(S.market.gun*104729),L=[...Object.entries(EM.veri.esyalar).filter(([,e])=>e.fiyat).map(([i])=>'i:'+i),...Object.keys(M().paketler).map(i=>'p:'+i)],o=[];while(o.length<M().indirim.adet)o.push({kod:L.splice(Math.floor(r()*L.length),1)[0],ind:[.2,.3,.4][Math.floor(r()*3)]});return o}
 // --- satın alma. kod: i:eşya, p:paket, y:sıra, h:harita, g:görünüm ---
 const yaratik=y=>Y.yeni(y.no,y.sv,{evrim:Y.uygunEvrim(y.no,y.sv)});
-function urun(S,kod){const[t,v]=String(kod).split(':'),m=S.market,V=EM.veri,has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);let u=null;
+function urun(S,kod){const[t,v,e]=String(kod).split(':'),m=S.market,V=EM.veri,has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);let u=null;
 if(t==='i'&&has(V.esyalar,v)&&V.esyalar[v].fiyat){const e=V.esyalar[v];u={ad:e.ad,an:e.an,para:e.fiyat,ic:{[v]:e.savas||1}}}
 if(t==='p'&&has(M().paketler,v))u={...M().paketler[v]};
 if(t==='y'&&m.yar[v]){const y=m.yar[v];u={ad:V.karakterler[y.no].ad,para:Math.max(1,Math.round(EM.odul.fiyat(yaratik(y))*M().yaratik.kat)),ind:y.ind,var:y.al?'Alındı':''}}
 if(t==='h'&&V.arenalar[v]&&M().haritalar[v])u={ad:V.arenalar[v].ad,an:V.arenalar[v].an,...M().haritalar[v],var:m.haritalar.includes(+v)?'Sende var':''};
 if(t==='g'&&has(M().gorunum,v))u={...M().gorunum[v],var:m.sahip.includes(v)?'Sende var':''};
+if(e!=null){if(e!=='e'||!u||t!=='h'&&t!=='g'||!u.para)return null;u.elmas=Math.ceil(u.para/M().elmasKur);delete u.para}
 if(!u)return null;u.kod=kod;const d=(t==='i'||t==='p')&&indirimler(S).find(d=>d.kod===kod);if(d){u.hak=Math.max(0,M().indirim.hak-(m.al[kod]||0));if(u.hak)u.ind=d.ind}
 if(u.ind){u.ilk=u.para;u.para=Math.max(1,Math.round(u.para*(1-u.ind)))}
 u.engel=u.var||(u.elmas?S.elmas<u.elmas?'Elmas yetmiyor':'':S.para<u.para?'Para yetmiyor':'');return u}
+// elmasla alınabilen, henüz alınmamış her şey, ucuzdan pahalıya
+const elmaslik=S=>[...M().haritalar.map((_,i)=>'h:'+i),...Object.keys(M().gorunum).map(i=>'g:'+i)].map(k=>{const u=urun(S,k);return u.elmas?u:urun(S,k+':e')}).filter(u=>u&&!u.var).sort((a,b)=>a.elmas-b.elmas);
 function ver(S,o){S.para+=o.para||0;S.elmas+=o.elmas||0;for(const k in o.ic||{})S.esya[k]=(S.esya[k]||0)+o.ic[k]}
 function al(S,kod){const u=urun(S,kod);if(!u||u.engel)return null;const[t,v]=kod.split(':'),m=S.market;if(u.elmas)S.elmas-=u.elmas;else S.para-=u.para;
 if(t==='i'||t==='p'){ver(S,{ic:u.ic});m.al[kod]=(m.al[kod]||0)+1}
@@ -55,4 +58,4 @@ function paketAl(S,id){const p=Object.prototype.hasOwnProperty.call(M().elmasPak
 const reklamHak=S=>Math.max(0,M().reklam.gunluk-S.market.reklam);
 function reklamOdul(S,id){const o=Object.prototype.hasOwnProperty.call(M().reklam.oduller,id)&&M().reklam.oduller[id];if(!o||!reklamHak(S))return null;S.market.reklam++;ver(S,o);return o}
 const bekleyen=S=>{const h=hepsi(S);return hediye(S).var||gorevler(S).some(g=>g.bitti&&!g.alindi)||h.hazir&&!h.alindi};
-EM.market={bos,duzelt,bugun,gunle,indirimler,urun,al,yaratik,harita,haritaSec,gorSec,gorunum,hediye,hediyeAl,gorevler,olay,hepsi,gorevAl,paketHak,paketAl,reklamHak,reklamOdul,bekleyen}})(globalThis.EM=globalThis.EM||{});
+EM.market={bos,duzelt,bugun,gunle,indirimler,urun,elmaslik,al,yaratik,harita,haritaSec,gorSec,gorunum,hediye,hediyeAl,gorevler,olay,hepsi,gorevAl,paketHak,paketAl,reklamHak,reklamOdul,bekleyen}})(globalThis.EM=globalThis.EM||{});
