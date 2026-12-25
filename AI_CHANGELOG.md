@@ -2,6 +2,20 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-25, 5.15
+- Dosyalar: yeni motor/dunya.js, ekran/dunyacizim.js, test/dunya-uret.js; veri/bolgeler.json, veri/dogma.json, motor/dogma.js, motor/yukle.js, ekran/kesif.js (yeniden yazıldı), ekran/stil.css, ekran/yakbilgi.js, index.html, testler, BENIOKU.md
+- Açıklama: Kullanıcı kurmaca haritayı küçük ve sıkıcı buldu. Mahalle haritasının yerine 9 bölgeli Evo Adası geldi (3200x2200, eskisi 1000x680). Tam ekran görünüm, mini harita, dünya haritası, bölge keşfi ve ışınlanma, sandıklar, bölgeye göre yaratık türleri, gece ve hava efektleri. Kurmaca haritada doğan yaratık sayısı 14'ten 46'ya çıktı.
+- Güvenlik: 7 adımlı doğma denetimi aynen çalışır. Gerçek konum ekranı ve kuralları değişmedi.
+- Kayıt: S.kesif içine d, bol, san alanları eklendi; eski kayıt köyde başlar. APK gerekmez.
+- Test: kurallar 25, arayüz 58 geçti. Savaş motoru, davet ve üyelik değişmedi, tekrarlanmadı. Gerçek telefonda denenmedi.
+- Geri dönüş: 1806499
+
+## 2026-12-25, 5.14
+- Dosyalar: motor/market.js, ekran/market.js, veri/market.json, ekran/simge.js, ekran/stil.css, testler, BENIOKU.md
+- Açıklama: Elmasla yalnız 6 ürün alınabiliyordu. Paralı harita ve görünümler elmasla da alınır, Elmas bölümü hepsini listeler, 6 yeni görünüm eklendi. Elmasla savaş gücü satılmaz. Evrim taşı simgesi değişti.
+- Test: kurallar 24, arayüz 57 geçti. Gerçek telefonda denenmedi.
+- Geri dönüş: b029d0f
+
 ## 2026-12-24, 5.13
 - Dosyalar: motor/odul.js, motor/market.js, veri/market.json, veri/esyalar.json, ekran/ana.js, ekran/market.js (evrim taşı); aksiyon/stiller.js, yz.js, cizim.js (Baro); ekran/davet.js (PROTO 6); test/testler.js; BENIOKU.md
 - Açıklama (evrim taşı): Kullanıcı taşın para dışında kazanılmadığını bildirdi. Taş yalnız Lig'de geliyordu; keşif bossları bile vermiyordu. Artık her boss zaferi 1, her 6 keşif ya da yabani savaş zaferi 1 (sayaç sonuç ekranında), 7 günlük hediye sırasında 1, günün bütün görevleri bitince 1. Ligdeki ve Marketteki yollar kaldı. Dağılımı kullanıcı Claude'a bıraktı.

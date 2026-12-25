@@ -1,6 +1,6 @@
 # EVO MONS: proje durumu
 
-Son güncelleme: 2026-12-24. Yayındaki sürüm: **5.13** (v 29, native 1). Oynanan adres: https://starnet25-afk.github.io/evomons/
+Son güncelleme: 2026-12-25. Yayındaki sürüm: **5.15** (v 31, native 1). Oynanan adres: https://starnet25-afk.github.io/evomons/
 
 ## Teknik altyapı
 - Derlemesiz HTML, CSS ve JavaScript. Ortak ad alanı `EM`. Savaş 2D canvas üzerinde, 3D gövdeler Three.js r170 ile çizilip aynı canvas'a konur.
@@ -33,7 +33,7 @@ Depoda olmayanlar: imza anahtarı, kaynak görseller, eski sürüm arşivi ve Ba
 - 2.5D modülü ve 3D Baro Başkan, sorun olursa 2D'ye dönüş.
 
 ## Kısmen ya da prototip
-- Keşif haritası kurmacadır. Gerçek konumla keşif 5.4 ile deneme olarak eklendi, yalnız Erzurum. Sunucu denetimi ve sahte konum tespiti yoktur.
+- Keşif haritası (Evo Adası, 9 bölge) kurmacadır. Gerçek konumla keşif 5.4 ile deneme olarak eklendi, yalnız Erzurum. Sunucu denetimi ve sahte konum tespiti yoktur.
 - Kamera modu 2B bindirmedir, gerçek AR değildir.
 - 3D model yalnız Baro Başkan'da var. Diğer 14 karakter 2B'dir.
 - Rekabet modu bir bilgisayarda iki tarayıcıyla denendi, iki gerçek telefonla denenmedi.
