@@ -2,6 +2,14 @@
 
 En yeni üstte. Her kayıtta tarih, sürüm, dosyalar, açıklama, test ve geri dönüş bulunur. Geçmiş kayıtlar commit geçmişinden ve test notlarından çıkarıldı; test notu bulunmayan yerde "kayıt yok" yazar.
 
+## 2026-12-25, 5.16
+- Dosyalar: ekran/dunyacizim.js (yeniden yazıldı), yeni ekran/adaresim.js, yeni gorsel/ada-*.webp (18 dosya, 1,8 MB), ekran/kesif.js, ekran/uyelik.js, ekran/ana.js, ekran/stil.css, index.html, test/arayuz.js, test/uyelik.mjs, BENIOKU.md. Çizim betikleri kaynak klasöründe gorsel/arac/ada-*.
+- Açıklama (harita): Kullanıcı Evo Adası çizimlerini çok basit buldu. Kodla çizilen düz şekillerin yerine kendi 3B modellerimizden üretilen ışıklı, gölgeli resimler geldi: zemin, su, uçurum, ağaçlar, evler, değirmen, yanardağ, fener, kale, tapınaklar. Dışarıdan alınmış ya da yapay zekâ servisinde üretilmiş görsel yok. Bölge sınırları, engeller ve doğma kuralları değişmedi.
+- Açıklama (çıkış): Geniş ekranlı tarayıcıda (900 piksel ve üstü) üst çubuğa hesap düğmesi eklendi, içinde Çıkış yap var. Telefonda ve uygulamada Profil'de kalır. Çıkıştan sonra cihaz boşalır ve giriş, üyelik, misafir seçenekleri açılır (önce sessizce misafire geçiyordu).
+- Uyum: kayıt biçimi aynı, APK gerekmez. Üyelik sunucusu değişmedi.
+- Test: kurallar 25, arayüz 58, üyelik ekranı 23 geçti. Arayüz testindeki yürüme denemesi saate göre değişen yerden başlıyordu, sabit yere alındı. Yavaşlatılmış işlemcide 33 kare/sn (5.15'te 48). Savaş motoru, davet ve üyelik sunucusu değişmedi, tekrarlanmadı. Gerçek telefonda denenmedi.
+- Geri dönüş: 31a6ede
+
 ## 2026-12-25, 5.15
 - Dosyalar: yeni motor/dunya.js, ekran/dunyacizim.js, test/dunya-uret.js; veri/bolgeler.json, veri/dogma.json, motor/dogma.js, motor/yukle.js, ekran/kesif.js (yeniden yazıldı), ekran/stil.css, ekran/yakbilgi.js, index.html, testler, BENIOKU.md
 - Açıklama: Kullanıcı kurmaca haritayı küçük ve sıkıcı buldu. Mahalle haritasının yerine 9 bölgeli Evo Adası geldi (3200x2200, eskisi 1000x680). Tam ekran görünüm, mini harita, dünya haritası, bölge keşfi ve ışınlanma, sandıklar, bölgeye göre yaratık türleri, gece ve hava efektleri. Kurmaca haritada doğan yaratık sayısı 14'ten 46'ya çıktı.

@@ -1,6 +1,6 @@
 # EVO MONS: proje durumu
 
-Son güncelleme: 2026-12-25. Yayındaki sürüm: **5.15** (v 31, native 1). Oynanan adres: https://starnet25-afk.github.io/evomons/
+Son güncelleme: 2026-12-25. Yayındaki sürüm: **5.16** (v 32, native 1). Oynanan adres: https://starnet25-afk.github.io/evomons/
 
 ## Teknik altyapı
 - Derlemesiz HTML, CSS ve JavaScript. Ortak ad alanı `EM`. Savaş 2D canvas üzerinde, 3D gövdeler Three.js r170 ile çizilip aynı canvas'a konur.
